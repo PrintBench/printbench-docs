@@ -49,7 +49,14 @@ for (const [name, title] of [
   ["invariants", "Things worth knowing before you change them"],
   ["commits", "Commits and pull requests"],
 ]) {
-  outputs.set(`docs/.vitepress/shared/${name}.md`, banner + section(title));
+  outputs.set(
+    `docs/.vitepress/shared/${name}.md`,
+    banner +
+      section(title).replaceAll(
+        "](docs/testing.md)",
+        "](https://github.com/PrintBench/printbench/blob/main/docs/testing.md)",
+      ),
+  );
 }
 const security = await read(path.join(source, "SECURITY.md"));
 outputs.set(

@@ -4,5 +4,6 @@
   genuinely welcome, just not in the same PR.
 - Explain **why** in the commit message. The codebase's comments are written
   that way and it is the convention worth keeping.
-- New behaviour comes with a test. The suite is fast, so this is cheap.
+- Behaviour someone relies on comes with a test; not every change needs one.
+  See [docs/testing.md](https://github.com/PrintBench/printbench/blob/main/docs/testing.md).
 - Formatting is Prettier's problem, not yours or a reviewer's: `npm run format`.
