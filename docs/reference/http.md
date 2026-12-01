@@ -10,6 +10,8 @@ PrintBench is a web app first; these routes are internal plumbing and **not a st
 | `/api/auth/*` | Sign-in, sign-out, sessions (better-auth). |
 | `/api/search` | Quick lookup for the command menu. |
 | `/api/models/previews` | Preview status polling, so thumbnails update as renders finish. |
+| `/api/printer-status` | Dashboard polling for monitored Bambu printers. Members and admins. |
+| `/api/admin/bambu-status` | Bambu Cloud connection state for the Printers page. Admins. |
 | `/api/creators/<id>/items` | Paging a creator's models. |
 | `/api/files/<id>/thumb` | A file's thumbnail. |
 | `/api/files/<id>/raw` and `/raw/<name>` | A file's bytes, authorised, then handed to nginx (`X-Accel-Redirect`) or redirected to a presigned S3 URL. |

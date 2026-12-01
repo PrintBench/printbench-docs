@@ -44,7 +44,7 @@ What you can do depends on your role. A short version:
 | Add requests to the print queue | ✅ | ✅ | ✅ |
 | Edit models, tags, collections, creators | | ✅ | ✅ |
 | Upload and import | | ✅ | ✅ |
-| Log prints, run the queue, send to a printer | | ✅ | ✅ |
+| Log prints, run the queue, send to a printer, see Bambu printer status | | ✅ | ✅ |
 | Trigger scans, resolve health problems | | ✅ | ✅ |
 | Libraries, printers, users, settings | | | ✅ |
 

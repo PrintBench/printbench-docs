@@ -10,7 +10,7 @@ These pages are for admins: the people who decide what PrintBench indexes, who c
 | [Users & Roles](/admin/users) | Invitations, creating accounts, roles, suspending and deleting. |
 | [Password Recovery](/admin/password-recovery) | Reset links without email, and the command-line fallback. |
 | [Instance Settings](/admin/settings) | Site name, default role, grace period, sidecars, viewer limit, sharing, update checks. |
-| [Printers](/admin/printers) | Connecting OctoPrint, Moonraker and PrusaLink. |
+| [Printers](/admin/printers) | Connecting OctoPrint, Moonraker and PrusaLink, and following Bambu printers. |
 | [Library Health](/admin/health) | The nine kinds of problem and how to clear them. |
 
 ## A short operating checklist
