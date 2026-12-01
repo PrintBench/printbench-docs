@@ -29,8 +29,9 @@ Authorisation lives in one place: a `can(user, action)` function used by both th
 | `scan:trigger` | Trigger a normal scan | | ✅ | ✅ |
 | `problem:resolve` | Resolve or ignore [health](/admin/health) problems | | ✅ | ✅ |
 | `printhost:send` | Send sliced files to a printer | | ✅ | ✅ |
+| `printhost:view-status` | See [Bambu printer status](/guide/slicers-and-printers#following-a-bambu-print) on the Dashboard | | ✅ | ✅ |
 | `library:manage` | Add, edit, delete, schedule libraries; S3 connections; force or deep scans; restore sidecars; health page | | | ✅ |
-| `printhost:manage` | Add and edit printers | | | ✅ |
+| `printhost:manage` | Add and edit printers; connect [Bambu Cloud status](/admin/printers#bambu-cloud-status) | | | ✅ |
 | `user:manage` | Invite, create, suspend, delete, reset passwords | | | ✅ |
 | `settings:manage` | [Instance settings](/admin/settings) | | | ✅ |
 

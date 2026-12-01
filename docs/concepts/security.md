@@ -33,7 +33,7 @@ A share link grants **exactly one model**, not the library and not search. The t
 
 ## Encrypted credentials
 
-Printer API keys, S3 secret keys, and MakerWorld/Thingiverse credentials have to be replayed, so they can't be hashed. They're encrypted at rest with **AES-256-GCM** under a key derived from `BETTER_AUTH_SECRET`. A database dump alone doesn't hand over your printers or your bucket. Source-import credentials are per user and never returned to the browser after saving.
+Printer API keys, S3 secret keys, MakerWorld/Thingiverse credentials and the Bambu Cloud sign-in token have to be replayed, so they can't be hashed. They're encrypted at rest with **AES-256-GCM** under a key derived from `BETTER_AUTH_SECRET`. A database dump alone doesn't hand over your printers or your bucket. Source-import credentials are per user and never returned to the browser after saving.
 
 ## Path confinement
 
@@ -47,6 +47,7 @@ Printer API keys, S3 secret keys, and MakerWorld/Thingiverse credentials have to
 
 - **Source imports** go only to each provider's API and known download/image hosts, over HTTPS, to public addresses, with redirects rejected and credentials never forwarded to CDN hosts.
 - **Printer connections** go to the addresses an admin configured.
+- **Bambu Cloud status**, only once an admin signs in, uses HTTPS to Bambu for sign-in and TLS on port 8883 for status. See [the hosts it needs](/admin/printers#outbound-connections).
 - **S3** goes to the configured endpoint.
 - **Update checks** read one public, unauthenticated GitHub URL at most every six hours and send nothing about the instance, not even the version it runs. Admins can turn them off: [Update Notifications](/deploy/update-notifications).
 

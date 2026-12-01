@@ -45,6 +45,21 @@ Admins add and test printers under **Manage → Printers**. See [Printers](/admi
 
 For Bambu printers, use **Open in…** and let Bambu Studio send the job. Pushing to a Bambu printer directly means FTPS plus MQTT with LAN mode enabled, which Bambu Studio already knows how to do. PrintBench deliberately doesn't reimplement it.
 
+## Following a Bambu print
+
+Once an admin has [connected Bambu Cloud](/admin/printers#bambu-cloud-status) (beta), the Dashboard shows a **Printer status** card for each selected printer, to **members** and admins. It updates about every ten seconds while the page is open, and shows the job name, progress and time remaining when the printer reports them.
+
+| Status | Meaning |
+| --- | --- |
+| **Idle**, **Preparing**, **Printing**, **Paused**, **Finished**, **Failed** | What the printer last reported. |
+| **Offline** | Bambu says the printer is switched off or can't be reached. |
+| **Waiting for a report** | Nothing usable has arrived yet. |
+| **Status is stale** | Reports have stopped arriving, so the old progress is hidden. The time of the last report is shown in UTC, if there was one. |
+| **Sign-in required** | An admin needs to reconnect the Bambu account. |
+| **Status unavailable** | PrintBench couldn't get the status just now, or the printer reported a state it doesn't recognise. |
+
+This is a view only: you can't pause, stop or start a print from PrintBench.
+
 ## Printer credentials
 
 API keys have to be replayed to the printer, so they can't be hashed. Instead they are encrypted at rest with **AES-256-GCM**, keyed from `BETTER_AUTH_SECRET`. A database dump alone doesn't hand over your printers, but rotating that secret makes stored keys unreadable, and you'll need to re-enter them.

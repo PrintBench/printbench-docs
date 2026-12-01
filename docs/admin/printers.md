@@ -6,6 +6,8 @@ Connect your network printers under **Manage → Printers** (admin only) so memb
 
 You don't need to add anything here to use **Open in…**. That works with any slicer and any printer.
 
+The same page can also show what your Bambu printers are doing: see [Bambu Cloud status](#bambu-cloud-status).
+
 ## Supported printer software
 
 | Type | Notes |
@@ -47,3 +49,72 @@ Use the edit and remove controls on a printer's row. Removing a printer doesn't 
 ## Network reachability
 
 The **web** process talks to the printer, so the printer must be reachable *from the web container*. A printer on your LAN is normally reachable from a Docker host on that LAN; one behind a different VLAN or on a different network may need routing or firewall changes.
+
+## Bambu Cloud status
+
+::: warning Beta
+Bambu Cloud status is opt-in and relies on Bambu endpoints that aren't a documented, stable contract, so a change at Bambu's end can stop it working. It has been verified on an **A1 mini**. Other models haven't been tested.
+:::
+
+PrintBench can follow your Bambu printers through your Bambu account and show the current job, progress and time remaining on the [Dashboard](/guide/slicers-and-printers#following-a-bambu-print). The printer stays connected to Bambu Cloud, so it can be on a different network from PrintBench.
+
+It is **monitoring only**. PrintBench never sends a print or control command; the one thing it asks of a printer is to report its current status. Keep using Bambu Studio to send and control jobs.
+
+### Before you start
+
+- A **Global** Bambu account with the printer bound to it, signing in with an email and password. China-region accounts, and accounts that only sign in with Google or Apple, aren't supported.
+- `BETTER_AUTH_SECRET` set on the server, as the saved sign-in is encrypted with it.
+- A running **worker**, and the [outbound connections](#outbound-connections) below.
+
+### Connecting
+
+1. Open **Manage → Printers** and find the **Bambu Cloud** card.
+2. Enter your **Bambu account email** and **password**, then **Connect Bambu account**.
+3. If Bambu asks, enter the six-digit code from your email or authenticator app and **Verify code**.
+4. Under **Show on Dashboard**, tick the printers to display. None are selected to begin with.
+
+Status normally appears within a minute. It can take about five if PrintBench has to wait before asking the printer again.
+
+PrintBench keeps one Bambu account for the whole instance. This connection is separate from the [MakerWorld sign-in](/guide/imports#makerworld) under Account settings: connecting or disconnecting one doesn't change the other.
+
+### Who can see it
+
+Members and admins see the selected printers' names and models, and their current jobs, including job names, progress and time remaining. Viewers don't, and nor does anyone on a public demo instance. Only admins can connect the account or choose printers.
+
+### What's stored
+
+Your password is passed to Bambu to sign you in and isn't saved. PrintBench keeps the resulting sign-in token, encrypted, along with the account's connection identifier, each printer's serial number, name and model, and the latest status of the selected ones.
+
+### Connection status
+
+The badge on the card updates while the page is open:
+
+| Badge | Meaning | What to do |
+| --- | --- | --- |
+| **Account saved** | Connected, with no printer selected. | Tick a printer. |
+| **Waiting for printer status** | No selected printer has a current report. | Wait a few minutes, and check the printer is on and shows as online in Bambu's own app. |
+| **Broker connected** | Printers are reporting, or Bambu says one is offline. | Nothing. |
+| **Broker unreachable** | The worker can't connect to Bambu. It keeps retrying. | Check [outbound access](#outbound-connections) from the worker. |
+| **Connection lost** | The worker connected, then lost the connection. It keeps retrying. | Usually nothing. If it persists, read the worker log. |
+| **Worker not responding** | The background worker isn't running or has stopped reporting. | Start it, and read its log. A stopped worker can take a couple of minutes to be noticed. |
+| **Sign-in required** | Bambu refused the saved sign-in, or it can no longer be read. | **Reconnect**. |
+| **Status unavailable** | The page couldn't check just now. | Reload, and check PrintBench itself is healthy. |
+
+Worker messages about this connection start `[worker] Bambu Cloud:`.
+
+### Reconnecting and disconnecting
+
+**Reconnect** signs in again. Signing in to the same account keeps your printer selection; signing in to a different one replaces the printers and clears it.
+
+**Disconnect** removes the saved sign-in and your selection, after asking you to confirm.
+
+After many attempts in a few minutes, or if Bambu blocks one, sign-in pauses for about five minutes. The MakerWorld sign-in shares this limit.
+
+### Outbound connections
+
+| From | To | Used for |
+| --- | --- | --- |
+| **Web** | `api.bambulab.com` and `bambulab.com`, HTTPS (443) | Signing in and listing printers. |
+| **Worker** | `us.mqtt.bambulab.com`, TLS on **8883** | Receiving printer status. |
+
+Nothing needs to be opened inbound. These connections are only made once an admin signs in.
