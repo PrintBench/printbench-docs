@@ -96,7 +96,8 @@ The badge on the card updates while the page is open:
 | **Broker connected** | Printers are reporting, or Bambu says one is offline. | Nothing. |
 | **Broker unreachable** | The worker can't connect to Bambu. It keeps retrying. | Check [outbound access](#outbound-connections) from the worker. |
 | **Connection lost** | The worker connected, then lost the connection. It keeps retrying. | Usually nothing. If it persists, read the worker log. |
-| **Worker not responding** | The background worker isn't running or has stopped reporting. | Start it, and read its log. A stopped worker can take a couple of minutes to be noticed. |
+| **Worker not responding** | The background worker isn't running or has stopped reporting. | Start it, and read its log. A worker that shuts down normally is noticed at once; one that crashes, within about 90 seconds. |
+| **Status not updating** | The worker is running but has recorded nothing for a selected printer. | Read the worker log, and check the web and worker run the same version. |
 | **Sign-in required** | Bambu refused the saved sign-in, or it can no longer be read. | **Reconnect**. |
 | **Status unavailable** | The page couldn't check just now. | Reload, and check PrintBench itself is healthy. |
 
@@ -105,6 +106,8 @@ Worker messages about this connection start `[worker] Bambu Cloud:`.
 ### Reconnecting and disconnecting
 
 **Reconnect** signs in again. Signing in to the same account keeps your printer selection; signing in to a different one replaces the printers and clears it.
+
+The printer list is read when you sign in. A selected printer that Bambu no longer lists stays, marked as not in the list, so a fault at Bambu can't lose your selection. Untick it to remove it. Unselected printers that aren't listed are removed.
 
 **Disconnect** removes the saved sign-in and your selection, after asking you to confirm.
 
