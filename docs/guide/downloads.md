@@ -13,7 +13,7 @@ Both support HTTP `Range` requests, so downloads can resume and the 3D viewer ca
 
 ## Whole-model ZIPs
 
-Download a whole model as a ZIP archive from its page. The archive is streamed by the **worker** process, one member at a time, and it is *stored* rather than deflated: mesh files barely compress, so skipping compression keeps CPU and memory flat. An 8 GB archive never occupies the web tier.
+Download a whole model as a ZIP archive from its page. The archive is streamed by the **worker** process, one member at a time, and it is _stored_ rather than deflated: mesh files barely compress, so skipping compression keeps CPU and memory flat. An 8 GB archive never occupies the web tier.
 
 ::: info S3 and ZIPs
 For an S3 library a ZIP reads each file through the worker rather than redirecting, so on a metered provider it counts as egress. See [S3 & Compatible Storage](/deploy/s3#where-bytes-still-flow-through-the-worker).

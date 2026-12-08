@@ -10,23 +10,23 @@ On any model page, open **Print history** and add an entry. Every field is optio
 
 ![The Log a print form](/images/guide/print-log-form.png)
 
-| Field | Notes |
-| --- | --- |
-| **Outcome** | Success, failed, partial, or *Still printing*. |
-| **File printed** | Pick which file. For a `.gcode` file, this **fills the settings in** for you by reading its metadata. |
-| **Printer** | e.g. *Bambu P1S*. |
-| **Material** | e.g. *PLA*. |
-| **Filament colour** | Optional colour swatch (hex). |
-| **Layer height / Nozzle / Nozzle type** | Millimetres, and the nozzle kind. |
-| **Started / Finished** | Leave *Finished* blank while it runs. |
-| **Duration** | Worked out from the timestamps unless you type one. |
-| **Filament used** | Grams. |
-| **Rating** | 1–5 stars. |
-| **Notes** | Anything worth knowing next time, *Brim helped with warping*. |
+| Field                                   | Notes                                                                                                 |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Outcome**                             | Success, failed, partial, or _Still printing_.                                                        |
+| **File printed**                        | Pick which file. For a `.gcode` file, this **fills the settings in** for you by reading its metadata. |
+| **Printer**                             | e.g. _Bambu P1S_.                                                                                     |
+| **Material**                            | e.g. _PLA_.                                                                                           |
+| **Filament colour**                     | Optional colour swatch (hex).                                                                         |
+| **Layer height / Nozzle / Nozzle type** | Millimetres, and the nozzle kind.                                                                     |
+| **Started / Finished**                  | Leave _Finished_ blank while it runs.                                                                 |
+| **Duration**                            | Worked out from the timestamps unless you type one.                                                   |
+| **Filament used**                       | Grams.                                                                                                |
+| **Rating**                              | 1–5 stars.                                                                                            |
+| **Notes**                               | Anything worth knowing next time, _Brim helped with warping_.                                         |
 
 Two collapsible groups hold the detail:
 
-- **Filament details**: brand, colour name and cost (what *this print* used, not the whole spool).
+- **Filament details**: brand, colour name and cost (what _this print_ used, not the whole spool).
 - **Slicer settings**: infill, walls, supports, bed adhesion, nozzle and bed temperatures, slicer and version, and the named profile.
 
 Entries can be edited or deleted from the history list.
@@ -39,18 +39,18 @@ Entries can be edited or deleted from the history list.
 
 **Print history** in the sidebar (`/prints`) lists every print across the library as a timeline, with a summary line (count, success rate and so on). Filter it:
 
-| Filter | Shows |
-| --- | --- |
-| **Everything** | All entries. |
-| **Successes** | Successful prints. |
-| **Failures** | Failed and partial prints. |
-| **Still printing** | Prints in progress. |
+| Filter             | Shows                      |
+| ------------------ | -------------------------- |
+| **Everything**     | All entries.               |
+| **Successes**      | Successful prints.         |
+| **Failures**       | Failed and partial prints. |
+| **Still printing** | Prints in progress.        |
 
 Search also has a **Never printed** facet, to find models you own but haven't tried. See [Search & Filters](/guide/search).
 
 ## Success rates
 
-A model's **success rate** is *unknown*, not 0%, until at least one print has settled. A model whose only print is still running has no verdict yet, and 0% would read as a failure.
+A model's **success rate** is _unknown_, not 0%, until at least one print has settled. A model whose only print is still running has no verdict yet, and 0% would read as a failure.
 
 ## Notes about a print
 
@@ -58,7 +58,7 @@ A print entry has its own **notes** field, for the settings and observations tha
 
 ## From the print queue
 
-Marking a **linked** [print queue](/guide/print-queue) request as *printed* records an entry in the history automatically, so a model printed off the back of a request doesn't go on reporting "never printed". Reopening the request withdraws that entry again, unless somebody has since rated or weighed it, in which case it has been adopted as a real record and is left alone. A request with no model linked logs nothing.
+Marking a **linked** [print queue](/guide/print-queue) request as _printed_ records an entry in the history automatically, so a model printed off the back of a request doesn't go on reporting "never printed". Reopening the request withdraws that entry again, unless somebody has since rated or weighed it, in which case it has been adopted as a real record and is left alone. A request with no model linked logs nothing.
 
 ## Using inventory spools
 

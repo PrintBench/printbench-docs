@@ -1,6 +1,6 @@
 # How Models Are Grouped
 
-Deciding which directories are *models* is the highest-risk logic in PrintBench. Get it wrong one way and a 400-model library becomes 5,000 junk rows; wrong the other way and a whole Kickstarter drop collapses into a single entry.
+Deciding which directories are _models_ is the highest-risk logic in PrintBench. Get it wrong one way and a 400-model library becomes 5,000 junk rows; wrong the other way and a whole Kickstarter drop collapses into a single entry.
 
 The shape it has to cope with, drawn from how people actually store prints:
 
@@ -18,14 +18,14 @@ loose-benchy.stl             ← a model in its own right
 
 For each directory, PrintBench applies the first rule that fits:
 
-1. **A package sidecar** (`.printbench-package.json`): the directory becomes a *package* owning its own shared files, and every real child directory is still grouped normally. See [Model Packages](/guide/packages).
+1. **A package sidecar** (`.printbench-package.json`): the directory becomes a _package_ owning its own shared files, and every real child directory is still grouped normally. See [Model Packages](/guide/packages).
 2. **A model sidecar** (`.printbench.json`): an explicit declaration that always wins. The **whole subtree** becomes that one model.
 3. **Fixed-depth mode**: only directories at exactly the configured depth become models; shallower ones are containers.
 4. **A leaf**: has model files and no model subfolders → a model.
 5. **A container**: no files of its own but models beneath → recurse, don't emit.
-6. **Ambiguous**: files of its own *and* model subfolders:
+6. **Ambiguous**: files of its own _and_ model subfolders:
    - In **Top level** mode, the whole thing is one model.
-   - In **Each folder** (deepest) mode, each child is its own model, and the directory's own files become a model too. The nesting is recorded, a *Model inside another model* [problem](/admin/health) is raised, and the UI can offer a merge.
+   - In **Each folder** (deepest) mode, each child is its own model, and the directory's own files become a model too. The nesting is recorded, a _Model inside another model_ [problem](/admin/health) is raised, and the UI can offer a merge.
 7. **Nothing here**: recurse, in case of empty intermediate folders.
 
 Loose model files sitting directly in a container or at the library root become **one model each**, simpler than inventing a folder for them.
@@ -36,7 +36,7 @@ These folder names are always part of the model above them, to any depth (`stl/p
 
 `3mf`, `chitubox`, `fdm`, `files`, `gcode`, `image`, `images`, `img`, `lychee`, `lys`, `parts`, `photos`, `pics`, `presupported`, `pre-supported`, `print`, `prints`, `resin`, `sla`, `source`, `sources`, `stl`, `stls`, `supported`, `unsupported`
 
-If someone genuinely has a model *called* "stl" this misfires, which is why a *nested model* problem is raised and the grouping mode can be changed.
+If someone genuinely has a model _called_ "stl" this misfires, which is why a _nested model_ problem is raised and the grouping mode can be changed.
 
 ## Ignored files and folders
 
@@ -44,13 +44,13 @@ Never indexed: `Thumbs.db`, `desktop.ini`, `.DS_Store`, `.directory`, `ehthumbs.
 
 ## The three modes
 
-| Mode | Behaviour | Pick it when |
-| --- | --- | --- |
-| **Each folder** (`deepest`) | Every folder holding model files is a model. | Most collections. |
+| Mode                        | Behaviour                                        | Pick it when                      |
+| --------------------------- | ------------------------------------------------ | --------------------------------- |
+| **Each folder** (`deepest`) | Every folder holding model files is a model.     | Most collections.                 |
 | **Top level** (`top_level`) | A folder and everything beneath it is one model. | Sets have variants in subfolders. |
-| **Fixed depth** (`flat`) | Only folders at a set depth are models. | Rigid organisation. |
+| **Fixed depth** (`flat`)    | Only folders at a set depth are models.          | Rigid organisation.               |
 
-Use the **dry run** when adding a library to see what a mode produces *before* committing. See [Libraries](/admin/libraries#adding-a-library).
+Use the **dry run** when adding a library to see what a mode produces _before_ committing. See [Libraries](/admin/libraries#adding-a-library).
 
 ## Taking control with a sidecar
 

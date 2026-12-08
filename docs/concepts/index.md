@@ -1,17 +1,17 @@
 # How It Works
 
-You don't need any of this to use PrintBench, but it explains *why* it behaves the way it does, and it's what to read when something surprises you.
+You don't need any of this to use PrintBench, but it explains _why_ it behaves the way it does, and it's what to read when something surprises you.
 
-| Page | What it explains |
-| --- | --- |
-| [Architecture](/concepts/architecture) | The processes, the packages and what runs where. |
-| [How Models Are Grouped](/concepts/grouping) | How a tree of folders becomes a list of models. |
-| [Metadata & Sidecars](/concepts/sidecars) | Why your edits live on disk as well as in the database. |
-| [Search Internals](/concepts/search) | Weighted full-text, trigram typo tolerance and the traps avoided. |
-| [Previews & Thumbnails](/concepts/previews) | The pure-TypeScript rasteriser and the isomorphic 3MF parser. |
-| [Safety Guards](/concepts/safety) | Why PrintBench refuses to act on what looks like a mass deletion. |
-| [Security Model](/concepts/security) | Roles, signed links, share tokens and encrypted credentials. |
-| [Design Decisions](/concepts/design-decisions) | The reasoning behind the big choices, in one list. |
+| Page                                           | What it explains                                                  |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| [Architecture](/concepts/architecture)         | The processes, the packages and what runs where.                  |
+| [How Models Are Grouped](/concepts/grouping)   | How a tree of folders becomes a list of models.                   |
+| [Metadata & Sidecars](/concepts/sidecars)      | Why your edits live on disk as well as in the database.           |
+| [Search Internals](/concepts/search)           | Weighted full-text, trigram typo tolerance and the traps avoided. |
+| [Previews & Thumbnails](/concepts/previews)    | The pure-TypeScript rasteriser and the isomorphic 3MF parser.     |
+| [Safety Guards](/concepts/safety)              | Why PrintBench refuses to act on what looks like a mass deletion. |
+| [Security Model](/concepts/security)           | Roles, signed links, share tokens and encrypted credentials.      |
+| [Design Decisions](/concepts/design-decisions) | The reasoning behind the big choices, in one list.                |
 
 ## The principles
 

@@ -128,14 +128,14 @@ For a quick-start install, back up the `credentials` volume along with `pgdata` 
 
 ## A simple routine
 
-| What | How often |
-| --- | --- |
-| [Scheduled backups to S3](#scheduled-backups-to-s3) | Daily, set and forget |
-| `pg_dump` of the database | Daily, if you don't use scheduled backups |
-| Metadata export | Weekly, kept alongside the dump |
-| Upload libraries | With your normal file backups |
-| `credentials` volume or `.env` | With your database backup |
-| Restore drill | Once, now |
+| What                                                | How often                                 |
+| --------------------------------------------------- | ----------------------------------------- |
+| [Scheduled backups to S3](#scheduled-backups-to-s3) | Daily, set and forget                     |
+| `pg_dump` of the database                           | Daily, if you don't use scheduled backups |
+| Metadata export                                     | Weekly, kept alongside the dump           |
+| Upload libraries                                    | With your normal file backups             |
+| `credentials` volume or `.env`                      | With your database backup                 |
+| Restore drill                                       | Once, now                                 |
 
 ## The restore drill
 

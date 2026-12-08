@@ -14,7 +14,7 @@ Not sure what a screen is for? Start with [A Tour of PrintBench](/getting-starte
 - [Models](/guide/models): the model page, the 3D viewer, editing details and the file tree.
 - [Model Packages](/guide/packages): bundles that keep shared files together with independent child models.
 - [Downloads](/guide/downloads): single files, whole-model ZIPs and resumable transfers.
-- [Removing Models](/guide/removing): *remove from library* versus *delete the files*.
+- [Removing Models](/guide/removing): _remove from library_ versus _delete the files_.
 
 ## Getting files in
 
@@ -38,14 +38,14 @@ Not sure what a screen is for? Start with [A Tour of PrintBench](/getting-starte
 
 What you can do depends on your role. A short version:
 
-| | Viewer | Member | Admin |
-| --- | :---: | :---: | :---: |
-| Browse, search, download, like | ✅ | ✅ | ✅ |
-| Add requests to the print queue | ✅ | ✅ | ✅ |
-| Edit models, tags, collections, creators | | ✅ | ✅ |
-| Upload and import | | ✅ | ✅ |
-| Log prints, run the queue, send to a printer | | ✅ | ✅ |
-| Trigger scans, resolve health problems | | ✅ | ✅ |
-| Libraries, printers, users, settings | | | ✅ |
+|                                              | Viewer | Member | Admin |
+| -------------------------------------------- | :----: | :----: | :---: |
+| Browse, search, download, like               |   ✅   |   ✅   |  ✅   |
+| Add requests to the print queue              |   ✅   |   ✅   |  ✅   |
+| Edit models, tags, collections, creators     |        |   ✅   |  ✅   |
+| Upload and import                            |        |   ✅   |  ✅   |
+| Log prints, run the queue, send to a printer |        |   ✅   |  ✅   |
+| Trigger scans, resolve health problems       |        |   ✅   |  ✅   |
+| Libraries, printers, users, settings         |        |        |  ✅   |
 
 The full matrix is in [Roles & Permissions](/reference/roles).

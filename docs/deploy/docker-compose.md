@@ -4,12 +4,12 @@ For a new install on this computer, start with the [Quick Start](/getting-starte
 
 ## Services
 
-| Service | Image | Notes |
-| --- | --- | --- |
-| `db` | `postgres:18-alpine` | Data in the `pgdata` volume, mounted at `/var/lib/postgresql`. Has a healthcheck; `web` and `worker` wait for it. |
-| `web` | Built from `docker/Dockerfile`, command `web` | Healthcheck calls `/api/health`. |
-| `worker` | Same image, command `worker` | Scanning, thumbnails, uploads, ZIPs and schedules. |
-| `nginx` | Built from `docker/nginx.Dockerfile` | Exposes port 80 inside the network only. |
+| Service  | Image                                         | Notes                                                                                                             |
+| -------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `db`     | `postgres:18-alpine`                          | Data in the `pgdata` volume, mounted at `/var/lib/postgresql`. Has a healthcheck; `web` and `worker` wait for it. |
+| `web`    | Built from `docker/Dockerfile`, command `web` | Healthcheck calls `/api/health`.                                                                                  |
+| `worker` | Same image, command `worker`                  | Scanning, thumbnails, uploads, ZIPs and schedules.                                                                |
+| `nginx`  | Built from `docker/nginx.Dockerfile`          | Exposes port 80 inside the network only.                                                                          |
 
 Two volumes: `pgdata` (the database) and `previews` (mounted at `/data`, thumbnails, derived assets, upload staging and upload libraries).
 
@@ -21,13 +21,13 @@ cp .env.example .env
 
 Set these before starting anything:
 
-| Variable | What it is |
-| --- | --- |
-| `POSTGRES_PASSWORD` | Anything long. It never leaves the Compose network. Required; there is no default. |
-| `BETTER_AUTH_SECRET` | `openssl rand -base64 32`. **See the warning below.** Required. |
-| `APP_URL` | The address people will actually type, including scheme. |
-| `BETTER_AUTH_URL` | The same value. |
-| `LIBRARY_PATH` | Host folder holding your print files. Mounted read-only. |
+| Variable             | What it is                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `POSTGRES_PASSWORD`  | Anything long. It never leaves the Compose network. Required; there is no default. |
+| `BETTER_AUTH_SECRET` | `openssl rand -base64 32`. **See the warning below.** Required.                    |
+| `APP_URL`            | The address people will actually type, including scheme.                           |
+| `BETTER_AUTH_URL`    | The same value.                                                                    |
+| `LIBRARY_PATH`       | Host folder holding your print files. Mounted read-only.                           |
 
 ::: danger `BETTER_AUTH_SECRET` is not just a session key
 It also derives the encryption key for stored printer API keys and S3 secrets, and signs the short-lived links used for slicer hand-off, uploads and ZIP downloads. Changing it signs everyone out **and** makes stored printer credentials unreadable; they will need re-entering. Back it up with your database.
@@ -41,10 +41,10 @@ Existing collections are read-only by default. Set `LIBRARY_READ_ONLY=false` to 
 
 Compose also sets these on the containers. You only need to change them if you change the mounts:
 
-| Variable | What it is |
-| --- | --- |
-| `LIBRARY_ROOTS` | Where an admin may point a library. Confines the folder picker so browsing can't wander outside what's mounted. |
-| `ACCEL_MOUNTS` | Maps nginx's internal locations to filesystem roots. **Must match `docker/nginx.conf`**; a mismatch shows up as downloads 404ing while the app thinks they succeeded. |
+| Variable        | What it is                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `LIBRARY_ROOTS` | Where an admin may point a library. Confines the folder picker so browsing can't wander outside what's mounted.                                                       |
+| `ACCEL_MOUNTS`  | Maps nginx's internal locations to filesystem roots. **Must match `docker/nginx.conf`**; a mismatch shows up as downloads 404ing while the app thinks they succeeded. |
 
 ## Start it
 

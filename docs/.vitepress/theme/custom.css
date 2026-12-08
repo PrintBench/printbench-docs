@@ -31,7 +31,6 @@
   cursor: zoom-in;
 }
 
-
 /* The logo/title is pinned over the sidebar column, so start the nav search
    after that column instead of underneath the title. */
 @media (min-width: 960px) {

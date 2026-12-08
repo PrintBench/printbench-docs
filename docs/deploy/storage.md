@@ -2,11 +2,11 @@
 
 PrintBench has three storage concerns, and they aren't equally precious.
 
-| Path in the containers | Holds | If you lose it |
-| --- | --- | --- |
-| `/libraries` (your `LIBRARY_PATH`) | The model files you already have | The models, but you already back these up. |
-| `/data` (the `previews` volume) | Thumbnails, derived assets, upload staging, upload libraries (`/data/libraries`) | Thumbnails regenerate on a scan. **Upload libraries are real data**; back them up. |
-| `/var/lib/postgresql` (the `pgdata` volume) | The database | Everything you typed, unless you have sidecars or a backup. |
+| Path in the containers                      | Holds                                                                            | If you lose it                                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `/libraries` (your `LIBRARY_PATH`)          | The model files you already have                                                 | The models, but you already back these up.                                         |
+| `/data` (the `previews` volume)             | Thumbnails, derived assets, upload staging, upload libraries (`/data/libraries`) | Thumbnails regenerate on a scan. **Upload libraries are real data**; back them up. |
+| `/var/lib/postgresql` (the `pgdata` volume) | The database                                                                     | Everything you typed, unless you have sidecars or a backup.                        |
 
 ## Local folders
 
@@ -31,11 +31,11 @@ A NAS share is just a path: mount it on the **host** and point `LIBRARY_PATH` at
 - It aborts if the root is unreadable.
 - It aborts if the root is empty while the database knows of models.
 - It aborts if more than **20%** of models would be marked missing.
-- The nightly archive sweep skips any library where *every* model is missing.
+- The nightly archive sweep skips any library where _every_ model is missing.
 
 You have to remount and rescan; nothing is deleted in the meantime. See [Safety Guards](/concepts/safety).
 
-Make sure the share is mounted *before* Docker starts the containers (for example with a systemd dependency), so the bind mount doesn't capture an empty directory.
+Make sure the share is mounted _before_ Docker starts the containers (for example with a systemd dependency), so the bind mount doesn't capture an empty directory.
 
 ## Permissions
 

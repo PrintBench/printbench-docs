@@ -14,7 +14,7 @@ Every signed-in user can change their password under **Account settings → Pass
 
 ## Forgotten your password?
 
-There is no email delivery in PrintBench, so the *Forgot password?* page can't send you a link. Ask an admin: they create a private, single-use reset link for you under **Users**. See [Password Recovery](/admin/password-recovery).
+There is no email delivery in PrintBench, so the _Forgot password?_ page can't send you a link. Ask an admin: they create a private, single-use reset link for you under **Users**. See [Password Recovery](/admin/password-recovery).
 
 ## Model-site connections
 

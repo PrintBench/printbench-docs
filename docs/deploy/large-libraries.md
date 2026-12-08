@@ -52,9 +52,9 @@ Switch the flag off and recreate the worker after collecting logs. The diagnosti
 
 ## Tuning
 
-| Setting | Effect |
-| --- | --- |
-| `RENDER_CONCURRENCY` | Concurrency of the CPU-bound render/analyse pool. Defaults to CPU count minus one. Lower it on a small host to reduce peak memory. |
-| Container memory limit | Give the worker comfortable headroom; a hard limit shows up as an abrupt exit. |
-| Scan schedule | Fast scans skip unchanged directories; use deep scans sparingly on very large libraries. |
-| Live watching | Costs one inotify watch per directory; leave it off on huge trees. See [Scanning & Schedules](/admin/scanning#live-watching). |
+| Setting                | Effect                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `RENDER_CONCURRENCY`   | Concurrency of the CPU-bound render/analyse pool. Defaults to CPU count minus one. Lower it on a small host to reduce peak memory. |
+| Container memory limit | Give the worker comfortable headroom; a hard limit shows up as an abrupt exit.                                                     |
+| Scan schedule          | Fast scans skip unchanged directories; use deep scans sparingly on very large libraries.                                           |
+| Live watching          | Costs one inotify watch per directory; leave it off on huge trees. See [Scanning & Schedules](/admin/scanning#live-watching).      |

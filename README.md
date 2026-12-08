@@ -15,7 +15,11 @@ npm ci
 npm run docs:dev      # live-reloading dev server
 npm run docs:build    # production build into docs/.vitepress/dist
 npm run docs:preview  # serve the production build
+npm run format        # Prettier; CI runs npm run format:check
 ```
+
+Generated pages (release notes, `contributing/releasing.md` and `.vitepress/shared/`) are
+excluded in `.prettierignore`: they must match `npm run docs:sync` byte for byte.
 
 ## Layout
 

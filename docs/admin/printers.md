@@ -8,11 +8,11 @@ You don't need to add anything here to use **Open in…**. That works with any s
 
 ## Supported printer software
 
-| Type | Notes |
-| --- | --- |
-| **OctoPrint** | The API key is under *Settings → Application Keys*. |
-| **Moonraker** (Klipper / Fluidd / Mainsail) | Usually needs no key on a trusted LAN. |
-| **PrusaLink** (Prusa MK4, XL, Mini) | The key is on the printer under *Settings → Network*. |
+| Type                                        | Notes                                                 |
+| ------------------------------------------- | ----------------------------------------------------- |
+| **OctoPrint**                               | The API key is under _Settings → Application Keys_.   |
+| **Moonraker** (Klipper / Fluidd / Mainsail) | Usually needs no key on a trusted LAN.                |
+| **PrusaLink** (Prusa MK4, XL, Mini)         | The key is on the printer under _Settings → Network_. |
 
 ## Adding a printer
 
@@ -29,8 +29,8 @@ You don't need to add anything here to use **Open in…**. That works with any s
 
 It reports the actual problem rather than a generic failure, for example:
 
-- *Could not resolve …*: DNS. Inside Docker, remember the container can only reach what its network can; use an IP address if a `.local` name doesn't resolve.
-- *The printer rejected the API key.*
+- _Could not resolve …_: DNS. Inside Docker, remember the container can only reach what its network can; use an IP address if a `.local` name doesn't resolve.
+- _The printer rejected the API key._
 
 ## Where Send appears
 
@@ -46,4 +46,4 @@ Use the edit and remove controls on a printer's row. Removing a printer doesn't 
 
 ## Network reachability
 
-The **web** process talks to the printer, so the printer must be reachable *from the web container*. A printer on your LAN is normally reachable from a Docker host on that LAN; one behind a different VLAN or on a different network may need routing or firewall changes.
+The **web** process talks to the printer, so the printer must be reachable _from the web container_. A printer on your LAN is normally reachable from a Docker host on that LAN; one behind a different VLAN or on a different network may need routing or firewall changes.
