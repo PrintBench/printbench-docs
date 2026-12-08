@@ -35,6 +35,7 @@ Tokens, scopes and expiry are covered in [Tokens & Scopes](/api/tokens).
 | Page | Contents |
 | --- | --- |
 | [Tokens & Scopes](/api/tokens) | Making a token, what each scope allows, expiry and revoking. |
+| [Connecting an App](/api/apps) | How an app asks for an instance and a token, checks them and keeps them. |
 | [Requests & Responses](/api/conventions) | Paging, errors, retries with `Idempotency-Key`, rate limits. |
 | [Endpoints](/api/endpoints) | Every endpoint, grouped, with the scope it needs. |
 | [Uploads & Imports](/api/uploads) | Sending files with tus, and importing from MakerWorld, Printables and Thingiverse. |

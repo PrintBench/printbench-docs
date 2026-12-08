@@ -16,6 +16,8 @@ Open **Account settings → API tokens**:
 
 Give each app its own token with the fewest scopes it needs. Then revoking one app's access leaves the others working, and a leaked token can do less.
 
+Building an app that others will connect? See [Connecting an App](/api/apps).
+
 ## Scopes
 
 | Scope | Lets a token… | Least role |

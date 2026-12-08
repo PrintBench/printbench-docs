@@ -70,6 +70,7 @@ const sidebar = [
     link: "/api/index",
     items: [
       { text: "Tokens & Scopes", link: "/api/tokens" },
+      { text: "Connecting an App", link: "/api/apps" },
       { text: "Requests & Responses", link: "/api/conventions" },
       { text: "Endpoints", link: "/api/endpoints" },
       { text: "Uploads & Imports", link: "/api/uploads" },
