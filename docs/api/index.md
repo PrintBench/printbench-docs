@@ -32,17 +32,17 @@ Tokens, scopes and expiry are covered in [Tokens & Scopes](/api/tokens).
 
 ## Pages in this section
 
-| Page | Contents |
-| --- | --- |
-| [Tokens & Scopes](/api/tokens) | Making a token, what each scope allows, expiry and revoking. |
-| [Connecting an App](/api/apps) | How an app asks for an instance and a token, checks them and keeps them. |
-| [Requests & Responses](/api/conventions) | Paging, errors, retries with `Idempotency-Key`, rate limits. |
-| [Endpoints](/api/endpoints) | Every endpoint, grouped, with the scope it needs. |
-| [Uploads & Imports](/api/uploads) | Sending files with tus, and importing from MakerWorld, Printables and Thingiverse. |
-| [Webhooks](/api/webhooks) | Being told when something changes, and checking the signature. |
-| [Errors](/api/errors/) | Every error code, and what to do about it. |
-| [Clipper Routes](/api/clipper) | The browser clipper's old routes, and when they stop working. |
-| [API Changelog](/api/changelog) | What changed in the API, release by release. |
+| Page                                     | Contents                                                                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Tokens & Scopes](/api/tokens)           | Making a token, what each scope allows, expiry and revoking.                       |
+| [Connecting an App](/api/apps)           | How an app asks for an instance and a token, checks them and keeps them.           |
+| [Requests & Responses](/api/conventions) | Paging, errors, retries with `Idempotency-Key`, rate limits.                       |
+| [Endpoints](/api/endpoints)              | Every endpoint, grouped, with the scope it needs.                                  |
+| [Uploads & Imports](/api/uploads)        | Sending files with tus, and importing from MakerWorld, Printables and Thingiverse. |
+| [Webhooks](/api/webhooks)                | Being told when something changes, and checking the signature.                     |
+| [Errors](/api/errors/)                   | Every error code, and what to do about it.                                         |
+| [Clipper Routes](/api/clipper)           | The browser clipper's old routes, and when they stop working.                      |
+| [API Changelog](/api/changelog)          | What changed in the API, release by release.                                       |
 
 ## Things to know
 

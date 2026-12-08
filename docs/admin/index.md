@@ -2,18 +2,18 @@
 
 These pages are for admins: the people who decide what PrintBench indexes, who can use it and what it's connected to. Everything here lives under **Manage** in the sidebar and needs the **admin** role (scanning is also open to members).
 
-| Page | What it covers |
-| --- | --- |
-| [Libraries](/admin/libraries) | Adding, editing and removing libraries, the two kinds, grouping modes, removed models. |
-| [Storage](/admin/storage) | S3 connections: buckets and keys shared by libraries, rotating and withdrawing them. |
-| [Scanning & Schedules](/admin/scanning) | Fast and deep scans, schedules, live watching and the safety aborts. |
-| [Users & Roles](/admin/users) | Invitations, creating accounts, roles, suspending and deleting. |
-| [Password Recovery](/admin/password-recovery) | Reset links without email, and the command-line fallback. |
-| [Instance Settings](/admin/settings) | Site name, default role, grace period, sidecars, viewer limit, sharing, update checks. |
-| [Printers](/admin/printers) | Connecting OctoPrint, Moonraker and PrusaLink. |
-| [Library Health](/admin/health) | The nine kinds of problem and how to clear them. |
-| [API tokens](/api/tokens#for-admins) | **Manage → API**: every token on the instance, and the token policy. |
-| [Webhooks](/api/webhooks) | **Manage → Webhooks**: sending signed events to Home Assistant, n8n and the like. |
+| Page                                          | What it covers                                                                         |
+| --------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [Libraries](/admin/libraries)                 | Adding, editing and removing libraries, the two kinds, grouping modes, removed models. |
+| [Storage](/admin/storage)                     | S3 connections: buckets and keys shared by libraries, rotating and withdrawing them.   |
+| [Scanning & Schedules](/admin/scanning)       | Fast and deep scans, schedules, live watching and the safety aborts.                   |
+| [Users & Roles](/admin/users)                 | Invitations, creating accounts, roles, suspending and deleting.                        |
+| [Password Recovery](/admin/password-recovery) | Reset links without email, and the command-line fallback.                              |
+| [Instance Settings](/admin/settings)          | Site name, default role, grace period, sidecars, viewer limit, sharing, update checks. |
+| [Printers](/admin/printers)                   | Connecting OctoPrint, Moonraker and PrusaLink.                                         |
+| [Library Health](/admin/health)               | The nine kinds of problem and how to clear them.                                       |
+| [API tokens](/api/tokens#for-admins)          | **Manage → API**: every token on the instance, and the token policy.                   |
+| [Webhooks](/api/webhooks)                     | **Manage → Webhooks**: sending signed events to Home Assistant, n8n and the like.      |
 
 ## A short operating checklist
 

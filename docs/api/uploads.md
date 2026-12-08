@@ -46,14 +46,21 @@ import { createReadStream, statSync } from "node:fs";
 import * as tus from "tus-js-client";
 
 const api = "https://printbench.example.com/api/v1";
-const headers = { Authorization: `Bearer ${process.env.TOKEN}`, "Content-Type": "application/json" };
+const headers = {
+  Authorization: `Bearer ${process.env.TOKEN}`,
+  "Content-Type": "application/json",
+};
 const file = "red-dragon.stl";
 const size = statSync(file).size;
 
 const ticket = await fetch(`${api}/uploads`, {
   method: "POST",
   headers,
-  body: JSON.stringify({ libraryId: process.env.LIBRARY_ID, path: `dragons/${file}`, size }),
+  body: JSON.stringify({
+    libraryId: process.env.LIBRARY_ID,
+    path: `dragons/${file}`,
+    size,
+  }),
 }).then((response) => response.json());
 
 await new Promise((resolve, reject) => {
