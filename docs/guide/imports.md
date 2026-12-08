@@ -34,7 +34,8 @@ Install PrintBench v0.8.0 or later and download the matching clipper from
   `about:addons`, open the gear menu and choose **Install Add-on From File**.
 
 In PrintBench, open **Account settings → Browser clipper** and generate a token
-for your browser profile. In the extension settings, enter your PrintBench address
+for your browser profile. An [API token](/api/tokens) made with the **Browser
+clipper** preset works too. In the extension settings, enter your PrintBench address
 and paste the token. Approve browser access to that address. Use HTTPS for remote
 installations.
 

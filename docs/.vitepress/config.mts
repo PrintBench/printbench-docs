@@ -66,6 +66,20 @@ const sidebar = [
     ],
   },
   {
+    text: "API",
+    link: "/api/index",
+    items: [
+      { text: "Tokens & Scopes", link: "/api/tokens" },
+      { text: "Requests & Responses", link: "/api/conventions" },
+      { text: "Endpoints", link: "/api/endpoints" },
+      { text: "Uploads & Imports", link: "/api/uploads" },
+      { text: "Webhooks", link: "/api/webhooks" },
+      { text: "Errors", link: "/api/errors/" },
+      { text: "Clipper Routes", link: "/api/clipper" },
+      { text: "API Changelog", link: "/api/changelog" },
+    ],
+  },
+  {
     text: "How It Works",
     link: "/concepts/index",
     items: [
