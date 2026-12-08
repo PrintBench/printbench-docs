@@ -8,7 +8,7 @@ The sidebar is the map of the app. What you see depends on your [role](/referenc
 
 | Item | Who sees it | What it is |
 | --- | --- | --- |
-| **Dashboard** | Everyone | Waiting-to-print requests, recently added models and latest prints. |
+| **Dashboard** | Everyone | Waiting-to-print requests, recently added models and latest prints. Members and admins also see any [monitored Bambu printers](/guide/slicers-and-printers#following-a-bambu-print). |
 | **Search** | Everyone | Full-text search with filters. See [Search & Filters](/guide/search). |
 | **Models** | Everyone | Every model in the library, as a grid. |
 | **Print queue** | Everyone | Things people have asked you to print, with a pill counting those still to print. See [Print Queue](/guide/print-queue). |
@@ -32,7 +32,7 @@ See [Tags, Creators & Collections](/guide/organising).
 | --- | --- | --- |
 | **Account settings** | Members and admins (everyone via the account menu) | Change your password; members and admins can also connect MakerWorld and Thingiverse. See [Your Account](/guide/account). |
 | **Libraries** | Admins | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries). |
-| **Printers** | Admins | Connect OctoPrint, Moonraker or PrusaLink. See [Printers](/admin/printers). |
+| **Printers** | Admins | Connect OctoPrint, Moonraker or PrusaLink, or Bambu Cloud status. See [Printers](/admin/printers). |
 | **Library health** | Admins | Problems found in the library. See [Library Health](/admin/health). |
 | **Users** | Admins | Invitations, roles, password resets. See [Users & Roles](/admin/users). |
 | **Settings** | Admins | Instance-wide options. See [Instance Settings](/admin/settings). |

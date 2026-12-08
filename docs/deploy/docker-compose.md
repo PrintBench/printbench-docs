@@ -30,7 +30,7 @@ Set these before starting anything:
 | `LIBRARY_PATH` | Host folder holding your print files. Mounted read-only. |
 
 ::: danger `BETTER_AUTH_SECRET` is not just a session key
-It also derives the encryption key for stored printer API keys and S3 secrets, and signs the short-lived links used for slicer hand-off, uploads and ZIP downloads. Changing it signs everyone out **and** makes stored printer credentials unreadable; they will need re-entering. Back it up with your database.
+It also derives the encryption key for stored printer API keys, S3 secrets and the Bambu Cloud sign-in, and signs the short-lived links used for slicer hand-off, uploads and ZIP downloads. Changing it signs everyone out **and** makes stored printer credentials unreadable; they will need re-entering. Back it up with your database.
 :::
 
 ### Read-only by default

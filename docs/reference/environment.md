@@ -9,7 +9,7 @@ For source-based deployments, copy `.env.example` to `.env` and edit it. Docker 
 | Variable | Required | Description |
 | --- | :---: | --- |
 | `POSTGRES_PASSWORD` | ✅ | Password for the bundled Postgres. No default. Compose refuses to start without it. |
-| `BETTER_AUTH_SECRET` | ✅ | Signs sessions and links, and derives the key that encrypts stored printer, S3 and import credentials. Generate with `openssl rand -base64 32`. **Back it up; rotating it signs everyone out and makes stored credentials unreadable.** |
+| `BETTER_AUTH_SECRET` | ✅ | Signs sessions and links, and derives the key that encrypts stored printer, S3, import and Bambu Cloud credentials. Generate with `openssl rand -base64 32`. **Back it up; rotating it signs everyone out and makes stored credentials unreadable.** |
 
 ## Your library
 

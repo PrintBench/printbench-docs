@@ -29,7 +29,7 @@ Two application processes run from one image, with nginx in front of them:
 
 ## Before you deploy on a server
 
-1. **Generate a real `BETTER_AUTH_SECRET`** (`openssl rand -base64 32`) and keep it. It signs sessions and links and encrypts stored printer and S3 credentials.
+1. **Generate a real `BETTER_AUTH_SECRET`** (`openssl rand -base64 32`) and keep it. It signs sessions and links and encrypts stored printer, S3 and Bambu Cloud credentials.
 2. **Set `APP_URL` and `BETTER_AUTH_URL`** to the address people will actually type, including the scheme.
 3. **Terminate TLS in front of the stack**: don't expose it to the internet over plain HTTP.
 4. **Use persistent volumes** for the database and the data directory.

@@ -36,6 +36,17 @@ See [Safety Guards](/concepts/safety) and [Metadata & Sidecars](/concepts/sideca
 
 The card above the switch shows the version you're running, whether anything newer exists, and a **Check now** button. See [Update Notifications](/deploy/update-notifications).
 
+## API
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| **Longest token lifetime** | 365 days | Expiry choices longer than this are hidden when someone makes an API token. `0` means no limit. Existing tokens keep their dates. |
+| **Allow tokens that never expire** | Off | Convenient for an automation that should keep working, but a leaked token then works until someone revokes it. |
+| **Requests per token** | 600 a minute | Each token may make this many requests a minute, with short bursts allowed. A client over the limit is told when to try again. |
+| **Allow webhooks to private network addresses** | On | Lets webhooks reach services on your network, such as Home Assistant or n8n. Cloud metadata and link-local addresses are always refused. |
+
+See [Tokens & Scopes](/api/tokens) and [Webhooks](/api/webhooks).
+
 ## What isn't here
 
 Environment-level settings (database, secrets, ports, storage roots) are set in `.env` and the Compose files, not in the UI. See [Environment Variables](/reference/environment).

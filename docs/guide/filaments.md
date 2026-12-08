@@ -28,7 +28,7 @@ Choose **Add spool**. To start from the catalogue, type in **Find in catalogue**
 
 You can still select an existing filament, or enter its details by hand in the same form. Nominal and starting weights default to 1,000 g; enter the actual remaining weight for a partially used roll. Empty spool weight is optional and helps when weighing later.
 
-Search by product, brand, material, colour or spool label. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. Each spool defaults to a low-stock threshold of 100 g, which you can change.
+Search by product, brand, material, colour or spool label. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. Use **Review empty spools** on the dashboard to open the filtered list. Each spool defaults to a low-stock threshold of 100 g, which you can change.
 
 Open a spool to edit its details, duplicate it for a new roll, or archive it. Duplication asks for the new roll's starting weight. Editing filament specifications updates all its spools, while historical print details remain as recorded. Archiving a filament also hides its spools from active inventory; restoring it respects each spool's own archive state.
 
@@ -55,7 +55,7 @@ PrintBench totals the grams and estimates cost using each roll's purchase cost d
 
 Stock is deducted for finished **successful, partial and failed** prints. In-progress amounts are estimates and do not deduct stock. Editing usage applies only the difference; deleting a print reverses its usage. Manual corrections remain in the history when later print edits adjust consumption.
 
-If recorded usage exceeds tracked stock, the print still saves. The spool shows a negative balance and **Needs correction**; weigh it or enter an updated remaining weight.
+If recorded usage exceeds tracked stock, PrintBench rejects the save. Adjust the usage or weigh the spool and correct its remaining weight before saving again.
 
 Manual logging without inventory still works. Marking a queue request done creates its usual basic print log; edit that log to add spools afterward. Archived spools can remain on existing logs but cannot be added to new usage.
 

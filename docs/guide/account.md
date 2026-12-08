@@ -25,6 +25,10 @@ Members and admins also see connection forms for importing models:
 
 Credentials are per user, encrypted at rest and never shown again after saving. See [Importing from Model Sites](/guide/imports#connecting-your-accounts).
 
+## API tokens
+
+**Account settings → API tokens** makes tokens that let scripts and other apps, such as Home Assistant or a print-farm dashboard, use PrintBench as you. Each token carries scopes that limit what it may do, and can never do more than your role allows. A token is shown once, when it is made; revoke one here when you stop using it. See [Tokens & Scopes](/api/tokens).
+
 ## Help and documentation
 
 **Help and documentation** in the account menu opens this site, <https://docs.printbench.app/>, in a new tab. It is a link out rather than a page inside PrintBench, so your instance doesn't carry a copy of the documentation and the guide can be corrected without upgrading.
