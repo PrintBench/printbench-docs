@@ -31,17 +31,17 @@ docker compose logs --tail=200 web worker
 
 ## Scanning
 
-**Scanning does nothing.** Check the library has scanning enabled and a schedule (**Manage → Libraries**). Scheduled scans are *fast* scans, which trust directory timestamps; run a **deep scan** by hand if files were edited in place.
+**Scanning does nothing.** Check the library has scanning enabled and a schedule (**Manage → Libraries**). Scheduled scans are _fast_ scans, which trust directory timestamps; run a **deep scan** by hand if files were edited in place.
 
 ### A scan aborted
 
 That's deliberate. Look at **Manage → Libraries** for the reason:
 
-| Reason | Meaning |
-| --- | --- |
-| `storage_unavailable` | The root couldn't be read. |
-| `empty_root` | The root is empty but the database knows of models. |
-| `mass_disappearance` | More than 20% of models vanished at once, which is nearly always an unmounted drive, not a deletion. |
+| Reason                | Meaning                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| `storage_unavailable` | The root couldn't be read.                                                                           |
+| `empty_root`          | The root is empty but the database knows of models.                                                  |
+| `mass_disappearance`  | More than 20% of models vanished at once, which is nearly always an unmounted drive, not a deletion. |
 
 Remount and rescan.
 
@@ -69,7 +69,7 @@ Change the library's grouping mode, or drop a `.printbench.json` in the folder y
 
 **Uploads fail near the end of a large file.** For S3, the key is missing `s3:AbortMultipartUpload`, or the data volume ran out of space while staging. Otherwise check proxy request buffering and timeouts.
 
-**Uploads aren't accepted.** No library of the *somewhere to upload to* kind exists. Add one under [Libraries](/admin/libraries).
+**Uploads aren't accepted.** No library of the _somewhere to upload to_ kind exists. Add one under [Libraries](/admin/libraries).
 
 ## Filament catalogue
 
@@ -81,9 +81,9 @@ Check for out-of-memory exits and enable `WORKER_MEMORY_LOG=1`. See [Large Libra
 
 ## Printers and imports
 
-**Send to printer fails.** Use **Test connection** on **Manage → Printers**; it reports what's wrong ("Could not resolve …", "The printer rejected the API key"). The *web* container must be able to reach the printer.
+**Send to printer fails.** Use **Test connection** on **Manage → Printers**; it reports what's wrong ("Could not resolve …", "The printer rejected the API key"). The _web_ container must be able to reach the printer.
 
-**Bambu printer status doesn't appear.** The badge on the **Bambu Cloud** card under **Manage → Printers** says why: see [Connection status](/admin/printers#connection-status). The *worker* needs outbound TLS to `us.mqtt.bambulab.com` on port 8883, which firewalls often block. Check at least one printer is ticked under **Show on Dashboard**.
+**Bambu printer status doesn't appear.** The badge on the **Bambu Cloud** card under **Manage → Printers** says why: see [Connection status](/admin/printers#connection-status). The _worker_ needs outbound TLS to `us.mqtt.bambulab.com` on port 8883, which firewalls often block. Check at least one printer is ticked under **Show on Dashboard**.
 
 **A MakerWorld import fails.** The saved cookie may have expired, or the provider changed its response. These endpoints are unofficial. See [Importing from Model Sites](/guide/imports#limits-and-caveats).
 

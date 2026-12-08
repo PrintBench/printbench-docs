@@ -18,21 +18,21 @@ Domain logic lives in the framework-free packages so that both processes can imp
 
 ## `packages/core`
 
-| Folder | What it holds |
-| --- | --- |
-| `library` | Grouping, walker, media types, path rules, library roots. |
-| `scan` | Scan service, schedules, prune/archive, per-library scan lock. |
-| `search` | The search service and the vector refresh. |
-| `policy` | `can()` and the role/action table. |
-| `storage` | The storage interface, local and S3 adapters, file delivery, moves. |
-| `sidecar` | Reading and writing `.printbench.json` and package sidecars. |
-| `import` | MakerWorld, Printables and Thingiverse providers and network guards. |
+| Folder     | What it holds                                                                    |
+| ---------- | -------------------------------------------------------------------------------- |
+| `library`  | Grouping, walker, media types, path rules, library roots.                        |
+| `scan`     | Scan service, schedules, prune/archive, per-library scan lock.                   |
+| `search`   | The search service and the vector refresh.                                       |
+| `policy`   | `can()` and the role/action table.                                               |
+| `storage`  | The storage interface, local and S3 adapters, file delivery, moves.              |
+| `sidecar`  | Reading and writing `.printbench.json` and package sidecars.                     |
+| `import`   | MakerWorld, Printables and Thingiverse providers and network guards.             |
 | `services` | Models, browsing, lists, prints, print requests, share links, invites, printers. |
-| `health` | Problem kinds and the detectors. |
-| `settings` | The instance settings service. |
-| `slicer` | G-code metadata reading. |
-| `previews` | Preview status and storage. |
-| `security` | Secret box, signed links. |
+| `health`   | Problem kinds and the detectors.                                                 |
+| `settings` | The instance settings service.                                                   |
+| `slicer`   | G-code metadata reading.                                                         |
+| `previews` | Preview status and storage.                                                      |
+| `security` | Secret box, signed links.                                                        |
 
 ## `apps/web`
 
@@ -48,4 +48,4 @@ Drizzle schema, one file per area (`models`, `libraries`, `prints`, `requests`, 
 
 ## Where to put new code
 
-**New domain logic belongs in `packages/`, not in a route handler.** If a rule about what a library *is* ends up in `apps/web`, the worker can't enforce it.
+**New domain logic belongs in `packages/`, not in a route handler.** If a rule about what a library _is_ ends up in `apps/web`, the worker can't enforce it.

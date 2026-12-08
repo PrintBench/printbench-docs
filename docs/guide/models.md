@@ -19,23 +19,23 @@ The preview defaults to the **thumbnail**. When both exist, **Thumbnail** and **
 The 3D viewer loads meshes up to a size limit (an admin setting; see [Instance Settings](/admin/settings)). Bigger models show their thumbnail instead, with the option to load anyway.
 
 ::: tip Where thumbnails come from
-If a 3MF exported from a slicer contains an embedded plate render, PrintBench uses that in preference to rasterising. Otherwise it renders one itself. Model cards show the *printable* format (STL, 3MF…) even when the chosen artwork is an image such as a WEBP. See [Previews & Thumbnails](/concepts/previews).
+If a 3MF exported from a slicer contains an embedded plate render, PrintBench uses that in preference to rasterising. Otherwise it renders one itself. Model cards show the _printable_ format (STL, 3MF…) even when the chosen artwork is an image such as a WEBP. See [Previews & Thumbnails](/concepts/previews).
 :::
 
 ### Header actions
 
 ![The Collections menu on a model page](/images/guide/model-collections.png)
 
-| Action | Who | What it does |
-| --- | --- | --- |
-| ❤️ **Like** | Everyone | Adds the model to your private [Liked](/guide/organising#liked) list. |
-| **Add to print queue** | Everyone | Raises a [print request](/guide/print-queue) linked to this model. |
-| **Collections** | Members | Add or remove the model from [collections](/guide/organising#collections). |
-| **Share** | Members | Create or revoke a [share link](/guide/sharing). Only shown if sharing is enabled. |
-| **Move** | Members | Move the model to another library. |
-| **Remove / Delete** | Members | See [Removing Models](/guide/removing). |
-| **Open in slicer** | Everyone | Hand a file to a desktop slicer. One printable file goes straight there; several ask which. See [Slicers & Printers](/guide/slicers-and-printers). |
-| **Download all** | Everyone | The whole model as a ZIP. See [Downloads](/guide/downloads). |
+| Action                 | Who      | What it does                                                                                                                                       |
+| ---------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ❤️ **Like**            | Everyone | Adds the model to your private [Liked](/guide/organising#liked) list.                                                                              |
+| **Add to print queue** | Everyone | Raises a [print request](/guide/print-queue) linked to this model.                                                                                 |
+| **Collections**        | Members  | Add or remove the model from [collections](/guide/organising#collections).                                                                         |
+| **Share**              | Members  | Create or revoke a [share link](/guide/sharing). Only shown if sharing is enabled.                                                                 |
+| **Move**               | Members  | Move the model to another library.                                                                                                                 |
+| **Remove / Delete**    | Members  | See [Removing Models](/guide/removing).                                                                                                            |
+| **Open in slicer**     | Everyone | Hand a file to a desktop slicer. One printable file goes straight there; several ask which. See [Slicers & Printers](/guide/slicers-and-printers). |
+| **Download all**       | Everyone | The whole model as a ZIP. See [Downloads](/guide/downloads).                                                                                       |
 
 Packages and models that are missing from disk offer fewer actions. A model that can't be found shows a **Missing from disk** badge. See [Safety Guards](/concepts/safety).
 
@@ -59,13 +59,13 @@ Members can edit a model's details:
 
 ![The edit dialog with name, description, creator and licence](/images/guide/model-edit.png)
 
-| Field | Notes |
-| --- | --- |
-| **Name** | Defaults to a name worked out from the folder. An explicitly edited name is kept. |
+| Field           | Notes                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| **Name**        | Defaults to a name worked out from the folder. An explicitly edited name is kept.             |
 | **Description** | Free text about what the thing is. Distinct from [Notes](#notes) below, which is a dated log. |
-| **Creator** | Created if it doesn't exist yet. |
-| **Licence** | Pick a standard identifier so licences group together. |
-| **Tags** | Add and remove; new tags are created as you type. |
+| **Creator**     | Created if it doesn't exist yet.                                                              |
+| **Licence**     | Pick a standard identifier so licences group together.                                        |
+| **Tags**        | Add and remove; new tags are created as you type.                                             |
 
 In a library PrintBench can write to, these are also saved as a [`.printbench.json` sidecar](/concepts/sidecars) beside the model, so they survive losing the database.
 
@@ -95,14 +95,14 @@ Uploading needs the **member** role. You can edit and delete your own photos; on
 
 > First one warped off the bed at 40mm. Raised the bed to 65 and added a brim; second came out clean.
 
-A note can name a **print** from this model's history, or no print at all. Both are ordinary. A problem is usually found on one particular run, while the lesson drawn from it — *print the hinge face down* — outlives that run and belongs to the model. "No particular print" is the default, and the choice only appears once the model has prints to choose from.
+A note can name a **print** from this model's history, or no print at all. Both are ordinary. A problem is usually found on one particular run, while the lesson drawn from it — _print the hinge face down_ — outlives that run and belongs to the model. "No particular print" is the default, and the choice only appears once the model has prints to choose from.
 
 Deleting a print from the history does **not** delete the notes written about it. They stay, and simply stop naming a print: that note is often the only record of why the next print worked.
 
 Writing a note needs the **member** role. You can edit and delete your own; only an admin can change somebody else's, because a note is their account of what they did. See [Roles & Permissions](/reference/roles).
 
 ::: tip Notes or description?
-The **Description** in the edit dialog says what the model *is*, is overwritten whenever anyone edits it, and is written out to the [sidecar](/concepts/sidecars). **Notes** are dated entries that accumulate. If you would want to read it back in order, it's a note.
+The **Description** in the edit dialog says what the model _is_, is overwritten whenever anyone edits it, and is written out to the [sidecar](/concepts/sidecars). **Notes** are dated entries that accumulate. If you would want to read it back in order, it's a note.
 :::
 
 ### Print history

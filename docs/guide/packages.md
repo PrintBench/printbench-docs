@@ -47,15 +47,15 @@ Files inside child model directories stay attached to their own models and are *
 
 The two sidecars do opposite things on purpose:
 
-| File | Declares | Effect on the folders below |
-| --- | --- | --- |
-| `.printbench.json` | One model | **Absorbs** its whole subtree into that single model. |
-| `.printbench-package.json` | A package | **Preserves** every model boundary below it. |
+| File                       | Declares  | Effect on the folders below                           |
+| -------------------------- | --------- | ----------------------------------------------------- |
+| `.printbench.json`         | One model | **Absorbs** its whole subtree into that single model. |
+| `.printbench-package.json` | A package | **Preserves** every model boundary below it.          |
 
 Both files are metadata only. PrintBench continues to index the original directory structure in place and never moves or duplicates creator files.
 
 ## In search
 
-Search has a **Type** facet, *Models* or *Packages*, so you can look at bundles alone or exclude them. See [Search & Filters](/guide/search).
+Search has a **Type** facet, _Models_ or _Packages_, so you can look at bundles alone or exclude them. See [Search & Filters](/guide/search).
 
 See also: [Metadata & Sidecars](/concepts/sidecars) and the [Sidecar File Format](/reference/sidecar-format).

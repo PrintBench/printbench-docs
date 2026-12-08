@@ -38,13 +38,13 @@ For a folder, the picker only shows locations under `LIBRARY_ROOTS`, so browsing
 
 ### Choose how folders become models
 
-PrintBench has to decide which directories are *models*. Pick a grouping mode:
+PrintBench has to decide which directories are _models_. Pick a grouping mode:
 
-| Mode | What it does | Good for |
-| --- | --- | --- |
-| **Each folder** | Every folder holding model files becomes a model. | Most collections. |
-| **Top level** | A folder and everything beneath it is one model. | Sets with variants in sub-folders. |
-| **Fixed depth** | Only folders at a set depth become models. | Rigidly organised libraries. |
+| Mode            | What it does                                      | Good for                           |
+| --------------- | ------------------------------------------------- | ---------------------------------- |
+| **Each folder** | Every folder holding model files becomes a model. | Most collections.                  |
+| **Top level**   | A folder and everything beneath it is one model.  | Sets with variants in sub-folders. |
+| **Fixed depth** | Only folders at a set depth become models.        | Rigidly organised libraries.       |
 
 Common subfolders such as `stl`, `presupported`, `images` and `3mf` always belong to the model above them. The full rules are in [How Models Are Grouped](/concepts/grouping).
 

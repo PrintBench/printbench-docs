@@ -1,0 +1,12 @@
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.source/
+
+# Written by `npm run docs:sync` from the app repository. `docs:check` compares
+# them byte for byte with what it would generate, so formatting them here would
+# fail that check: change the source in PrintBench/printbench instead.
+docs/.vitepress/shared/
+docs/.vitepress/releases.json
+docs/contributing/releasing.md
+docs/releases/

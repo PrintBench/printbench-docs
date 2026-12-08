@@ -10,11 +10,11 @@ The same page can also show what your Bambu printers are doing: see [Bambu Cloud
 
 ## Supported printer software
 
-| Type | Notes |
-| --- | --- |
-| **OctoPrint** | The API key is under *Settings → Application Keys*. |
-| **Moonraker** (Klipper / Fluidd / Mainsail) | Usually needs no key on a trusted LAN. |
-| **PrusaLink** (Prusa MK4, XL, Mini) | The key is on the printer under *Settings → Network*. |
+| Type                                        | Notes                                                 |
+| ------------------------------------------- | ----------------------------------------------------- |
+| **OctoPrint**                               | The API key is under _Settings → Application Keys_.   |
+| **Moonraker** (Klipper / Fluidd / Mainsail) | Usually needs no key on a trusted LAN.                |
+| **PrusaLink** (Prusa MK4, XL, Mini)         | The key is on the printer under _Settings → Network_. |
 
 ## Adding a printer
 
@@ -31,8 +31,8 @@ The same page can also show what your Bambu printers are doing: see [Bambu Cloud
 
 It reports the actual problem rather than a generic failure, for example:
 
-- *Could not resolve …*: DNS. Inside Docker, remember the container can only reach what its network can; use an IP address if a `.local` name doesn't resolve.
-- *The printer rejected the API key.*
+- _Could not resolve …_: DNS. Inside Docker, remember the container can only reach what its network can; use an IP address if a `.local` name doesn't resolve.
+- _The printer rejected the API key._
 
 ## Where Send appears
 
@@ -48,7 +48,7 @@ Use the edit and remove controls on a printer's row. Removing a printer doesn't 
 
 ## Network reachability
 
-The **web** process talks to the printer, so the printer must be reachable *from the web container*. A printer on your LAN is normally reachable from a Docker host on that LAN; one behind a different VLAN or on a different network may need routing or firewall changes.
+The **web** process talks to the printer, so the printer must be reachable _from the web container_. A printer on your LAN is normally reachable from a Docker host on that LAN; one behind a different VLAN or on a different network may need routing or firewall changes.
 
 ## Bambu Cloud status
 
@@ -89,17 +89,17 @@ Your password is passed to Bambu to sign you in and isn't saved. PrintBench keep
 
 The badge on the card updates while the page is open:
 
-| Badge | Meaning | What to do |
-| --- | --- | --- |
-| **Account saved** | Connected, with no printer selected. | Tick a printer. |
-| **Waiting for printer status** | No selected printer has a current report. | Wait a few minutes, and check the printer is on and shows as online in Bambu's own app. |
-| **Broker connected** | Printers are reporting, or Bambu says one is offline. | Nothing. |
-| **Broker unreachable** | The worker can't connect to Bambu. It keeps retrying. | Check [outbound access](#outbound-connections) from the worker. |
-| **Connection lost** | The worker connected, then lost the connection. It keeps retrying. | Usually nothing. If it persists, read the worker log. |
-| **Worker not responding** | The background worker isn't running or has stopped reporting. | Start it, and read its log. A worker that shuts down normally is noticed at once; one that crashes, within about 90 seconds. |
-| **Status not updating** | The worker is running but has recorded nothing for a selected printer. | Read the worker log, and check the web and worker run the same version. |
-| **Sign-in required** | Bambu refused the saved sign-in, or it can no longer be read. | **Reconnect**. |
-| **Status unavailable** | The page couldn't check just now. | Reload, and check PrintBench itself is healthy. |
+| Badge                          | Meaning                                                                | What to do                                                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Account saved**              | Connected, with no printer selected.                                   | Tick a printer.                                                                                                              |
+| **Waiting for printer status** | No selected printer has a current report.                              | Wait a few minutes, and check the printer is on and shows as online in Bambu's own app.                                      |
+| **Broker connected**           | Printers are reporting, or Bambu says one is offline.                  | Nothing.                                                                                                                     |
+| **Broker unreachable**         | The worker can't connect to Bambu. It keeps retrying.                  | Check [outbound access](#outbound-connections) from the worker.                                                              |
+| **Connection lost**            | The worker connected, then lost the connection. It keeps retrying.     | Usually nothing. If it persists, read the worker log.                                                                        |
+| **Worker not responding**      | The background worker isn't running or has stopped reporting.          | Start it, and read its log. A worker that shuts down normally is noticed at once; one that crashes, within about 90 seconds. |
+| **Status not updating**        | The worker is running but has recorded nothing for a selected printer. | Read the worker log, and check the web and worker run the same version.                                                      |
+| **Sign-in required**           | Bambu refused the saved sign-in, or it can no longer be read.          | **Reconnect**.                                                                                                               |
+| **Status unavailable**         | The page couldn't check just now.                                      | Reload, and check PrintBench itself is healthy.                                                                              |
 
 Worker messages about this connection start `[worker] Bambu Cloud:`.
 
@@ -115,9 +115,9 @@ After many attempts in a few minutes, or if Bambu blocks one, sign-in pauses for
 
 ### Outbound connections
 
-| From | To | Used for |
-| --- | --- | --- |
-| **Web** | `api.bambulab.com` and `bambulab.com`, HTTPS (443) | Signing in and listing printers. |
-| **Worker** | `us.mqtt.bambulab.com`, TLS on **8883** | Receiving printer status. |
+| From       | To                                                 | Used for                         |
+| ---------- | -------------------------------------------------- | -------------------------------- |
+| **Web**    | `api.bambulab.com` and `bambulab.com`, HTTPS (443) | Signing in and listing printers. |
+| **Worker** | `us.mqtt.bambulab.com`, TLS on **8883**            | Receiving printer status.        |
 
 Nothing needs to be opened inbound. These connections are only made once an admin signs in.

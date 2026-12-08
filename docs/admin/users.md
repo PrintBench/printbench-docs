@@ -6,11 +6,11 @@ User management is under **Manage → Users** (admin only).
 
 PrintBench has three roles, in ascending order:
 
-| Role | Summary |
-| --- | --- |
-| **Viewer** | Browse, search, download, like, and raise print-queue requests. |
+| Role       | Summary                                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Viewer** | Browse, search, download, like, and raise print-queue requests.                                                                                        |
 | **Member** | Everything a viewer can do, plus edit models, upload, import, log prints, run the queue, send to printers, see Bambu printer status and trigger scans. |
-| **Admin** | Everything, including libraries, printers, users and settings. |
+| **Admin**  | Everything, including libraries, printers, users and settings.                                                                                         |
 
 The full list of what each role can do is in [Roles & Permissions](/reference/roles). Hiding a button is never the only protection; every mutating action is checked on the server too.
 
@@ -41,12 +41,12 @@ Press **Add** and fill in name, email, a password (at least 10 characters) and a
 
 Use the manage control on a user's row:
 
-| Action | Effect |
-| --- | --- |
-| **Edit name / email / role** | Change the account's details. |
-| **Suspend** / **Restore access** | Blocks or restores sign-in. Usually what you want rather than deleting. |
-| **Reset password** | Create a private reset link. See [Password Recovery](/admin/password-recovery). |
-| **Delete account** | Removes it permanently. You're asked to type the email to confirm. |
+| Action                           | Effect                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| **Edit name / email / role**     | Change the account's details.                                                   |
+| **Suspend** / **Restore access** | Blocks or restores sign-in. Usually what you want rather than deleting.         |
+| **Reset password**               | Create a private reset link. See [Password Recovery](/admin/password-recovery). |
+| **Delete account**               | Removes it permanently. You're asked to type the email to confirm.              |
 
 None of the destructive actions appear for your own account, so you can't suspend or delete yourself by accident.
 
@@ -54,7 +54,7 @@ A suspended person keeps working until their session cookie expires or is revoke
 
 ## The default role
 
-New accounts start as whatever **New accounts start as** is set to, *Viewer* or *Member*, under [Instance Settings](/admin/settings). The first account (created at `/setup`) is always an admin.
+New accounts start as whatever **New accounts start as** is set to, _Viewer_ or _Member_, under [Instance Settings](/admin/settings). The first account (created at `/setup`) is always an admin.
 
 ## Choosing roles
 

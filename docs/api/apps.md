@@ -27,7 +27,7 @@ Then fetch `/api/v1/openapi.json`. It needs no token, so it tells you whether a 
 
 Say exactly what to choose, using the scope names they will see. For example:
 
-> In PrintBench, open **Account settings → API tokens** and choose **New token**. Name it *Spool Tracker*, tick `filament:read` and `filament:write`, then paste the token here. It starts `pb_pat_`.
+> In PrintBench, open **Account settings → API tokens** and choose **New token**. Name it _Spool Tracker_, tick `filament:read` and `filament:write`, then paste the token here. It starts `pb_pat_`.
 
 Ask for the fewest scopes the app needs. If only some features need a scope, say which ones, so the person can leave it out. The full list is in [Scopes](/api/tokens#scopes).
 
@@ -39,7 +39,11 @@ Every working token can call `/api/v1/me`, whatever its scopes. The answer says 
 
 ```json
 {
-  "user": { "id": "1y5RKmeAmDcxw2qdvwhnhgnKsRPeE1Xq", "name": "Sam", "role": "member" },
+  "user": {
+    "id": "1y5RKmeAmDcxw2qdvwhnhgnKsRPeE1Xq",
+    "name": "Sam",
+    "role": "member"
+  },
   "token": {
     "id": "6f2a3e3c-8b8f-4a8e-9c55-1f4e6f0d2b71",
     "name": "Spool Tracker",
@@ -66,13 +70,13 @@ Store the address and token together in the platform's secure store: the Keychai
 
 A token can stop working at any time. Errors are [problem details](/api/conventions), and the `code` says what happened:
 
-| Answer | `code` | What the app should do |
-| --- | --- | --- |
-| `401` | `token_expired` | Say the token has expired and ask for a new one. |
-| `401` | `token_revoked` | Say access was removed in PrintBench, and ask for a new token. |
-| `401` | `unauthenticated` | The token is wrong or missing: ask for it again. |
-| `403` | `insufficient_scope` | Name the missing scope (it is in the `WWW-Authenticate` header) and say which feature needs it. Keep everything else working. |
-| `429` | `rate_limited` | Wait for the `Retry-After` seconds, then try again. |
+| Answer | `code`               | What the app should do                                                                                                        |
+| ------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `401`  | `token_expired`      | Say the token has expired and ask for a new one.                                                                              |
+| `401`  | `token_revoked`      | Say access was removed in PrintBench, and ask for a new token.                                                                |
+| `401`  | `unauthenticated`    | The token is wrong or missing: ask for it again.                                                                              |
+| `403`  | `insufficient_scope` | Name the missing scope (it is in the `WWW-Authenticate` header) and say which feature needs it. Keep everything else working. |
+| `429`  | `rate_limited`       | Wait for the `Retry-After` seconds, then try again.                                                                           |
 
 On a `401`, keep the address, so the person only has to paste a new token.
 
@@ -81,34 +85,43 @@ On a `401`, keep the address, so the person only has to paste a new token.
 ::: code-group
 
 ```ts [TypeScript]
-const TOKEN_SHAPE = /^pb_pat_[A-Za-z0-9_-]{43}$/
-const NEEDED = ["filament:read", "filament:write"]
+const TOKEN_SHAPE = /^pb_pat_[A-Za-z0-9_-]{43}$/;
+const NEEDED = ["filament:read", "filament:write"];
 
 export async function connect(address: string, token: string) {
-  let base = address.trim().replace(/\/+$/, "")
-  if (!/^https?:\/\//.test(base)) base = "https://" + base
-  if (!TOKEN_SHAPE.test(token.trim())) throw new Error("That doesn't look like a PrintBench API token.")
+  let base = address.trim().replace(/\/+$/, "");
+  if (!/^https?:\/\//.test(base)) base = "https://" + base;
+  if (!TOKEN_SHAPE.test(token.trim()))
+    throw new Error("That doesn't look like a PrintBench API token.");
 
   // 1. Is there a PrintBench server here?
-  const spec = await fetch(`${base}/api/v1/openapi.json`).catch(() => null)
-  const info = spec?.ok ? (await spec.json()).info : null
+  const spec = await fetch(`${base}/api/v1/openapi.json`).catch(() => null);
+  const info = spec?.ok ? (await spec.json()).info : null;
   if (info?.title !== "PrintBench API") {
-    throw new Error("No PrintBench server answered at that address, or it predates the API.")
+    throw new Error(
+      "No PrintBench server answered at that address, or it predates the API.",
+    );
   }
 
   // 2. Does the token work, and can it do what the app needs?
   const me = await fetch(`${base}/api/v1/me`, {
     headers: { Authorization: `Bearer ${token.trim()}` },
-  })
+  });
   if (!me.ok) {
-    const problem = await me.json().catch(() => ({}))
-    throw new Error(problem.detail ?? `PrintBench answered ${me.status}.`)
+    const problem = await me.json().catch(() => ({}));
+    throw new Error(problem.detail ?? `PrintBench answered ${me.status}.`);
   }
-  const { user, token: granted } = await me.json()
-  const missing = NEEDED.filter((scope) => !granted.scopes.includes(scope))
+  const { user, token: granted } = await me.json();
+  const missing = NEEDED.filter((scope) => !granted.scopes.includes(scope));
 
   // 3. Save base and token in the platform's secure store, then report back.
-  return { base, version: info.version, user, expiresAt: granted.expiresAt, missing }
+  return {
+    base,
+    version: info.version,
+    user,
+    expiresAt: granted.expiresAt,
+    missing,
+  };
 }
 ```
 

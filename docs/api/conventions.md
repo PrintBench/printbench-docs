@@ -44,7 +44,12 @@ Every error is a [problem document](https://www.rfc-editor.org/rfc/rfc9457), sen
   "status": 422,
   "code": "validation_failed",
   "detail": "One or more fields are invalid.",
-  "errors": [{ "path": "body.modelPublicId", "message": "Invalid input: expected string, received undefined" }],
+  "errors": [
+    {
+      "path": "body.modelPublicId",
+      "message": "Invalid input: expected string, received undefined"
+    }
+  ],
   "requestId": "9b87dec7-35a0-4f60-be4c-3c4cd7d5265d"
 }
 ```
@@ -77,11 +82,11 @@ The [endpoint list](/api/endpoints) marks which endpoints accept a key.
 
 Each token may make a number of requests a minute, 600 unless an admin changes it, with short bursts allowed. Every answer says where you stand:
 
-| Header | Meaning |
-| --- | --- |
-| `RateLimit-Limit` | Requests allowed a minute. |
-| `RateLimit-Remaining` | Requests left before you are slowed down. |
-| `RateLimit-Reset` | Seconds until the allowance is full again. |
+| Header                | Meaning                                    |
+| --------------------- | ------------------------------------------ |
+| `RateLimit-Limit`     | Requests allowed a minute.                 |
+| `RateLimit-Remaining` | Requests left before you are slowed down.  |
+| `RateLimit-Reset`     | Seconds until the allowance is full again. |
 
 Over the limit, the answer is `429` (`rate_limited`) with a `Retry-After` header in seconds. Wait that long. Repeated failed sign-ins from one address are limited the same way, so a script with a wrong token backs off rather than hammering the server.
 
