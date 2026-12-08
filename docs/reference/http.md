@@ -1,15 +1,18 @@
 # HTTP Endpoints
 
-PrintBench is a web app first; these routes are internal plumbing and **not a stable public API**. They're listed so you can configure proxies and firewalls sensibly, and understand what each does.
+These routes are the web app's internal plumbing and **not a stable API**: they can change in any release. They're listed so you can configure proxies and firewalls sensibly, and understand what each does. For scripts and integrations, use the [public API](/api/) under `/api/v1`, which keeps its promises.
 
 ## Web app
 
 | Route | Purpose |
 | --- | --- |
 | `/api/health` | Process status. Used by the container healthcheck. |
+| `/api/v1/*` | The [public API](/api/). Authenticated with API tokens, never the browser session. |
 | `/api/auth/*` | Sign-in, sign-out, sessions (better-auth). |
 | `/api/search` | Quick lookup for the command menu. |
 | `/api/models/previews` | Preview status polling, so thumbnails update as renders finish. |
+| `/api/printer-status` | Dashboard polling for monitored Bambu printers. Members and admins. |
+| `/api/admin/bambu-status` | Bambu Cloud connection state for the Printers page. Admins. |
 | `/api/creators/<id>/items` | Paging a creator's models. |
 | `/api/files/<id>/thumb` | A file's thumbnail. |
 | `/api/files/<id>/raw` and `/raw/<name>` | A file's bytes, authorised, then handed to nginx (`X-Accel-Redirect`) or redirected to a presigned S3 URL. |

@@ -23,7 +23,7 @@ docker compose logs --tail=200 web worker
 
 **Sign-in or actions fail with origin errors behind a proxy.** `APP_URL` and `BETTER_AUTH_URL` don't match the public address, or the proxy isn't passing the original `Host` header (including its port). See [Reverse Proxy & TLS](/deploy/reverse-proxy).
 
-**Everyone was signed out and printers stopped working.** `BETTER_AUTH_SECRET` changed. Restore the old value, or re-enter printer keys and S3 secrets. S3 secrets are re-entered once per connection under **Manage → Storage**, which flags the ones that can no longer be read.
+**Everyone was signed out and printers stopped working.** `BETTER_AUTH_SECRET` changed. Restore the old value, or re-enter printer keys and S3 secrets and reconnect Bambu Cloud. S3 secrets are re-entered once per connection under **Manage → Storage**, which flags the ones that can no longer be read.
 
 **I'm locked out.** See [Password Recovery](/admin/password-recovery).
 
@@ -82,6 +82,8 @@ Check for out-of-memory exits and enable `WORKER_MEMORY_LOG=1`. See [Large Libra
 ## Printers and imports
 
 **Send to printer fails.** Use **Test connection** on **Manage → Printers**; it reports what's wrong ("Could not resolve …", "The printer rejected the API key"). The *web* container must be able to reach the printer.
+
+**Bambu printer status doesn't appear.** The badge on the **Bambu Cloud** card under **Manage → Printers** says why: see [Connection status](/admin/printers#connection-status). The *worker* needs outbound TLS to `us.mqtt.bambulab.com` on port 8883, which firewalls often block. Check at least one printer is ticked under **Show on Dashboard**.
 
 **A MakerWorld import fails.** The saved cookie may have expired, or the provider changed its response. These endpoints are unofficial. See [Importing from Model Sites](/guide/imports#limits-and-caveats).
 

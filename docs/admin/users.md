@@ -9,7 +9,7 @@ PrintBench has three roles, in ascending order:
 | Role | Summary |
 | --- | --- |
 | **Viewer** | Browse, search, download, like, and raise print-queue requests. |
-| **Member** | Everything a viewer can do, plus edit models, upload, import, log prints, run the queue, send to printers and trigger scans. |
+| **Member** | Everything a viewer can do, plus edit models, upload, import, log prints, run the queue, send to printers, see Bambu printer status and trigger scans. |
 | **Admin** | Everything, including libraries, printers, users and settings. |
 
 The full list of what each role can do is in [Roles & Permissions](/reference/roles). Hiding a button is never the only protection; every mutating action is checked on the server too.
