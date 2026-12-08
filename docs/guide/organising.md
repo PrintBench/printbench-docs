@@ -10,16 +10,16 @@ Beyond search, the library can be explored in four more ways, all under **Browse
 
 ## Tags
 
-Tags arrive from filenames, sidecars and typing, so a library reliably grows *dragon*, *Dragon* and *dragons* all meaning the same thing. The **Tags** page is where you tame that.
+Tags arrive from filenames, sidecars and typing, so a library reliably grows _dragon_, _Dragon_ and _dragons_ all meaning the same thing. The **Tags** page is where you tame that.
 
 ![The Tags page with rename, recolour, merge and delete controls](/images/guide/tags.png)
 
-| Action | What it does |
-| --- | --- |
-| **Rename** | Changes the tag everywhere it is used. |
-| **Recolour** | Changes the colour shown on the tag. |
-| **Delete** | Removes the tag from every model. |
-| **Merge** | Folds one tag into another, so every model that had either ends up with the survivor. |
+| Action       | What it does                                                                          |
+| ------------ | ------------------------------------------------------------------------------------- |
+| **Rename**   | Changes the tag everywhere it is used.                                                |
+| **Recolour** | Changes the colour shown on the tag.                                                  |
+| **Delete**   | Removes the tag from every model.                                                     |
+| **Merge**    | Folds one tag into another, so every model that had either ends up with the survivor. |
 
 **Merge** is the one that matters. If you only tidy one thing, tidy tags.
 

@@ -2,19 +2,19 @@
 
 Before the public API, the [browser clipper](/guide/imports#use-the-browser-clipper) had three routes of its own. They still work, so clippers already installed keep working, but they are **deprecated, and may be removed from 30 June 2027**.
 
-| Old route | Use instead |
-| --- | --- |
-| `GET /api/v1/clipper/libraries` | `GET /api/v1/libraries?acceptsUploads=true` |
-| `POST /api/v1/clipper/imports` | `POST /api/v1/imports` |
-| `GET /api/v1/clipper/imports/{id}` | `GET /api/v1/imports/{id}` |
+| Old route                          | Use instead                                 |
+| ---------------------------------- | ------------------------------------------- |
+| `GET /api/v1/clipper/libraries`    | `GET /api/v1/libraries?acceptsUploads=true` |
+| `POST /api/v1/clipper/imports`     | `POST /api/v1/imports`                      |
+| `GET /api/v1/clipper/imports/{id}` | `GET /api/v1/imports/{id}`                  |
 
 Every answer from the old routes says so in its headers:
 
-| Header | Value |
-| --- | --- |
-| `Deprecation` | When the routes were deprecated ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)). |
-| `Sunset` | `Wed, 30 Jun 2027 00:00:00 GMT`, after which they may be removed ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)). |
-| `Link` | This page, as `rel="deprecation"`. |
+| Header        | Value                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `Deprecation` | When the routes were deprecated ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)).                                  |
+| `Sunset`      | `Wed, 30 Jun 2027 00:00:00 GMT`, after which they may be removed ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)). |
+| `Link`        | This page, as `rel="deprecation"`.                                                                                     |
 
 ## If you use the clipper
 

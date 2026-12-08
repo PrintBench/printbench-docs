@@ -8,18 +8,18 @@ Search is **Postgres full-text search with trigram typo tolerance**: a weighted 
 
 ### Configuration
 
-`pb_search` is the `english` configuration plus `unaccent`, so *pokemon* matches *Pokémon* and stemming works (*game* matches *games*).
+`pb_search` is the `english` configuration plus `unaccent`, so _pokemon_ matches _Pokémon_ and stemming works (_game_ matches _games_).
 
 ### Weights
 
 A model's search vector weights its fields:
 
-| Weight | Field |
-| --- | --- |
-| **A** | Name |
-| **B** | Creator and tags |
-| **C** | Notes |
-| lowest | Filenames |
+| Weight | Field            |
+| ------ | ---------------- |
+| **A**  | Name             |
+| **B**  | Creator and tags |
+| **C**  | Notes            |
+| lowest | Filenames        |
 
 Relevance ordering puts a name match above a tag match above a note match.
 
@@ -27,12 +27,12 @@ Relevance ordering puts a name match above a tag match above a note match.
 
 ### 1. Filenames tokenise as a single token
 
-Postgres's default parser classifies `presupported/dragon_body.stl` as one `file` token, so searching *presupported* returns nothing.
+Postgres's default parser classifies `presupported/dragon_body.stl` as one `file` token, so searching _presupported_ returns nothing.
 
 **Fix:** `regexp_replace(filename, '[^[:alnum:]]+', ' ', 'g')` before `to_tsvector`. Verified with `ts_debug`, which then yields `presupported | dragon | body | stl`.
 
 ::: warning Not `translate`
-`translate(x, '/_-.', ' ')` does **not** work. When the target string is shorter than the source set, `translate` *deletes* the unmatched characters, collapsing `dragon_body.stl` to `dragonbodystl`.
+`translate(x, '/_-.', ' ')` does **not** work. When the target string is shorter than the source set, `translate` _deletes_ the unmatched characters, collapsing `dragon_body.stl` to `dragonbodystl`.
 :::
 
 ### 2. Trigram operator direction
@@ -43,16 +43,16 @@ Use **`word_similarity`**, not `similarity`: `similarity()` compares whole strin
 
 ## Threshold
 
-`SET pg_trgm.word_similarity_threshold = 0.5` per session. Measured against *Red Dragon Miniature*:
+`SET pg_trgm.word_similarity_threshold = 0.5` per session. Measured against _Red Dragon Miniature_:
 
-| Query | Typo kind | `word_similarity` | Matches at 0.5 |
-| --- | --- | --- | --- |
-| `dragon` | exact | 1.000 | yes |
-| `draggon` | doubled letter | 0.667 | yes |
-| `dragn` | dropped letter | 0.667 | yes |
-| `minature` | dropped letter | 0.583 | yes |
-| `dargon` | transposition | 0.286 | **no** |
-| `banana` | unrelated | 0.000 | no |
+| Query      | Typo kind      | `word_similarity` | Matches at 0.5 |
+| ---------- | -------------- | ----------------- | -------------- |
+| `dragon`   | exact          | 1.000             | yes            |
+| `draggon`  | doubled letter | 0.667             | yes            |
+| `dragn`    | dropped letter | 0.667             | yes            |
+| `minature` | dropped letter | 0.583             | yes            |
+| `dargon`   | transposition  | 0.286             | **no**         |
+| `banana`   | unrelated      | 0.000             | no             |
 
 ## Known limit
 

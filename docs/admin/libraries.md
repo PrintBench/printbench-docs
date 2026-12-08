@@ -8,12 +8,12 @@ Manage them under **Manage → Libraries** (admin only).
 
 The distinction matters, and the UI asks it in plain language.
 
-| In the UI | Technical name | Behaviour |
-| --- | --- | --- |
-| **Files I already have** | `in_place` | Indexed where they sit. **Never moved, renamed or deleted.** `LIBRARY_PATH` is mounted read-only so a bug can't break that promise. |
-| **Somewhere to upload to** | `managed` | A folder PrintBench owns and writes into. This is what makes **Upload** work. Created under `MANAGED_LIBRARY_ROOT` (default `<DATA_DIR>/libraries`) on the writable data volume. |
+| In the UI                  | Technical name | Behaviour                                                                                                                                                                        |
+| -------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Files I already have**   | `in_place`     | Indexed where they sit. **Never moved, renamed or deleted.** `LIBRARY_PATH` is mounted read-only so a bug can't break that promise.                                              |
+| **Somewhere to upload to** | `managed`      | A folder PrintBench owns and writes into. This is what makes **Upload** work. Created under `MANAGED_LIBRARY_ROOT` (default `<DATA_DIR>/libraries`) on the writable data volume. |
 
-You need at least one *somewhere to upload to* library before anything can be uploaded through the browser, and only these libraries offer **Delete the files**. See [Removing Models](/guide/removing).
+You need at least one _somewhere to upload to_ library before anything can be uploaded through the browser, and only these libraries offer **Delete the files**. See [Removing Models](/guide/removing).
 
 ### Letting an existing library be written to
 
@@ -38,11 +38,11 @@ nginx always keeps its own mount read-only. `LIBRARY_READ_ONLY` replaces the old
 3. **Name it**, and for a folder pick the path with the folder picker. The name is also used as the folder name for an upload library. For S3, choose an **S3 connection** and an optional prefix instead (below).
 4. **Choose a grouping mode**: how folders become models:
 
-| Mode | What happens | Use it when |
-| --- | --- | --- |
-| **Each folder** | Every folder holding model files becomes a model. | Most collections. |
-| **Top level** | A folder and everything beneath it is one model. | Sets have variants in sub-folders. |
-| **Fixed depth** | Only folders at a chosen **Depth** become models. | The library is rigidly organised. |
+| Mode            | What happens                                      | Use it when                        |
+| --------------- | ------------------------------------------------- | ---------------------------------- |
+| **Each folder** | Every folder holding model files becomes a model. | Most collections.                  |
+| **Top level**   | A folder and everything beneath it is one model.  | Sets have variants in sub-folders. |
+| **Fixed depth** | Only folders at a chosen **Depth** become models. | The library is rigidly organised.  |
 
 5. **Preview.** A dry run checks the location, walks the files and reports how many models the rules would find, listing some. Nothing is written until you confirm. If it looks wrong, change the mode and preview again.
 
@@ -58,10 +58,10 @@ The picker only offers paths under `LIBRARY_ROOTS` (a platform-path-separated li
 
 The bucket and its key aren't entered here. They're set up once as an **S3 connection** under [Storage](/admin/storage), and any number of libraries can share one. A library on S3 only chooses:
 
-| Field | Notes |
-| --- | --- |
-| **S3 connection** | The bucket and key to use. If there are none yet, the form links to **Storage** to add one. |
-| **Prefix** | Optional. Only keys under it are indexed, so one bucket can hold several libraries. Leading and trailing slashes are ignored. |
+| Field             | Notes                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| **S3 connection** | The bucket and key to use. If there are none yet, the form links to **Storage** to add one.                                   |
+| **Prefix**        | Optional. Only keys under it are indexed, so one bucket can hold several libraries. Leading and trailing slashes are ignored. |
 
 Two libraries can't index the same bucket and prefix, even through different connections. **Add library** on a connection's row under Storage starts this form with that connection already chosen.
 
@@ -71,13 +71,13 @@ Full instructions, IAM policy and CORS rule: [S3 & Compatible Storage](/deploy/s
 
 Each row shows the library, its location (a path, or `s3://bucket/prefix/` and the connection it uses), scan state and counts. A badge next to the name says in one phrase where the files are and what the library is for:
 
-| Badge | Meaning |
-| --- | --- |
-| **Existing folder** | Files you already had, on this server or a NAS mount. Read-only. |
-| **Uploads on this server** | A folder PrintBench owns and uploads into. |
-| **S3 at** *provider* | An existing bucket, for example *S3 at Backblaze B2*. Read-only. |
-| **Uploads to S3 at** *provider* | A bucket PrintBench uploads into. |
-| **S3, no connection** | An S3 library whose connection is missing. **Edit** it to choose one. |
+| Badge                           | Meaning                                                               |
+| ------------------------------- | --------------------------------------------------------------------- |
+| **Existing folder**             | Files you already had, on this server or a NAS mount. Read-only.      |
+| **Uploads on this server**      | A folder PrintBench owns and uploads into.                            |
+| **S3 at** _provider_            | An existing bucket, for example _S3 at Backblaze B2_. Read-only.      |
+| **Uploads to S3 at** _provider_ | A bucket PrintBench uploads into.                                     |
+| **S3, no connection**           | An S3 library whose connection is missing. **Edit** it to choose one. |
 
 The provider is the one shown for the library's connection on [Storage](/admin/storage#the-storage-page). The library's **Edit** page uses the same phrase.
 
@@ -95,11 +95,11 @@ The row has controls to:
 
 **Edit** on a library's row changes what is safe to change after it exists:
 
-| Setting | Notes |
-| --- | --- |
-| **Library name** | Shown everywhere the library appears. |
-| **Write a metadata sidecar** | Turning it off stops new [sidecar](/concepts/sidecars) writes. Sidecars already written are left where they are. |
-| **S3 connection** | S3 libraries only. Move the library onto another connection **to the same bucket**, for example to consolidate several libraries onto one shared key. The new connection is checked against the library's prefix before it is saved. |
+| Setting                      | Notes                                                                                                                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Library name**             | Shown everywhere the library appears.                                                                                                                                                                                                |
+| **Write a metadata sidecar** | Turning it off stops new [sidecar](/concepts/sidecars) writes. Sidecars already written are left where they are.                                                                                                                     |
+| **S3 connection**            | S3 libraries only. Move the library onto another connection **to the same bucket**, for example to consolidate several libraries onto one shared key. The new connection is checked against the library's prefix before it is saved. |
 
 The same page shows what is **fixed**, and why: the kind of library, its folder (or bucket and prefix) and its grouping mode. Every indexed model is recorded relative to that location and grouping, so changing them would make the whole library look missing at the next scan, and the scan's [safety guard](/concepts/safety) would refuse to run. To index somewhere else, add a new library.
 
@@ -109,11 +109,11 @@ The scan schedule is changed on the library's row, as before. To rotate or withd
 
 **Remove** on a library's row asks what should happen to its files, then for the library's name to confirm:
 
-| Choice | Offered for | What happens |
-| --- | --- | --- |
-| **Keep the files** | Every library | The default. PrintBench forgets the library and its models straight away. Nothing on disk or in the bucket is touched, and adding the folder again and scanning rebuilds the index from the files and their [sidecars](/concepts/sidecars). |
-| **Delete the files too** | Uploads libraries | Everything in the library's folder or S3 prefix is deleted, then the library is removed. Before you confirm, the dialog shows how many files that is, their total size and where they are. **This cannot be undone.** |
-| **Move the models to another library** | Uploads libraries, when another uploads library exists | Every model moves into the library you choose, keeping its tags, notes, print history and share links, then this library is removed. |
+| Choice                                 | Offered for                                            | What happens                                                                                                                                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Keep the files**                     | Every library                                          | The default. PrintBench forgets the library and its models straight away. Nothing on disk or in the bucket is touched, and adding the folder again and scanning rebuilds the index from the files and their [sidecars](/concepts/sidecars). |
+| **Delete the files too**               | Uploads libraries                                      | Everything in the library's folder or S3 prefix is deleted, then the library is removed. Before you confirm, the dialog shows how many files that is, their total size and where they are. **This cannot be undone.**                       |
+| **Move the models to another library** | Uploads libraries, when another uploads library exists | Every model moves into the library you choose, keeping its tags, notes, print history and share links, then this library is removed.                                                                                                        |
 
 A library of files you already had (**Existing folder**, or an existing S3 bucket) only ever offers **Keep the files**. PrintBench never deletes or moves those files, and the dialog says so.
 
@@ -142,11 +142,11 @@ Models someone chose **Remove from library** for are listed on this page and can
 
 ## Libraries and permissions
 
-| Action | Role |
-| --- | --- |
-| View libraries, browse models | Viewer |
-| Trigger a normal scan | Member |
-| Add, edit, remove, schedule, deep-scan, restore sidecars | Admin |
-| Add, edit and remove [S3 connections](/admin/storage) | Admin |
+| Action                                                   | Role   |
+| -------------------------------------------------------- | ------ |
+| View libraries, browse models                            | Viewer |
+| Trigger a normal scan                                    | Member |
+| Add, edit, remove, schedule, deep-scan, restore sidecars | Admin  |
+| Add, edit and remove [S3 connections](/admin/storage)    | Admin  |
 
 See [Roles & Permissions](/reference/roles).

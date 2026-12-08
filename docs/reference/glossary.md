@@ -18,7 +18,7 @@
 
 **Grace period**. How long a missing model is kept before it can be removed. Default 30 days.
 
-**Grouping mode**. The rule for turning folders into models: *Each folder*, *Top level* or *Fixed depth*.
+**Grouping mode**. The rule for turning folders into models: _Each folder_, _Top level_ or _Fixed depth_.
 
 **In-place library**. Internal name for **Files I already have**: indexed where they sit, never modified.
 
@@ -40,7 +40,7 @@
 
 **Print request**. An entry in the print queue.
 
-**Prune**. See *archive sweep*.
+**Prune**. See _archive sweep_.
 
 **Rasteriser**. PrintBench's own software renderer, used to make thumbnails without a GPU or native toolchain.
 

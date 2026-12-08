@@ -6,14 +6,16 @@ export const codes = [
     code: "bad_request",
     status: 400,
     title: "Bad request",
-    meaning: "PrintBench could not read the request: the body is not valid JSON, or an `Idempotency-Key` is not 1 to 255 printable characters.",
+    meaning:
+      "PrintBench could not read the request: the body is not valid JSON, or an `Idempotency-Key` is not 1 to 255 printable characters.",
     fix: "Fix the request. Retrying it unchanged will fail the same way.",
   },
   {
     code: "unauthenticated",
     status: 401,
     title: "Authentication required",
-    meaning: "No token was sent, or PrintBench does not recognise it. A suspended account's tokens get this answer too, on purpose, so it reveals nothing.",
+    meaning:
+      "No token was sent, or PrintBench does not recognise it. A suspended account's tokens get this answer too, on purpose, so it reveals nothing.",
     fix: "Send the token as `Authorization: Bearer <token>`, and check it was copied whole.",
   },
   {
@@ -34,14 +36,16 @@ export const codes = [
     code: "insufficient_scope",
     status: 403,
     title: "Token lacks the required scope",
-    meaning: "The token works, but was not given the scope this endpoint needs. `detail` names the scope.",
+    meaning:
+      "The token works, but was not given the scope this endpoint needs. `detail` names the scope.",
     fix: "Make a token that includes that scope. A token's scopes cannot be changed after it is made.",
   },
   {
     code: "forbidden",
     status: 403,
     title: "Not permitted",
-    meaning: "The token has the scope, but its owner's role does not allow this, or this item is not theirs to change.",
+    meaning:
+      "The token has the scope, but its owner's role does not allow this, or this item is not theirs to change.",
     fix: "Ask an admin whether your role should allow it. See [Roles & Permissions](/reference/roles).",
   },
   {
@@ -62,28 +66,32 @@ export const codes = [
     code: "not_found",
     status: 404,
     title: "Not found",
-    meaning: "Nothing exists at that address, or it is not yours to see. Someone else's upload or import is not found rather than forbidden, so ids reveal nothing.",
+    meaning:
+      "Nothing exists at that address, or it is not yours to see. Someone else's upload or import is not found rather than forbidden, so ids reveal nothing.",
     fix: "Check the id. Models are addressed by their `publicId`.",
   },
   {
     code: "method_not_allowed",
     status: 405,
     title: "Method not allowed",
-    meaning: "The path exists but not with this method, such as `PUT` where only `PATCH` is offered.",
+    meaning:
+      "The path exists but not with this method, such as `PUT` where only `PATCH` is offered.",
     fix: "See the [endpoint list](/api/endpoints).",
   },
   {
     code: "conflict",
     status: 409,
     title: "Conflict",
-    meaning: "The request is valid but clashes with the current state: a scan already queued, a library already being removed, a printer that refused the file.",
+    meaning:
+      "The request is valid but clashes with the current state: a scan already queued, a library already being removed, a printer that refused the file.",
     fix: "Read `detail`. Most clear up on their own; check the state before trying again.",
   },
   {
     code: "idempotency_in_progress",
     status: 409,
     title: "A request with this Idempotency-Key is running",
-    meaning: "An earlier request with the same `Idempotency-Key` has not finished.",
+    meaning:
+      "An earlier request with the same `Idempotency-Key` has not finished.",
     fix: "Wait a moment and send it again with the same key. You will get that request's answer.",
   },
   {
@@ -104,35 +112,40 @@ export const codes = [
     code: "validation_failed",
     status: 422,
     title: "Request validation failed",
-    meaning: "A field, query parameter or path parameter is missing or not allowed. `errors` lists each one with its `path`, such as `body.libraryId` or `query.limit`, and a message.",
+    meaning:
+      "A field, query parameter or path parameter is missing or not allowed. `errors` lists each one with its `path`, such as `body.libraryId` or `query.limit`, and a message.",
     fix: "Correct the fields listed. The [OpenAPI document](/api/#what-it-promises) gives each field's rules.",
   },
   {
     code: "idempotency_key_reused",
     status: 422,
     title: "Idempotency-Key already used for a different request",
-    meaning: "The `Idempotency-Key` was used in the last 24 hours for a request with a different method, path or body.",
+    meaning:
+      "The `Idempotency-Key` was used in the last 24 hours for a request with a different method, path or body.",
     fix: "Use a fresh key for each distinct request. A UUID is the easy choice.",
   },
   {
     code: "rate_limited",
     status: 429,
     title: "Too many requests",
-    meaning: "The token used its requests for the minute, or there were too many failed sign-ins from your address.",
+    meaning:
+      "The token used its requests for the minute, or there were too many failed sign-ins from your address.",
     fix: "Wait for the number of seconds in `Retry-After`, then carry on. See [Rate limits](/api/conventions#rate-limits).",
   },
   {
     code: "internal_error",
     status: 500,
     title: "Internal error",
-    meaning: "Something went wrong inside PrintBench. Nothing about the cause is sent, in case it is sensitive.",
+    meaning:
+      "Something went wrong inside PrintBench. Nothing about the cause is sent, in case it is sensitive.",
     fix: "Retry once. If it keeps happening, report it with the `requestId`: an admin can find the request in **Diagnostics** with it.",
   },
   {
     code: "unavailable",
     status: 503,
     title: "Service unavailable",
-    meaning: "Something PrintBench relies on is not ready, such as the job queue while the worker starts.",
+    meaning:
+      "Something PrintBench relies on is not ready, such as the job queue while the worker starts.",
     fix: "Retry after a short wait.",
   },
 ];

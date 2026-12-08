@@ -12,11 +12,11 @@ PrintBench can pull a model, files plus details, straight from **MakerWorld**, *
 
 PrintBench detects the provider from the URL and follows the background import. The form shows progress and links to the indexed model when it completes.
 
-| Provider | URL looks like | Needs |
-| --- | --- | --- |
-| **MakerWorld** | `https://makerworld.com/…/models/…` | Your own account cookie, saved in Account settings. |
-| **Printables** | `https://www.printables.com/model/…` | Nothing for public, free models. |
-| **Thingiverse** | `https://www.thingiverse.com/thing:…` | Your own App Token, saved in Account settings. |
+| Provider        | URL looks like                        | Needs                                               |
+| --------------- | ------------------------------------- | --------------------------------------------------- |
+| **MakerWorld**  | `https://makerworld.com/…/models/…`   | Your own account cookie, saved in Account settings. |
+| **Printables**  | `https://www.printables.com/model/…`  | Nothing for public, free models.                    |
+| **Thingiverse** | `https://www.thingiverse.com/thing:…` | Your own App Token, saved in Account settings.      |
 
 An import brings in the title, creator, description, tags, licence, cover image, a source link and the supported STL / 3MF / OBJ / PLY files. Downloaded files go into a dedicated model folder and are indexed through the normal scanner. Where the library allows sidecar writes, details and source links are also written to a [sidecar](/concepts/sidecars).
 

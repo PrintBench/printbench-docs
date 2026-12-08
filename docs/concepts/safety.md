@@ -1,6 +1,6 @@
 # Safety Guards
 
-A library on a NAS that's been unmounted looks *exactly* like someone deleting everything. PrintBench is built so that mistake costs you nothing.
+A library on a NAS that's been unmounted looks _exactly_ like someone deleting everything. PrintBench is built so that mistake costs you nothing.
 
 ## Read-only by default
 
@@ -10,21 +10,21 @@ An existing library is mounted **read-only**, so the promise that PrintBench nev
 
 A scan aborts and asks an admin rather than act when:
 
-| Condition | Abort reason |
-| --- | --- |
-| The library root can't be read | `storage_unavailable` |
-| The root is empty while the database knows of models | `empty_root` |
-| More than **20%** of known models would be marked missing | `mass_disappearance` |
+| Condition                                                 | Abort reason          |
+| --------------------------------------------------------- | --------------------- |
+| The library root can't be read                            | `storage_unavailable` |
+| The root is empty while the database knows of models      | `empty_root`          |
+| More than **20%** of known models would be marked missing | `mass_disappearance`  |
 
 You remount and rescan; **nothing is deleted in the meantime.** Please don't "simplify" these guards away; they exist because an unmounted share is the most common way a self-hosted library gets into trouble.
 
 ## Missing is not deleted
 
-A model whose files vanish is marked **missing**, not removed. It's kept for a grace period (**30 days** by default, 1–365 configurable) and shows a *Missing from disk* badge. Counts everywhere exclude missing models so you aren't sent looking for something that isn't there. If the files return, the model returns.
+A model whose files vanish is marked **missing**, not removed. It's kept for a grace period (**30 days** by default, 1–365 configurable) and shows a _Missing from disk_ badge. Counts everywhere exclude missing models so you aren't sent looking for something that isn't there. If the files return, the model returns.
 
 ## The archive sweep
 
-Once a night (03:45) the archive sweep removes models that have been missing past the grace period. It is **the only scheduled job that deletes anything**, and it runs *after* the health pass on purpose. It additionally **refuses to touch a library where every model is missing**, whatever the grace period says. That's an unplugged drive, not a deletion.
+Once a night (03:45) the archive sweep removes models that have been missing past the grace period. It is **the only scheduled job that deletes anything**, and it runs _after_ the health pass on purpose. It additionally **refuses to touch a library where every model is missing**, whatever the grace period says. That's an unplugged drive, not a deletion.
 
 ## Two buttons for two kinds of "delete"
 

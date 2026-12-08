@@ -4,10 +4,10 @@ A **scan** walks a library, groups files into models, reconciles that against th
 
 ## Fast and deep scans
 
-| Mode | What it does | Who |
-| --- | --- | --- |
-| **Fast** | Trusts directory timestamps and skips unchanged directories. Used by schedules and the **Scan** button. | Members and admins |
-| **Deep** | Re-stats every file. Use it when files were edited in place, or on a weekly schedule if your share doesn't update directory times reliably. | Admins |
+| Mode     | What it does                                                                                                                                | Who                |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| **Fast** | Trusts directory timestamps and skips unchanged directories. Used by schedules and the **Scan** button.                                     | Members and admins |
+| **Deep** | Re-stats every file. Use it when files were edited in place, or on a weekly schedule if your share doesn't update directory times reliably. | Admins             |
 
 Restoring models from [sidecars](/concepts/sidecars) is also an admin-only scan option.
 
@@ -19,14 +19,14 @@ Each library has its own schedule, under the schedule control on its row.
 
 ![The schedule control with scanning and live watching options](/images/admin/schedule.png)
 
-| Preset | Runs |
-| --- | --- |
-| **Manual only** | When you press the button. |
-| **Hourly** | On the hour. |
-| **Every 6 hours** | Four times a day. |
-| **Daily** | 03:00. |
-| **Weekly** | Sunday at 03:00. |
-| **Custom schedule…** | Any cron expression. |
+| Preset               | Runs                       |
+| -------------------- | -------------------------- |
+| **Manual only**      | When you press the button. |
+| **Hourly**           | On the hour.               |
+| **Every 6 hours**    | Four times a day.          |
+| **Daily**            | 03:00.                     |
+| **Weekly**           | Sunday at 03:00.           |
+| **Custom schedule…** | Any cron expression.       |
 
 - **Server local time.** Schedules use the server's timezone, not UTC. "03:00" means three in the morning where the machine is. Set `TZ` on the containers to control it.
 - **Minimum interval 15 minutes.** A cron that fires more often is refused; a fast scan already skips unchanged directories, and scanning every minute would keep a NAS awake for nothing.
@@ -44,22 +44,22 @@ Optionally, a **local** library can also be watched live, so changes appear with
 
 ## Nightly jobs
 
-| Time | Job |
-| --- | --- |
-| Every 15 min | Maintenance sweep, re-queues anything left pending, so a missing thumbnail heals itself. |
-| Every 5 min | Library schedule sweep. |
-| 03:20 | Health pass, finding problems that appear without a scan. See [Library Health](/admin/health). |
-| 03:45 | Archive sweep, the only scheduled job that deletes anything. It removes models that have been missing longer than the grace period, and refuses to touch a library where *every* model is missing. |
+| Time         | Job                                                                                                                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every 15 min | Maintenance sweep, re-queues anything left pending, so a missing thumbnail heals itself.                                                                                                           |
+| Every 5 min  | Library schedule sweep.                                                                                                                                                                            |
+| 03:20        | Health pass, finding problems that appear without a scan. See [Library Health](/admin/health).                                                                                                     |
+| 03:45        | Archive sweep, the only scheduled job that deletes anything. It removes models that have been missing longer than the grace period, and refuses to touch a library where _every_ model is missing. |
 
 ## When a scan aborts
 
 A scan **refuses to destroy metadata**. It aborts and asks an admin when:
 
-| Reason | Meaning |
-| --- | --- |
-| `storage_unavailable` | The library root couldn't be read. |
-| `empty_root` | The root is empty while the database knows of models. |
-| `mass_disappearance` | More than **20%** of models would be marked missing. |
+| Reason                | Meaning                                               |
+| --------------------- | ----------------------------------------------------- |
+| `storage_unavailable` | The library root couldn't be read.                    |
+| `empty_root`          | The root is empty while the database knows of models. |
+| `mass_disappearance`  | More than **20%** of models would be marked missing.  |
 
 This is deliberate: an unmounted NAS looks exactly like a mass deletion. Remount the share and rescan; nothing is deleted in the meantime. The reason is shown on **Libraries**. See [Safety Guards](/concepts/safety) and [Troubleshooting](/deploy/troubleshooting#a-scan-aborted).
 

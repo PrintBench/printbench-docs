@@ -1,5 +1,6 @@
 {
   "devDependencies": {
+    "prettier": "^3.10.2",
     "vitepress": "^2.0.0-alpha.20"
   },
   "scripts": {
@@ -9,6 +10,8 @@
     "docs:sync": "node scripts/sync.mjs",
     "docs:check": "node scripts/check.mjs",
     "test:sync": "node --test scripts/sync.test.mjs scripts/check-published-releases.test.mjs",
-    "docs:check:releases": "node scripts/check-published-releases.mjs"
+    "docs:check:releases": "node scripts/check-published-releases.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   }
 }

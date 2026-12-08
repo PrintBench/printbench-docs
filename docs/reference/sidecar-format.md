@@ -2,9 +2,9 @@
 
 Two JSON files carry metadata beside your models. Both are **metadata only**, neither moves nor duplicates your files.
 
-| File | Where | Meaning |
-| --- | --- | --- |
-| `.printbench.json` | A model's folder | Declares **one model** and absorbs its subtree. |
+| File                       | Where            | Meaning                                                          |
+| -------------------------- | ---------------- | ---------------------------------------------------------------- |
+| `.printbench.json`         | A model's folder | Declares **one model** and absorbs its subtree.                  |
 | `.printbench-package.json` | A package's root | Declares a **package** and preserves every model boundary below. |
 
 Both use the same schema.
@@ -28,18 +28,18 @@ Both use the same schema.
 
 ## Fields
 
-| Field | Type | Required | Notes |
-| --- | --- | :---: | --- |
-| `version` | positive integer | ✅ | Currently `1`. A file with a **newer** version than the reader supports is ignored with an error rather than half-read. |
-| `generator` | string | | Written as `printbench`. Informational. |
-| `updatedAt` | ISO 8601 string | | Informational; excluded when checking whether a rewrite is needed. |
-| `name` | string, 1–500 chars | | Must not be blank. |
-| `notes` | string ≤ 20,000 chars, or `null` | | |
-| `license` | string ≤ 120 chars, or `null` | | Use standard identifiers like `CC-BY-4.0` so licences group together. |
-| `creator` | string, 1–225 chars, or `null` | | Must not be blank if present. |
-| `tags` | array of strings (≤ 200 items, ≤ 120 chars each) | | Written sorted. |
-| `links` | array of `{ "url", "title"? }` (≤ 50 items; url ≤ 2000, title ≤ 300 chars) | | Source links shown on the model page. |
-| `previewFile` | path string ≤ 1000 chars, or `null` | | Path to an image or mesh **relative to the model folder**. Overrides the automatic choice. |
+| Field         | Type                                                                       | Required | Notes                                                                                                                   |
+| ------------- | -------------------------------------------------------------------------- | :------: | ----------------------------------------------------------------------------------------------------------------------- |
+| `version`     | positive integer                                                           |    ✅    | Currently `1`. A file with a **newer** version than the reader supports is ignored with an error rather than half-read. |
+| `generator`   | string                                                                     |          | Written as `printbench`. Informational.                                                                                 |
+| `updatedAt`   | ISO 8601 string                                                            |          | Informational; excluded when checking whether a rewrite is needed.                                                      |
+| `name`        | string, 1–500 chars                                                        |          | Must not be blank.                                                                                                      |
+| `notes`       | string ≤ 20,000 chars, or `null`                                           |          |                                                                                                                         |
+| `license`     | string ≤ 120 chars, or `null`                                              |          | Use standard identifiers like `CC-BY-4.0` so licences group together.                                                   |
+| `creator`     | string, 1–225 chars, or `null`                                             |          | Must not be blank if present.                                                                                           |
+| `tags`        | array of strings (≤ 200 items, ≤ 120 chars each)                           |          | Written sorted.                                                                                                         |
+| `links`       | array of `{ "url", "title"? }` (≤ 50 items; url ≤ 2000, title ≤ 300 chars) |          | Source links shown on the model page.                                                                                   |
+| `previewFile` | path string ≤ 1000 chars, or `null`                                        |          | Path to an image or mesh **relative to the model folder**. Overrides the automatic choice.                              |
 
 Unknown or invalid shapes (a non-array `tags`, an empty `name`, and so on) cause the file to be **rejected**, not partially applied.
 
