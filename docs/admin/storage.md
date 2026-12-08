@@ -8,14 +8,14 @@ Local folders and NAS mounts don't need anything here. See [Libraries](/admin/li
 
 **Add an S3 connection**, then:
 
-| Field | Notes |
-| --- | --- |
-| **Name** | Shown when choosing storage for a library. Must be unique. |
-| **Bucket** | Name only, with no `s3://` and no URL. |
-| **Region** | Blank means `us-east-1`. |
-| **Endpoint** | Blank for AWS. Set it, with the scheme, for MinIO, Backblaze B2, Wasabi, Cloudflare R2 and so on: `https://minio.example.com`. |
-| **Access key ID** | Blank to use the server's own credentials: an instance role, `AWS_*` environment variables or a mounted credentials file. |
-| **Secret access key** | Encrypted before it is stored, and never shown again. |
+| Field                 | Notes                                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Name**              | Shown when choosing storage for a library. Must be unique.                                                                     |
+| **Bucket**            | Name only, with no `s3://` and no URL.                                                                                         |
+| **Region**            | Blank means `us-east-1`.                                                                                                       |
+| **Endpoint**          | Blank for AWS. Set it, with the scheme, for MinIO, Backblaze B2, Wasabi, Cloudflare R2 and so on: `https://minio.example.com`. |
+| **Access key ID**     | Blank to use the server's own credentials: an instance role, `AWS_*` environment variables or a mounted credentials file.      |
+| **Secret access key** | Encrypted before it is stored, and never shown again.                                                                          |
 
 Saving checks that the bucket answers with these settings. The check runs at the root of the bucket, because no library has chosen a prefix yet, so a key that IAM restricts to one prefix can fail it.
 
@@ -31,19 +31,19 @@ Each connection shows its provider, its bucket, endpoint and region, whether a k
 
 The provider is worked out from the connection's **Endpoint**, not chosen separately, so it always matches the address PrintBench actually talks to:
 
-| Endpoint | Shown as |
-| --- | --- |
-| Blank, or `*.amazonaws.com` | AWS |
-| `*.backblazeb2.com` | Backblaze B2 |
-| `*.r2.cloudflarestorage.com` | Cloudflare R2 |
-| `*.wasabisys.com` | Wasabi |
-| `*.digitaloceanspaces.com` | DigitalOcean Spaces |
-| `storage.googleapis.com` | Google Cloud Storage |
-| `*.linodeobjects.com` | Akamai Object Storage |
-| `*.scw.cloud` | Scaleway |
-| `*.your-objectstorage.com` | Hetzner Object Storage |
-| A host whose name starts with `minio` (`minio`, `minio.lan`, `minio-01.example.com`) | MinIO |
-| Anything else | The endpoint's host and port, for example `nas.local:9000` |
+| Endpoint                                                                             | Shown as                                                   |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| Blank, or `*.amazonaws.com`                                                          | AWS                                                        |
+| `*.backblazeb2.com`                                                                  | Backblaze B2                                               |
+| `*.r2.cloudflarestorage.com`                                                         | Cloudflare R2                                              |
+| `*.wasabisys.com`                                                                    | Wasabi                                                     |
+| `*.digitaloceanspaces.com`                                                           | DigitalOcean Spaces                                        |
+| `storage.googleapis.com`                                                             | Google Cloud Storage                                       |
+| `*.linodeobjects.com`                                                                | Akamai Object Storage                                      |
+| `*.scw.cloud`                                                                        | Scaleway                                                   |
+| `*.your-objectstorage.com`                                                           | Hetzner Object Storage                                     |
+| A host whose name starts with `minio` (`minio`, `minio.lan`, `minio-01.example.com`) | MinIO                                                      |
+| Anything else                                                                        | The endpoint's host and port, for example `nas.local:9000` |
 
 Self-hosted gateways such as Ceph or Garage can run at any address, so they show their host rather than a guess.
 

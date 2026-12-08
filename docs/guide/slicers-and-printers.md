@@ -10,14 +10,14 @@ PrintBench doesn't slice and doesn't drive printers directly. It does the two th
 
 It is offered in two places:
 
-- **Open in slicer**, at the top of a [model page](/guide/models#header-actions) beside *Download all*. With one printable file it goes straight to the list of slicers; with several it asks which file first, largest listed first. Files missing from disk are left out, since their link would resolve to nothing and fail silently inside the slicer.
+- **Open in slicer**, at the top of a [model page](/guide/models#header-actions) beside _Download all_. With one printable file it goes straight to the list of slicers; with several it asks which file first, largest listed first. Files missing from disk are left out, since their link would resolve to nothing and fail silently inside the slicer.
 - **Open in…**, on each row of the file tree, for when you already know which part you want.
 
 Supported slicers: **Bambu Studio**, **Creality Print**, **OrcaSlicer**, **PrusaSlicer**, **Cura** and **Lychee**. Each registers a URL scheme with your operating system, so the link opens the desktop app.
 
 ### Everything is delivered as 3MF
 
-Bambu Studio's URL handler refuses any extension but `.3mf`, and checks *before* downloading. A link to an STL fails without a request ever reaching the server. So meshes are **repackaged as 3MF** on the way out, which every other slicer reads too.
+Bambu Studio's URL handler refuses any extension but `.3mf`, and checks _before_ downloading. A link to an STL fails without a request ever reaching the server. So meshes are **repackaged as 3MF** on the way out, which every other slicer reads too.
 
 - An existing **3MF is passed through untouched**, so a project keeps its plates and painted supports.
 - **Geometry is preserved.** Colour on an **OBJ** or **PLY** is not, and the UI tells you so.
@@ -33,11 +33,11 @@ A desktop slicer fetches the link as a separate application, with none of your b
 
 Supported printer software:
 
-| Software | Printers |
-| --- | --- |
-| **OctoPrint** | Anything OctoPrint drives. |
+| Software      | Printers                         |
+| ------------- | -------------------------------- |
+| **OctoPrint** | Anything OctoPrint drives.       |
 | **Moonraker** | Klipper with Fluidd or Mainsail. |
-| **PrusaLink** | Prusa MK4, XL, Mini. |
+| **PrusaLink** | Prusa MK4, XL, Mini.             |
 
 Admins add and test printers under **Manage → Printers**. See [Printers](/admin/printers). Sending needs the **member** role.
 

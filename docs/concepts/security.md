@@ -4,7 +4,7 @@ PrintBench is self-hosted, so the trust boundary is **the instance and the peopl
 
 ## Authentication and roles
 
-Three roles, viewer, member, admin, enforced by one policy function. The *same* `can()` check is used by server actions to **enforce** and by the UI to decide what to **render**, so the two can't drift. Hiding a button is never authorisation by itself; every mutating action checks server-side.
+Three roles, viewer, member, admin, enforced by one policy function. The _same_ `can()` check is used by server actions to **enforce** and by the UI to decide what to **render**, so the two can't drift. Hiding a button is never authorisation by itself; every mutating action checks server-side.
 
 - A suspended (banned) user is denied everything, even an admin.
 - An unknown or missing role grants nothing.
@@ -19,11 +19,11 @@ Password changes require the current password and sign out other sessions. Recov
 
 ## Signed links
 
-| Link | Design |
-| --- | --- |
-| **Slicer hand-off** | A short-lived HMAC naming **one file**. A desktop slicer fetches it with none of your cookies, so the link carries the proof instead of the endpoint being opened up. |
-| **Uploads and ZIP downloads** | Short-lived signed links, handled by the worker. |
-| **Presigned S3 URLs** | 15 minutes, for downloads from a bucket. |
+| Link                          | Design                                                                                                                                                                |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Slicer hand-off**           | A short-lived HMAC naming **one file**. A desktop slicer fetches it with none of your cookies, so the link carries the proof instead of the endpoint being opened up. |
+| **Uploads and ZIP downloads** | Short-lived signed links, handled by the worker.                                                                                                                      |
+| **Presigned S3 URLs**         | 15 minutes, for downloads from a bucket.                                                                                                                              |
 
 All are keyed from `BETTER_AUTH_SECRET`.
 
@@ -52,7 +52,7 @@ Printer API keys, S3 secret keys, and MakerWorld/Thingiverse credentials have to
 
 ## Operator advice
 
-1. **Set `BETTER_AUTH_SECRET` to a real random value and keep it.** Rotating it invalidates every session *and* makes stored credentials undecryptable.
+1. **Set `BETTER_AUTH_SECRET` to a real random value and keep it.** Rotating it invalidates every session _and_ makes stored credentials undecryptable.
 2. **Keep the library mount read-only** unless you want PrintBench to own and write to it.
 3. **Terminate TLS in front of the stack.** Internet exposure without a reverse proxy is a misconfiguration.
 4. **Run behind your own access controls** if the instance is public. PrintBench is designed for households and small teams.

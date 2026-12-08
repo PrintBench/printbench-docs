@@ -25,8 +25,8 @@ The reasoning behind the choices that shape how PrintBench behaves. Each one exi
 
 ## Storage
 
-- **S3 is a full backend, not just a source.** A library can live on local disk, a NAS mount or an S3-compatible bucket, and read *and* write the same either way: uploads, zip extraction, sidecars and deletion all go through one storage interface. Uploads to a bucket are multipart, so peak memory is the in-flight window rather than the size of the file; verified at 128 MB against MinIO with `npm run verify:s3`.
-- **Scanning refuses to destroy metadata.** If a scan would mark more than 20% of models missing (an unmounted NAS, say) it aborts and asks an admin. The nightly prune additionally refuses to touch a library where *every* model is missing, whatever the grace period says, because that is an unplugged drive rather than a deletion. See [Safety Guards](/concepts/safety).
+- **S3 is a full backend, not just a source.** A library can live on local disk, a NAS mount or an S3-compatible bucket, and read _and_ write the same either way: uploads, zip extraction, sidecars and deletion all go through one storage interface. Uploads to a bucket are multipart, so peak memory is the in-flight window rather than the size of the file; verified at 128 MB against MinIO with `npm run verify:s3`.
+- **Scanning refuses to destroy metadata.** If a scan would mark more than 20% of models missing (an unmounted NAS, say) it aborts and asks an admin. The nightly prune additionally refuses to touch a library where _every_ model is missing, whatever the grace period says, because that is an unplugged drive rather than a deletion. See [Safety Guards](/concepts/safety).
 
 ## Scheduling
 
@@ -35,16 +35,16 @@ The reasoning behind the choices that shape how PrintBench behaves. Each one exi
 
 ## Slicers and printers
 
-- **Slicer hand-off converts to 3MF.** Bambu Studio's URL handler refuses any extension but `.3mf`, and checks *before* downloading, so a link to an STL fails without a request ever reaching the server. Meshes are repackaged as 3MF on the way out, which every other slicer reads too. An existing 3MF is passed through untouched, so a project keeps its plates and painted supports. Geometry is preserved; colour on an OBJ or PLY is not, and the UI says so.
-- **The link only appears where it can work.** Because delivery is always 3MF, the question is what *we* can convert (STL, OBJ, PLY, 3MF) rather than what each slicer reads. STEP is the difference: slicers open it happily, we can't produce a 3MF from it without a CAD kernel, so no link is offered. The offer and the converter share one list precisely so they can't drift.
-- **Slicers are handed the file, not driven.** Every modern slicer registers a URL scheme, so *Open in…* covers Bambu Studio, Creality Print, Orca, PrusaSlicer, Cura and Lychee at once, and works for printers with no network API. This is also the honest answer for Bambu specifically: pushing to their printers means FTPS plus MQTT with LAN mode enabled, where Bambu Studio already knows how.
+- **Slicer hand-off converts to 3MF.** Bambu Studio's URL handler refuses any extension but `.3mf`, and checks _before_ downloading, so a link to an STL fails without a request ever reaching the server. Meshes are repackaged as 3MF on the way out, which every other slicer reads too. An existing 3MF is passed through untouched, so a project keeps its plates and painted supports. Geometry is preserved; colour on an OBJ or PLY is not, and the UI says so.
+- **The link only appears where it can work.** Because delivery is always 3MF, the question is what _we_ can convert (STL, OBJ, PLY, 3MF) rather than what each slicer reads. STEP is the difference: slicers open it happily, we can't produce a 3MF from it without a CAD kernel, so no link is offered. The offer and the converter share one list precisely so they can't drift.
+- **Slicers are handed the file, not driven.** Every modern slicer registers a URL scheme, so _Open in…_ covers Bambu Studio, Creality Print, Orca, PrusaSlicer, Cura and Lychee at once, and works for printers with no network API. This is also the honest answer for Bambu specifically: pushing to their printers means FTPS plus MQTT with LAN mode enabled, where Bambu Studio already knows how.
 - **Slicer links are signed.** A desktop slicer fetches the URL as a separate application with none of our cookies, so the link carries a short-lived HMAC naming that one file, rather than the endpoint being opened up.
 - **Printer credentials are encrypted at rest** (AES-256-GCM, keyed from `BETTER_AUTH_SECRET`), because an API key has to be replayed to the printer and so can't be hashed. A database dump alone doesn't hand over the printers.
 
 ## Browsing
 
 - **Packages preserve boundaries; model sidecars absorb them.** The two sidecars do opposite things on purpose. See [Model Packages](/guide/packages).
-- **Tag merge exists** because tags arrive from filenames, sidecars and typing, so a library reliably grows *dragon*, *Dragon* and *dragons* meaning the same thing.
+- **Tag merge exists** because tags arrive from filenames, sidecars and typing, so a library reliably grows _dragon_, _Dragon_ and _dragons_ meaning the same thing.
 - **Collections nest** because a Kickstarter pledge is genuinely a collection of collections, and deleting one never touches what's inside it.
 
 ## The web tier

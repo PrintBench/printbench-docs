@@ -133,7 +133,7 @@
   --vp-custom-block-success-text: #4ade80;
 
   /* Custom Block Colors - Light Mode */
-  
+
   /* Primary/Brand - Ocean Blue */
   --vp-custom-block-tip-border: #0057b8;
   --vp-custom-block-tip-text: #0057b8;
@@ -160,7 +160,8 @@
   --vp-custom-block-success-bg: rgba(34, 197, 94, 0.1);
 
   /* Modern monospace font stack */
-  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+  --vp-font-family-mono:
+    "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
 
   /* Enhanced code highlighting, especially for Safari */
   --vp-code-color: #24292f;
@@ -226,7 +227,6 @@
  * Component: Custom Block
  * -------------------------------------------------------------------------- */
 
-
 /**
  * Component: Algolia
  * -------------------------------------------------------------------------- */
@@ -234,7 +234,7 @@
 .DocSearch {
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
   border-color: var(--vp-c-brand-1) !important;
-  @apply border !important ;
+  @apply border !important;
 }
 
 .DocSearch-Button {
@@ -256,14 +256,12 @@
   padding-top: 0 !important;
 }
 
-
-
 .dark {
   --vp-c-bg: #031226;
   --vp-c-bg-alt: #061a32;
   --vp-c-bg-elv: #0b203b;
   --vp-c-bg-soft: #071b35 !important;
-  --vp-c-text-1: #F2F2F2;
+  --vp-c-text-1: #f2f2f2;
   --vp-c-text-2: #b5c7d8;
   --vp-c-text-3: #7a9bb5;
   --docsearch-search-button-background: #1f2937; /* dark mode background */
@@ -277,12 +275,14 @@
 
   .DocSearch-Button:hover,
   .DocSearch-Button:focus {
-    background-color: var(--docsearch-search-button-focus-background) !important;
+    background-color: var(
+      --docsearch-search-button-focus-background
+    ) !important;
   }
-  
+
   /* Lighter code background in dark mode */
-  --vp-code-bg: #161b22 !important;  /* Darker background in dark mode */
-  
+  --vp-code-bg: #161b22 !important; /* Darker background in dark mode */
+
   --vp-custom-block-tip-border: #18d6e8;
   --vp-custom-block-tip-text: #18d6e8;
   --vp-custom-block-tip-bg: rgba(24, 214, 232, 0.08);
@@ -299,13 +299,13 @@
 
   --vp-badge-success-text: #86efac;
   --vp-badge-success-bg: rgba(54, 211, 153, 0.16);
-  
+
   --vp-badge-info-text: #7dd3fc;
   --vp-badge-info-bg: rgba(66, 184, 231, 0.16);
-  
+
   --vp-custom-block-success-text: var(--vp-badge-success-text);
   --vp-custom-block-success-bg: var(--vp-badge-success-bg);
-  
+
   --vp-custom-block-info-text: var(--vp-badge-info-text);
   --vp-custom-block-info-bg: var(--vp-badge-info-bg);
 
@@ -343,8 +343,8 @@
   --vp-custom-block-success-bg: rgba(74, 222, 128, 0.1);
 
   /* Enhanced code highlighting, especially for Safari */
-  --vp-code-color: #F2F2F2;
-  --vp-code-bg: #161b22 !important;  /* Darker background in dark mode */
+  --vp-code-color: #f2f2f2;
+  --vp-code-bg: #161b22 !important; /* Darker background in dark mode */
 }
 
 /* Container padding override - updated for reasonable width layout */
@@ -490,18 +490,18 @@
   }
 }
 
-@supports (-ms-ime-align:auto) {
+@supports (-ms-ime-align: auto) {
   * {
     & ::-webkit-scrollbar {
       width: 0.6em !important;
       height: 0.6em !important;
       background-color: transparent !important;
     }
-  
+
     & ::-webkit-scrollbar-track {
       background-color: var(--vp-c-bg-soft) !important;
     }
-  
+
     & ::-webkit-scrollbar-thumb {
       border-radius: 0.6em !important;
       background-color: var(--vp-c-brand-1) !important;
@@ -515,7 +515,7 @@
 /* Search component styling */
 .VPLocalSearchBox {
   width: 100% !important;
-  
+
   & .search-box {
     width: 100% !important;
     display: flex !important;
@@ -597,33 +597,44 @@
 /* Ensure proper layout on XL and larger screens */
 @media (min-width: 1280px) {
   .VPDoc.has-sidebar:not(.has-aside) .content-container {
-    max-width: calc(100% - 272px) !important; /* Account for left sidebar only */
+    max-width: calc(
+      100% - 272px
+    ) !important; /* Account for left sidebar only */
   }
-  
+
   .VPDoc:not(.has-sidebar).has-aside .content-container {
-    max-width: calc(100% - 256px) !important; /* Account for right sidebar only */
+    max-width: calc(
+      100% - 256px
+    ) !important; /* Account for right sidebar only */
   }
-  
+
   .VPDoc:not(.has-sidebar):not(.has-aside) .content-container {
     max-width: 1100px !important; /* Wider max width for no sidebars */
   }
 }
 
-
-
 /* Global link styling */
 .vp-doc a {
   @apply font-bold no-underline relative;
   color: var(--vp-c-text-1);
-  
 }
 
 /* Custom styling for links inside custom blocks/callouts */
-.custom-block.tip a { border-bottom-color: var(--vp-custom-block-tip-text); }
-.custom-block.info a { border-bottom-color: var(--vp-custom-block-info-text); }
-.custom-block.warning a { border-bottom-color: var(--vp-custom-block-warning-text); }
-.custom-block.danger a { border-bottom-color: var(--vp-custom-block-danger-text); }
-.custom-block.success a { border-bottom-color: var(--vp-custom-block-success-text); }
+.custom-block.tip a {
+  border-bottom-color: var(--vp-custom-block-tip-text);
+}
+.custom-block.info a {
+  border-bottom-color: var(--vp-custom-block-info-text);
+}
+.custom-block.warning a {
+  border-bottom-color: var(--vp-custom-block-warning-text);
+}
+.custom-block.danger a {
+  border-bottom-color: var(--vp-custom-block-danger-text);
+}
+.custom-block.success a {
+  border-bottom-color: var(--vp-custom-block-success-text);
+}
 
 /* Exception for navigation and sidebar links if needed */
 .vp-doc .nav-link a,
@@ -635,13 +646,17 @@
 code {
   color: var(--vp-code-color) !important;
   -webkit-text-fill-color: var(--vp-code-color) !important;
-  transition: color 0.2s ease-in-out, -webkit-text-fill-color 0.2s ease-in-out;
+  transition:
+    color 0.2s ease-in-out,
+    -webkit-text-fill-color 0.2s ease-in-out;
 }
 
 .dark code {
   color: var(--vp-code-color) !important;
   -webkit-text-fill-color: var(--vp-code-color) !important;
-  transition: color 0.2s ease-in-out, -webkit-text-fill-color 0.2s ease-in-out;
+  transition:
+    color 0.2s ease-in-out,
+    -webkit-text-fill-color 0.2s ease-in-out;
 }
 
 code:hover {
@@ -677,7 +692,7 @@ code:hover {
 }
 
 /* Code block container styling */
-.vp-doc div[class*='language-'] {
+.vp-doc div[class*="language-"] {
   position: relative;
   margin: 0;
   background-color: var(--vp-code-bg);
@@ -686,10 +701,10 @@ code:hover {
 }
 
 /* Copy button styling - both for main and nested code blocks */
-.vp-doc div[class*='language-'] > button.copy,
-.vp-doc div[class*='language-'] > button.copy-code,
-.vp-doc :deep(div[class*='language-']) > button.copy,
-.vp-doc :deep(div[class*='language-']) > button.copy-code {
+.vp-doc div[class*="language-"] > button.copy,
+.vp-doc div[class*="language-"] > button.copy-code,
+.vp-doc :deep(div[class*="language-"]) > button.copy,
+.vp-doc :deep(div[class*="language-"]) > button.copy-code {
   position: absolute;
   top: 8px;
   right: 8px;
@@ -707,57 +722,57 @@ code:hover {
 }
 
 /* Show button on hover or when copied - for both main and nested */
-.vp-doc div[class*='language-']:hover > button.copy,
-.vp-doc div[class*='language-']:hover > button.copy-code,
-.vp-doc div[class*='language-'] > button.copy.copied,
-.vp-doc div[class*='language-'] > button.copy-code.copied,
-.vp-doc :deep(div[class*='language-']:hover) > button.copy,
-.vp-doc :deep(div[class*='language-']:hover) > button.copy-code,
-.vp-doc :deep(div[class*='language-']) > button.copy.copied,
-.vp-doc :deep(div[class*='language-']) > button.copy-code.copied {
+.vp-doc div[class*="language-"]:hover > button.copy,
+.vp-doc div[class*="language-"]:hover > button.copy-code,
+.vp-doc div[class*="language-"] > button.copy.copied,
+.vp-doc div[class*="language-"] > button.copy-code.copied,
+.vp-doc :deep(div[class*="language-"]:hover) > button.copy,
+.vp-doc :deep(div[class*="language-"]:hover) > button.copy-code,
+.vp-doc :deep(div[class*="language-"]) > button.copy.copied,
+.vp-doc :deep(div[class*="language-"]) > button.copy-code.copied {
   opacity: 1;
 }
 
-.vp-doc div[class*='language-'] > button.copy:hover,
-.vp-doc div[class*='language-'] > button.copy-code:hover,
-.vp-doc :deep(div[class*='language-']) > button.copy:hover,
-.vp-doc :deep(div[class*='language-']) > button.copy-code:hover {
+.vp-doc div[class*="language-"] > button.copy:hover,
+.vp-doc div[class*="language-"] > button.copy-code:hover,
+.vp-doc :deep(div[class*="language-"]) > button.copy:hover,
+.vp-doc :deep(div[class*="language-"]) > button.copy-code:hover {
   background-color: var(--vp-c-bg-soft);
 }
 
 /* Success state styling */
-.vp-doc div[class*='language-'] > button.copy.copied,
-.vp-doc div[class*='language-'] > button.copy-code.copied,
-.vp-doc :deep(div[class*='language-']) > button.copy.copied,
-.vp-doc :deep(div[class*='language-']) > button.copy-code.copied {
+.vp-doc div[class*="language-"] > button.copy.copied,
+.vp-doc div[class*="language-"] > button.copy-code.copied,
+.vp-doc :deep(div[class*="language-"]) > button.copy.copied,
+.vp-doc :deep(div[class*="language-"]) > button.copy-code.copied {
   background-color: rgba(34, 197, 94, 0.1); /* Light green background */
   color: rgb(34, 197, 94); /* Green text */
 }
 
 /* Hide the original icon when copied */
-.vp-doc [class*='language-'] > button.copy.copied > span,
-.vp-doc [class*='language-'] > button.copy-code.copied > span,
-.vp-doc :deep([class*='language-']) > button.copy.copied > span,
-.vp-doc :deep([class*='language-']) > button.copy-code.copied > span {
+.vp-doc [class*="language-"] > button.copy.copied > span,
+.vp-doc [class*="language-"] > button.copy-code.copied > span,
+.vp-doc :deep([class*="language-"]) > button.copy.copied > span,
+.vp-doc :deep([class*="language-"]) > button.copy-code.copied > span {
   display: none;
 }
 
 /* Show checkmark icon when copied */
-.vp-doc [class*='language-'] > button.copy.copied::after,
-.vp-doc [class*='language-'] > button.copy-code.copied::after,
-.vp-doc :deep([class*='language-']) > button.copy.copied::after,
-.vp-doc :deep([class*='language-']) > button.copy-code.copied::after {
-  content: '✓';
+.vp-doc [class*="language-"] > button.copy.copied::after,
+.vp-doc [class*="language-"] > button.copy-code.copied::after,
+.vp-doc :deep([class*="language-"]) > button.copy.copied::after,
+.vp-doc :deep([class*="language-"]) > button.copy-code.copied::after {
+  content: "✓";
   color: rgb(34, 197, 94); /* Green checkmark */
   font-size: 1.2em;
 }
 
 /* Single Copied label with animation */
-.vp-doc [class*='language-'] button.copy.copied::before,
-.vp-doc [class*='language-'] button.copy-code.copied::before,
-.vp-doc :deep([class*='language-']) button.copy.copied::before,
-.vp-doc :deep([class*='language-']) button.copy-code.copied::before {
-  content: 'Copied!';
+.vp-doc [class*="language-"] button.copy.copied::before,
+.vp-doc [class*="language-"] button.copy-code.copied::before,
+.vp-doc :deep([class*="language-"]) button.copy.copied::before,
+.vp-doc :deep([class*="language-"]) button.copy-code.copied::before {
+  content: "Copied!";
   position: absolute;
   top: -32px;
   left: 50%;
@@ -775,18 +790,20 @@ code:hover {
 }
 
 @keyframes copyLabel {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0;
     transform: translateX(-50%) translateY(5px);
   }
-  20%, 80% {
+  20%,
+  80% {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
 }
 
 /* Language indicator styling */
-.vp-doc div[class*='language-'] .lang {
+.vp-doc div[class*="language-"] .lang {
   position: absolute;
   top: 8px;
   right: 12px;
@@ -798,9 +815,9 @@ code:hover {
 }
 
 /* Adjust copy button position when language indicator is present */
-.vp-doc div[class*='language-'] > button.copy,
-.vp-doc div[class*='language-'] > button.copy-code {
-  right: 40px;  /* Give space for language indicator */
+.vp-doc div[class*="language-"] > button.copy,
+.vp-doc div[class*="language-"] > button.copy-code {
+  right: 40px; /* Give space for language indicator */
 }
 
 /* Custom Block Colors - Light Mode */
@@ -862,26 +879,25 @@ code:hover {
 }
 
 /* Reset webkit styles for code blocks */
-.vp-doc [class*='language-'] code {
-  
+.vp-doc [class*="language-"] code {
   -webkit-text-fill-color: initial !important;
 }
 
 /* Ensure syntax highlighting works in code blocks within custom blocks */
-.custom-block [class*='language-'] code {
+.custom-block [class*="language-"] code {
   color: inherit !important;
   -webkit-text-fill-color: inherit !important;
 }
 
 /* Code highlighting enhancements */
-[class*='language-'] {
+[class*="language-"] {
   position: relative;
   margin: 1em 0;
   background-color: var(--vp-code-bg);
   overflow-x: auto;
 }
 
-[class*='language-'] code {
+[class*="language-"] code {
   color: var(--vp-code-color) !important;
   -webkit-text-fill-color: var(--vp-code-color) !important;
   font-weight: 600 !important;
@@ -939,8 +955,8 @@ code:hover {
 }
 
 /* Safari-specific enhancements */
-@supports (-webkit-hyphens:none) {
-  [class*='language-'] code {
+@supports (-webkit-hyphens: none) {
+  [class*="language-"] code {
     transform: translateZ(0);
     backface-visibility: hidden;
     font-weight: 600 !important;
@@ -956,8 +972,8 @@ code:hover {
   .token.prolog,
   .token.doctype,
   .token.cdata {
-    font-weight: 400 !important;  /* Normal weight for entire comment */
-    opacity: 0.7;  /* Slightly dim the comments */
+    font-weight: 400 !important; /* Normal weight for entire comment */
+    opacity: 0.7; /* Slightly dim the comments */
   }
 
   /* Make specific tokens slightly bolder */
@@ -974,19 +990,20 @@ code:hover {
 /* Markdown Labels like NODE_ENV */
 :not(pre) > code {
   background-color: rgba(40, 44, 52, 0) !important;
-  color: rgba(185, 185, 185, 0.795)  !important;
+  color: rgba(185, 185, 185, 0.795) !important;
   -webkit-text-fill-color: rgba(95, 95, 95, 0.795) !important;
   font-weight: 600 !important;
   padding: 4px 4px !important;
   border-radius: 6px !important;
   font-size: 0.7em !important;
   border: 1px solid rgba(185, 185, 185, 0.795) !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 
-              0 0 1px rgba(255, 255, 255, 0.05) !important;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 0 1px rgba(255, 255, 255, 0.05) !important;
   margin: 0 3px !important;
   /* text-transform: uppercase !important; */
   letter-spacing: 0.02em !important;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+  font-family: "JetBrains Mono", "Fira Code", monospace !important;
 }
 
 /* Dark mode adjustments */
@@ -995,30 +1012,31 @@ code:hover {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3),
-              0 0 3px rgba(255, 255, 255, 0.1) !important;
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.3),
+    0 0 3px rgba(255, 255, 255, 0.1) !important;
 }
 
 /* Safari-specific enhancements for inline code */
-@supports (-webkit-hyphens:none) {
+@supports (-webkit-hyphens: none) {
   :not(pre) > code {
     transform: translateZ(0);
     backface-visibility: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    backdrop-filter: blur(8px);  /* Subtle blur effect behind code */
+    backdrop-filter: blur(8px); /* Subtle blur effect behind code */
   }
 }
 
 /* Disable ALL hover effects for code blocks */
-.vp-doc [class*='language-'] *:hover,
-.vp-doc div[class*='language-'] *:hover,
-.vp-doc pre[class*='language-'] *:hover,
+.vp-doc [class*="language-"] *:hover,
+.vp-doc div[class*="language-"] *:hover,
+.vp-doc pre[class*="language-"] *:hover,
 .shiki *:hover,
 .vp-code *:hover,
 .vp-doc code *:hover,
-div[class*='language-'] *:hover,
-pre[class*='language-'] *:hover {
+div[class*="language-"] *:hover,
+pre[class*="language-"] *:hover {
   color: inherit !important;
   -webkit-text-fill-color: inherit !important;
   background-color: transparent !important;
@@ -1031,14 +1049,16 @@ pre[class*='language-'] *:hover {
 /* Remove all the other hover prevention blocks since they're now consolidated above */
 
 @media (prefers-color-scheme: dark) {
-  p code:hover, li code:hover,
-  .custom-block p code:hover, .custom-block li p code:hover {
+  p code:hover,
+  li code:hover,
+  .custom-block p code:hover,
+  .custom-block li p code:hover {
     background-color: var(--vp-c-brand-1) !important;
     color: white !important;
     -webkit-text-fill-color: white !important;
   }
 
-  .vp-doc div[class*='language-'] {
+  .vp-doc div[class*="language-"] {
     margin: 16px 0;
     background-color: var(--vp-code-bg) !important;
     border-radius: 8px;
@@ -1048,13 +1068,13 @@ pre[class*='language-'] *:hover {
 
 /* Override Shiki theme colors for light mode */
 .shiki.github-light {
-  --shiki-light-keyword: #cf222e !important;     /* red */
-  --shiki-light-string: #0a3069 !important;      /* dark blue for strings */
-  --shiki-light-function: #0057b8 !important;    /* ocean blue */
-  --shiki-light-number: #0550ae !important;      /* blue */
-  --shiki-light-boolean: #0550ae !important;     /* blue */
-  --shiki-light-comment: #6e7781 !important;     /* gray */
-  --shiki-light-property: #953800 !important;    /* brown */
+  --shiki-light-keyword: #cf222e !important; /* red */
+  --shiki-light-string: #0a3069 !important; /* dark blue for strings */
+  --shiki-light-function: #0057b8 !important; /* ocean blue */
+  --shiki-light-number: #0550ae !important; /* blue */
+  --shiki-light-boolean: #0550ae !important; /* blue */
+  --shiki-light-comment: #6e7781 !important; /* gray */
+  --shiki-light-property: #953800 !important; /* brown */
 }
 
 .title {

@@ -37,7 +37,7 @@ A sidecar's `previewFile` overrides the choice. See [How Models Are Grouped](/co
 
 Each derived artefact (thumbnail, geometry analysis) is `pending`, `ok`, `failed` or `skipped`. The UI shows processing labels, and **updates previews automatically as renders finish**; no refresh needed. A maintenance sweep every 15 minutes re-queues anything left pending, so a missing thumbnail heals itself.
 
-A mesh that can't be parsed (truncated, corrupt, over budget) shows up as a *Could not be read* [health problem](/admin/health); the file stays indexed and downloadable.
+A mesh that can't be parsed (truncated, corrupt, over budget) shows up as a _Could not be read_ [health problem](/admin/health); the file stays indexed and downloadable.
 
 ## Thumbnails are not photographs
 
@@ -45,7 +45,7 @@ Everything on this page describes **derived** artwork: rendered from a mesh, reg
 
 ## Model cards vs artwork
 
-Cards describe the **printable file format** (STL, 3MF…) independently of the artwork shown, so a model whose cover is a WEBP still reads as, say, *3MF*.
+Cards describe the **printable file format** (STL, 3MF…) independently of the artwork shown, so a model whose cover is a WEBP still reads as, say, _3MF_.
 
 ## The interactive viewer
 

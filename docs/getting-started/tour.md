@@ -6,36 +6,36 @@ The sidebar is the map of the app. What you see depends on your [role](/referenc
 
 ![The PrintBench dashboard with the sidebar on the left](/images/getting-started/dashboard.png)
 
-| Item | Who sees it | What it is |
-| --- | --- | --- |
-| **Dashboard** | Everyone | Waiting-to-print requests, recently added models and latest prints. |
-| **Search** | Everyone | Full-text search with filters. See [Search & Filters](/guide/search). |
-| **Models** | Everyone | Every model in the library, as a grid. |
-| **Print queue** | Everyone | Things people have asked you to print, with a pill counting those still to print. See [Print Queue](/guide/print-queue). |
-| **Upload** | Members and admins | Drag in files, or import from a model site. See [Uploading](/guide/uploading). |
+| Item            | Who sees it        | What it is                                                                                                               |
+| --------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| **Dashboard**   | Everyone           | Waiting-to-print requests, recently added models and latest prints.                                                      |
+| **Search**      | Everyone           | Full-text search with filters. See [Search & Filters](/guide/search).                                                    |
+| **Models**      | Everyone           | Every model in the library, as a grid.                                                                                   |
+| **Print queue** | Everyone           | Things people have asked you to print, with a pill counting those still to print. See [Print Queue](/guide/print-queue). |
+| **Upload**      | Members and admins | Drag in files, or import from a model site. See [Uploading](/guide/uploading).                                           |
 
 ### Browse
 
-| Item | What it is |
-| --- | --- |
-| **Creators** | Who made what, with everything of theirs you own. |
-| **Collections** | Nestable groups of models. |
-| **Tags** | Browse, rename, recolour, delete and merge tags. |
-| **Liked** | Your private list of hearted models. |
+| Item              | What it is                                                                      |
+| ----------------- | ------------------------------------------------------------------------------- |
+| **Creators**      | Who made what, with everything of theirs you own.                               |
+| **Collections**   | Nestable groups of models.                                                      |
+| **Tags**          | Browse, rename, recolour, delete and merge tags.                                |
+| **Liked**         | Your private list of hearted models.                                            |
 | **Print history** | The library-wide log of every print. See [Print History](/guide/print-history). |
 
 See [Tags, Creators & Collections](/guide/organising).
 
 ### Manage
 
-| Item | Who sees it | What it is |
-| --- | --- | --- |
+| Item                 | Who sees it                                        | What it is                                                                                                                |
+| -------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Account settings** | Members and admins (everyone via the account menu) | Change your password; members and admins can also connect MakerWorld and Thingiverse. See [Your Account](/guide/account). |
-| **Libraries** | Admins | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries). |
-| **Printers** | Admins | Connect OctoPrint, Moonraker or PrusaLink. See [Printers](/admin/printers). |
-| **Library health** | Admins | Problems found in the library. See [Library Health](/admin/health). |
-| **Users** | Admins | Invitations, roles, password resets. See [Users & Roles](/admin/users). |
-| **Settings** | Admins | Instance-wide options. See [Instance Settings](/admin/settings). |
+| **Libraries**        | Admins                                             | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries).                              |
+| **Printers**         | Admins                                             | Connect OctoPrint, Moonraker or PrusaLink. See [Printers](/admin/printers).                                               |
+| **Library health**   | Admins                                             | Problems found in the library. See [Library Health](/admin/health).                                                       |
+| **Users**            | Admins                                             | Invitations, roles, password resets. See [Users & Roles](/admin/users).                                                   |
+| **Settings**         | Admins                                             | Instance-wide options. See [Instance Settings](/admin/settings).                                                          |
 
 ## The account menu
 
@@ -76,8 +76,8 @@ See [Models](/guide/models).
 
 ## Roles at a glance
 
-| Role | In one sentence |
-| --- | --- |
-| **Viewer** | Browse, search, download, like, and ask for things to be printed. |
+| Role       | In one sentence                                                          |
+| ---------- | ------------------------------------------------------------------------ |
+| **Viewer** | Browse, search, download, like, and ask for things to be printed.        |
 | **Member** | Everything a viewer can do, plus edit, upload, log prints and run scans. |
-| **Admin** | Everything, including libraries, printers, users and instance settings. |
+| **Admin**  | Everything, including libraries, printers, users and instance settings.  |
