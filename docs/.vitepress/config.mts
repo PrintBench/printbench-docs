@@ -169,7 +169,7 @@ export default defineConfig({
       { icon: "github", link: "https://github.com/PrintBench/printbench" },
     ],
     footer: {
-      message: "Released under the MIT License.",
+      message: "Released under the GNU AGPL-3.0 License.",
       copyright: "© 2026 Owl Media",
     },
   },

@@ -15,7 +15,7 @@ Bug reports and pull requests are welcome. These pages cover what is specific to
 - Repository: [github.com/PrintBench/printbench](https://github.com/PrintBench/printbench)
 - Bugs and feature requests: the [issue tracker](https://github.com/PrintBench/printbench/issues)
 - **Security vulnerabilities do not go in the tracker**: see [Reporting Security Issues](/contributing/security).
-- Licence: [MIT](https://github.com/PrintBench/printbench/blob/main/LICENSE), © 2026 Owl Media.
+- Licence: [GNU AGPL-3.0](https://github.com/PrintBench/printbench/blob/main/LICENSE), © 2026 Owl Media. Contributions are licensed under the same terms. Releases up to and including v0.12.0 were MIT-licensed and stay that way.
 
 ## The one thing to read first
 
