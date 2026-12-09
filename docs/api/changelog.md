@@ -2,6 +2,10 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
+## Unreleased
+
+- **`GET /api/v1`** answers without a token: the product, the API and release versions, and links to the OpenAPI document, `/me` and these docs. Until now it answered with the app's 404 page, which made a working API look missing.
+
 ## v0.12.0
 
 The first version of the public API.

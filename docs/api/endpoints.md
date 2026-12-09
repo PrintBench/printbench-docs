@@ -26,6 +26,7 @@ A scope only lets a token try: the owner's role still decides (see [Tokens & Sco
 | ------ | --------------- | --------- | ---------------------------------- |
 | `GET`  | `/system/info`  | any token | What this instance is and supports |
 | `GET`  | `/openapi.json` | none      | This document                      |
+| `GET`  | `/`             | none      | Where to start                     |
 
 ## Libraries
 
