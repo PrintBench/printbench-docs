@@ -34,7 +34,6 @@ Narrow results with the facet panel. Every facet shows a count so you can see wh
 | **Pre-supported** | Models with supported variants.                                         |
 | **Never printed** | Models with nothing in the print history.                               |
 | **No preview**    | Models with no thumbnail, handy for finding things that need attention. |
-| **Minimum size**  | Hide small files.                                                       |
 
 ## Sorting
 

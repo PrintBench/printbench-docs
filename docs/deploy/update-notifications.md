@@ -6,7 +6,7 @@ It only ever **tells you**. Nothing downloads itself, and nothing restarts: upgr
 
 ## Where you see it
 
-**Manage → Settings → Updates** shows the version this instance runs, whether anything newer exists, and when the released version was last read.
+**Manage → System settings → Updates** shows the version this instance runs, whether anything newer exists, and when the released version was last read.
 
 | Element                                                              | What it does                                                                                                                                                         |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,7 +20,7 @@ When a newer release exists you also get a notice in the corner of the screen, a
 
 > ⬆ PrintBench 0.9.0 is available
 
-Clicking it opens **Settings**. Dismissing it with the **×** keeps it dismissed until the _next_ release, not just until the next page load.
+Clicking it opens **System settings**. Dismissing it with the **×** keeps it dismissed until the _next_ release, not just until the next page load.
 
 Only **admins** see the notice, because only an admin can act on it. Viewers and members are never shown it and never cause the feed to be read.
 
@@ -46,7 +46,7 @@ The feed is read **at most every six hours**, and the answer is shared across ev
 
 ## Turning it off
 
-Clear **Check for new versions** in **Manage → Settings → Updates** and save.
+Clear **Check for new versions** in **Manage → System settings → Updates** and save.
 
 With it off, the instance makes no outbound request for this at all: no request on a page view, none in the background, and the **Check now** button refuses rather than making one. The settings page still shows the version you are running. Nothing else in PrintBench depends on the setting, so an air-gapped or strictly egress-filtered instance loses only the notice.
 

@@ -28,12 +28,16 @@ Authorisation lives in one place: a `can(user, action)` function used by both th
 | `request:manage`        | Start, finish, cancel and reopen queue requests                                                           |        |   ✅   |  ✅   |
 | `scan:trigger`          | Trigger a normal scan                                                                                     |        |   ✅   |  ✅   |
 | `problem:resolve`       | Resolve or ignore [health](/admin/health) problems                                                        |        |   ✅   |  ✅   |
+| `health:view`           | Read [health](/admin/health) problems through the API                                                     |        |   ✅   |  ✅   |
 | `printhost:send`        | Send sliced files to a printer                                                                            |        |   ✅   |  ✅   |
 | `printhost:view-status` | See [Bambu printer status](/guide/slicers-and-printers#following-a-bambu-print) on the Dashboard          |        |   ✅   |  ✅   |
 | `library:manage`        | Add, edit, delete, schedule libraries; S3 connections; force or deep scans; restore sidecars; health page |        |        |  ✅   |
 | `printhost:manage`      | Add and edit printers; connect [Bambu Cloud status](/admin/printers#bambu-cloud-status)                   |        |        |  ✅   |
 | `user:manage`           | Invite, create, suspend, delete, reset passwords                                                          |        |        |  ✅   |
 | `settings:manage`       | [Instance settings](/admin/settings)                                                                      |        |        |  ✅   |
+| `diagnostics:view`      | Audit trail, application logs and debug info                                                              |        |        |  ✅   |
+| `instance:backup`       | Download, schedule and restore [backups](/deploy/backups)                                                 |        |        |  ✅   |
+| `webhook:manage`        | Add and edit [webhooks](/api/webhooks)                                                                    |        |        |  ✅   |
 
 Admins can manage anyone's lists, notes and photos; everyone else only their own.
 
@@ -42,23 +46,26 @@ Admins can manage anyone's lists, notes and photos; everyone else only their own
 - **Anonymous visitors** can do nothing, except open a model that has been explicitly [shared](/guide/sharing), when sharing is enabled.
 - **A suspended user** is denied everything, even an admin.
 - **An unknown role** grants nothing.
-- **Scans:** members may trigger a normal scan, but _force/deep_ scans and _restoring sidecars_ need `library:manage`.
+- **Scans:** members may trigger a normal scan through the [API](/api/) (the **Libraries** page itself is admin only), but _force/deep_ scans and _restoring sidecars_ need `library:manage`.
 - **Password changes** are open to every signed-in user, including viewers.
 - **Notes and photos belong to whoever added them.** A member may correct their own; changing a colleague's account of what they did takes an admin. One whose author's account has been deleted is governed by the role alone.
 - **Hidden isn't protected.** UI elements you lack permission for are hidden, but every server action re-checks.
 
 ## Where things appear
 
-| Sidebar item              | Needs                                                  |
-| ------------------------- | ------------------------------------------------------ |
-| Filaments                 | `filament:view`                                        |
-| Print queue               | `request:create`                                       |
-| Upload                    | `file:upload`                                          |
-| Account settings          | `file:upload` (sidebar); everyone via the account menu |
-| Libraries, Library health | `library:manage`                                       |
-| Printers                  | `printhost:manage`                                     |
-| Users                     | `user:manage`                                          |
-| Settings                  | `settings:manage`                                      |
+| Sidebar item                    | Needs              |
+| ------------------------------- | ------------------ |
+| Filaments                       | `filament:view`    |
+| Print queue                     | `request:create`   |
+| Upload                          | `file:upload`      |
+| Libraries, Storage, Diagnostics | `library:manage`   |
+| Printers                        | `printhost:manage` |
+| Users, API                      | `user:manage`      |
+| Webhooks                        | `webhook:manage`   |
+| Backup                          | `instance:backup`  |
+| System settings                 | `settings:manage`  |
+
+Account settings is in the account menu, for every signed-in user.
 
 ## Choosing a role
 

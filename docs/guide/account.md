@@ -1,6 +1,6 @@
 # Your Account
 
-Open **Account settings** from the account menu (or the sidebar, if you're a member or admin).
+Open **Account settings** from the account menu, under your name at the foot of the sidebar.
 
 ## Changing your password
 

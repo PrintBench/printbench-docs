@@ -2,7 +2,7 @@
 
 ![The instance Settings page](/images/admin/settings.png)
 
-**Manage → Settings** holds the instance-wide options. Anything that belongs to a single library is on that library instead (see [Libraries](/admin/libraries)).
+**Manage → System settings** holds the instance-wide options. Anything that belongs to a single library is on that library instead (see [Libraries](/admin/libraries)).
 
 ## This instance
 
@@ -35,6 +35,13 @@ See [Safety Guards](/concepts/safety) and [Metadata & Sidecars](/concepts/sideca
 | **Check for new versions** | On      | Compares the version this instance runs against the latest published release every few hours, and shows a notice to admins when a newer one exists. Sends nothing about the instance or its library. Off means no outbound request for this at all. |
 
 The card above the switch shows the version you're running, whether anything newer exists, and a **Check now** button. See [Update Notifications](/deploy/update-notifications).
+
+## Diagnostics
+
+| Setting                       | Default  | What it does                                                                                           |
+| ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| **Keep the audit trail for**  | 365 days | How long the record of sign-ins and changes under **Diagnostics** is kept. `0` keeps everything.       |
+| **Keep application logs for** | 14 days  | Logs are for diagnosing a problem while it is fresh, and grow quickly on a busy library. 1 to 90 days. |
 
 ## API
 

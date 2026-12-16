@@ -145,7 +145,7 @@ Events can arrive out of order, and the same event can arrive twice. Use `webhoo
 A webhook makes your server send requests to an address someone typed, so PrintBench limits where they go:
 
 - **Never** to link-local addresses or the cloud metadata services (`169.254.169.254` and the like), multicast or reserved ranges, in any spelling of the address. These could hand out a cloud server's credentials.
-- **Private network addresses** (`10.x`, `192.168.x`, `127.0.0.1` and the like) are allowed by default, because Home Assistant and n8n usually live there. Turn off **Allow webhooks to private network addresses** in **Manage → Settings → API** if the people who can manage webhooks should not reach your network.
+- **Private network addresses** (`10.x`, `192.168.x`, `127.0.0.1` and the like) are allowed by default, because Home Assistant and n8n usually live there. Turn off **Allow webhooks to private network addresses** in **Manage → System settings → API** if the people who can manage webhooks should not reach your network.
 - The address is checked when the webhook is saved, and again on every delivery after its name is resolved, so a DNS change cannot point an existing webhook somewhere forbidden.
 
 ## Keeping the history

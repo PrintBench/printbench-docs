@@ -29,13 +29,13 @@ After first-run setup, an admin adds each account by sending an invitation or cr
 1. Press **Invite someone**.
 2. Optionally enter an **email**; this locks the invitation to that address and pre-fills it for them.
 3. Choose a **role**.
-4. Copy the generated **invitation link** and send it yourself. PrintBench doesn't send email.
+4. Press **Create link**, copy the **invitation link** and send it yourself. PrintBench doesn't send email.
 
 The person opens `/invite/<token>` and chooses a password. Invitations expire after **14 days**, are single-use, and unused ones are listed under **Unused invitations** where you can cancel them.
 
 ### Create the account yourself
 
-Press **Add** and fill in name, email, a password (at least 10 characters) and a role. Use this when you'd rather hand over credentials than a link.
+Press **Create an account** and fill in name, email, a password (at least 10 characters) and a role. Use this when you'd rather hand over credentials than a link.
 
 ## Managing an account
 

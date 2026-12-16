@@ -20,12 +20,13 @@ The same page can also show what your Bambu printers are doing: see [Bambu Cloud
 
 ![The Add printer form](/images/admin/printers-add.png)
 
-1. **Add printer** and give it a **Name**.
+1. Press **Add a printer** and give it a **Name**.
 2. Choose the **Type**.
 3. Enter the **Address**, including the scheme, e.g. `http://octopi.local` or `http://192.168.1.42`.
 4. Enter the **API key**, if the printer needs one.
-5. Optionally choose a default for **start on arrival**.
-6. **Test the connection** from the same page.
+5. **Test the connection** from the printer's row.
+
+Whether a print starts as soon as the file arrives is chosen each time you **Send** one.
 
 ### The connection test tells you what's wrong
 

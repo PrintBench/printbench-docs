@@ -12,6 +12,7 @@ These pages are for admins: the people who decide what PrintBench indexes, who c
 | [Instance Settings](/admin/settings)          | Site name, default role, grace period, sidecars, viewer limit, sharing, update checks. |
 | [Printers](/admin/printers)                   | Connecting OctoPrint, Moonraker and PrusaLink, and following Bambu printers.           |
 | [Library Health](/admin/health)               | The nine kinds of problem and how to clear them.                                       |
+| [Backups & Restore](/deploy/backups)          | **Manage → Backup**: downloading, scheduling and restoring backups.                    |
 | [API tokens](/api/tokens#for-admins)          | **Manage → API**: every token on the instance, and the token policy.                   |
 | [Webhooks](/api/webhooks)                     | **Manage → Webhooks**: sending signed events to Home Assistant, n8n and the like.      |
 

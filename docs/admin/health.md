@@ -1,6 +1,6 @@
 # Library Health
 
-**Manage → Library health** (`/admin/health`) reports problems found in your libraries. It's an admin page in the sidebar; resolving problems is permitted at member level.
+**Manage → Diagnostics → Library health** (`/admin/health`) reports problems found in your libraries. The page is for admins; members can read and resolve problems through the [API](/api/), with the right token scopes.
 
 Every detector **clears its own problems**: fix the thing and it disappears at the next pass, which runs after every scan and again overnight (03:20). Anything you don't care about can be **ignored in bulk** without pretending it was fixed.
 

@@ -61,7 +61,7 @@ A scope is only offered to roles that can use it. Within a scope your role still
 
 **Manage → API** lists every live token on the instance, with its owner, scopes and last use. It flags tokens the current policy would not allow, such as one that never expires after non-expiring tokens were turned off, and an admin can revoke any of them. Revoking is recorded in the audit trail.
 
-The policy is in **Manage → Settings → API**:
+The policy is in **Manage → System settings → API**:
 
 | Setting                                         | Default      | What it does                                                                                                           |
 | ----------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------- |

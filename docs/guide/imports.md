@@ -51,7 +51,7 @@ browser profile.
 
 ## Connecting your accounts
 
-Credentials are entered in **Account settings**, never on the Upload form. The connection status is shown on Upload, with a link to the right settings page. Credentials are per user, encrypted at rest, and never returned to the browser after saving.
+Credentials are entered in **Account settings**, never on the Upload form. Once you enter a MakerWorld or Thingiverse link, Upload shows whether that account is connected, with a link to set it up. Credentials are per user, encrypted at rest, and never returned to the browser after saving.
 
 ### MakerWorld
 

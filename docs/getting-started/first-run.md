@@ -68,12 +68,12 @@ Scans can run on a schedule, and local libraries can optionally be watched live.
 
 If other people will use the instance, add them from **Manage → Users**, either with an invitation link or by creating the account yourself. Decide first what role they need. [Roles & Permissions](/reference/roles) lays out the difference between viewer, member and admin.
 
-Set the default role for new accounts under **Manage → Settings**. See [Instance Settings](/admin/settings).
+Set the default role for new accounts under **Manage → System settings**. See [Instance Settings](/admin/settings).
 
 ## A sensible next hour
 
 1. Add your library and run the scan.
 2. Open a few models and check the grouping looks right. If a pack has split into too many models. See [How Models Are Grouped](/concepts/grouping#taking-control-with-a-sidecar).
-3. Open **Manage → Library health** and glance at what it found. See [Library Health](/admin/health).
+3. Open **Manage → Diagnostics** and glance at what it found. See [Library Health](/admin/health).
 4. Set up [backups](/deploy/backups).
 5. If you print: add a [printer](/admin/printers) and try logging a [print](/guide/print-history).

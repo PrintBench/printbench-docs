@@ -145,7 +145,7 @@ Models someone chose **Remove from library** for are listed on this page and can
 | Action                                                   | Role   |
 | -------------------------------------------------------- | ------ |
 | View libraries, browse models                            | Viewer |
-| Trigger a normal scan                                    | Member |
+| Trigger a normal scan (through the [API](/api/))         | Member |
 | Add, edit, remove, schedule, deep-scan, restore sidecars | Admin  |
 | Add, edit and remove [S3 connections](/admin/storage)    | Admin  |
 

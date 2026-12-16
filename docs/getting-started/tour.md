@@ -22,24 +22,30 @@ The sidebar is the map of the app. What you see depends on your [role](/referenc
 | **Collections**   | Nestable groups of models.                                                      |
 | **Tags**          | Browse, rename, recolour, delete and merge tags.                                |
 | **Liked**         | Your private list of hearted models.                                            |
+| **Filaments**     | The shared spool inventory. See [Filament Library](/guide/filaments).           |
 | **Print history** | The library-wide log of every print. See [Print History](/guide/print-history). |
 
 See [Tags, Creators & Collections](/guide/organising).
 
 ### Manage
 
-| Item                 | Who sees it                                        | What it is                                                                                                                |
-| -------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| **Account settings** | Members and admins (everyone via the account menu) | Change your password; members and admins can also connect MakerWorld and Thingiverse. See [Your Account](/guide/account). |
-| **Libraries**        | Admins                                             | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries).                              |
-| **Printers**         | Admins                                             | Connect OctoPrint, Moonraker or PrusaLink, or Bambu Cloud status. See [Printers](/admin/printers).                        |
-| **Library health**   | Admins                                             | Problems found in the library. See [Library Health](/admin/health).                                                       |
-| **Users**            | Admins                                             | Invitations, roles, password resets. See [Users & Roles](/admin/users).                                                   |
-| **Settings**         | Admins                                             | Instance-wide options. See [Instance Settings](/admin/settings).                                                          |
+Only admins see this section.
+
+| Item                | What it is                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Libraries**       | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries).           |
+| **Storage**         | S3 connections shared by libraries. See [Storage](/admin/storage).                                     |
+| **Printers**        | Connect OctoPrint, Moonraker or PrusaLink, or Bambu Cloud status. See [Printers](/admin/printers).     |
+| **Diagnostics**     | Library health, the audit trail, application logs and debug info. See [Library Health](/admin/health). |
+| **Users**           | Invitations, roles, password resets. See [Users & Roles](/admin/users).                                |
+| **API**             | Every API token on the instance. See [Tokens & Scopes](/api/tokens#for-admins).                        |
+| **Webhooks**        | Send events to other services. See [Webhooks](/api/webhooks).                                          |
+| **Backup**          | Download, schedule and restore backups. See [Backups & Restore](/deploy/backups).                      |
+| **System settings** | Instance-wide options. See [Instance Settings](/admin/settings).                                       |
 
 ## The account menu
 
-Your name at the foot of the sidebar opens the account menu: **Account settings**, **Help and documentation** (this site, in a new tab), the light and dark **Theme** switch, **Sign out**, and the version your instance is running. Quote that version when you report a problem.
+Your name at the foot of the sidebar opens the account menu: **Account settings** (your password, API tokens and, for members and admins, model-site connections; see [Your Account](/guide/account)), **Help and documentation** (this site, in a new tab), the light and dark **Theme** switch, **Sign out**, and the version your instance is running. Quote that version when you report a problem.
 
 ## The command menu
 
