@@ -22,6 +22,8 @@ curl -H "Authorization: Bearer pb_pat_…" https://printbench.example.com/api/v1
 
 The answer says who you are, what the token may do and when it expires. From there, `GET /api/v1/models` lists models and `GET /api/v1/search?q=benchy` searches them.
 
+`GET /api/v1` needs no token and answers with the PrintBench and API versions plus links to the OpenAPI document and `/me`; use it to discover a server before authentication.
+
 Tokens, scopes and expiry are covered in [Tokens & Scopes](/api/tokens).
 
 ## What it promises

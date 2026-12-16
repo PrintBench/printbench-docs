@@ -6,7 +6,7 @@ What changed in `/api/v1`, release by release. Within v1 changes only add (see [
 
 - **Discover the API.** `GET /api/v1` answers without a token and returns the product, API and release versions, and links to the OpenAPI document, `/me` and these docs.
 - **Read creator and collection summaries.** Model lists, search results and liked models include a nullable `creator` and a `collections` array. Both fields contain identifiers and display names.
-- **Move models.** `POST /api/v1/models/{publicId}/move` queues a move to another writable library. The token needs `model:write` and its owner needs model editing permission. Read the model again to confirm when its library changes.
+- **Move models.** `POST /api/v1/models/{publicId}/move` queues a move to another writable library. Set `destinationPath` to choose a relative destination; otherwise the model's relative path is preserved. Packages cannot be moved this way. The token needs `model:write` and its owner needs model editing permission. Read the model again to confirm when its library changes.
 
 ## v0.12.0
 
