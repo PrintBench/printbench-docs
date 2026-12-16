@@ -72,6 +72,7 @@ Opening a model shows:
 ![A model page with preview, actions, details and file tree](/images/guide/model-page.png)
 
 - A preview that switches between the **thumbnail** and an interactive **3D model**.
+- A gallery for printable files, project artwork and print photos. Use **Previous thumbnails** or **Next thumbnails** if the gallery does not show all items.
 - File count and total size, and a **Missing from disk** badge if the files can't be found.
 - Actions: like, add to the print queue, add to a collection, share, move to another library, and remove.
 - The file tree, with download, **Open in…** (slicer) and **Send** (printer) on each file where they apply.

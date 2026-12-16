@@ -6,7 +6,9 @@ A **model** is the unit PrintBench works in: usually one folder of files for one
 
 ## Select several models
 
-On the Models page, use the selection controls to pick individual models or choose **Select page**. Depending on your role, you can move the selection to another writable library, add it to or remove it from a collection, mark it as liked, or remove it from the index while keeping its files. A move is queued. Follow its progress in **Background activity**.
+On the Models page, use the selection controls to pick individual models or choose **Select page**. The available actions depend on your role: use **Move** to queue a move to another writable library, **Collections** to add to or remove from a collection, **Love** to add the models to Liked, or **Remove** to remove them from the index while keeping their files. Follow a move in **Background activity**.
+
+Deselect packages before using **Move** or **Remove**.
 
 ## The model page
 
@@ -19,6 +21,8 @@ Open any model from the grid, search results or the command menu.
 Use the thumbnail gallery to choose what to inspect. Select a printable file to open it in the interactive 3D viewer. Select project artwork or a print photo to see it as an image. When you return to a part, the viewer restores its camera position. Share links show printable parts and project artwork and keep private print photos private.
 
 ![A model with several files, and a thumbnail gallery to choose between them](/images/guide/model-gallery.png)
+
+Use **Previous thumbnails** or **Next thumbnails** if the gallery does not show all items.
 
 The 3D viewer loads meshes up to a size limit (an admin setting; see [Instance Settings](/admin/settings)). Bigger models show their thumbnail instead, with the option to load anyway.
 
