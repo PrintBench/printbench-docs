@@ -39,6 +39,8 @@ Postgres's default parser classifies `presupported/dragon_body.stl` as one `file
 
 For typo tolerance use **`query <% target`**, not `%>`. Postgres defines `a <% b` as `word_similarity(a, b) > threshold`, and `%>` is its commutator; the arguments are the other way round. Using `%>` silently matches almost nothing.
 
+PrintBench sets the similarity threshold to 0.5 when each database connection opens. Model results, creator and tag counts, and the filament catalogue use the same threshold.
+
 Use **`word_similarity`**, not `similarity`: `similarity()` compares whole strings, so a short query against a long model name scores far too low: `similarity('Red Dragon Miniature','dragon')` is only 0.12.
 
 ## Threshold
