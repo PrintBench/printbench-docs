@@ -26,7 +26,7 @@ Set these before starting anything:
 | `POSTGRES_PASSWORD`  | Anything long. It never leaves the Compose network. Required; there is no default. |
 | `BETTER_AUTH_SECRET` | `openssl rand -base64 32`. **See the warning below.** Required.                    |
 | `APP_URL`            | The address people will actually type, including scheme.                           |
-| `BETTER_AUTH_URL`    | The same value.                                                                    |
+| `BETTER_AUTH_URL`    | Optional. Falls back to `APP_URL`; set it only to differ.                          |
 | `LIBRARY_PATH`       | Host folder holding your print files. Mounted read-only.                           |
 
 ::: danger `BETTER_AUTH_SECRET` is not just a session key
@@ -69,11 +69,11 @@ If your library's host folder is only readable through a group, add that group's
 
 ## Timezone
 
-Scan schedules run in the server's local timezone. Set `TZ` on the containers in an override file if the host's isn't what you want. See [Scanning & Schedules](/admin/scanning#schedules).
+Scan and backup schedules run in the containers' time zone, which is UTC whatever the host uses. Set `TZ` on `web` and `worker` in an override file to change it; `.env` alone does not reach them. See [Environment Variables](/reference/environment#not-passed-through-by-compose) and [Scanning & Schedules](/admin/scanning#schedules).
 
 ## Healthchecks and logs
 
-`/api/health` reports process status and is what the `web` container's healthcheck uses. Inspect services with:
+`/api/health` reports the web process's status, including whether it can reach the database, and is what the `web` and `nginx` healthchecks use. The worker answers at `/health` on its own port, 3001, inside its container. Inspect services with:
 
 ```bash
 docker compose ps

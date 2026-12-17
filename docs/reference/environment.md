@@ -20,19 +20,37 @@ For source-based deployments, copy `.env.example` to `.env` and edit it. Docker 
 
 ## Docker stack
 
-| Variable                      | Default                              | Description                                                                                                                                                                                |
-| ----------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `PORT`                        | `8080`                               | Port published by `docker-compose.local.yml`. Coolify doesn't publish it; Traefik proxies to nginx's port 80.                                                                              |
-| `POSTGRES_USER`               | `printbench`                         | Database user.                                                                                                                                                                             |
-| `POSTGRES_DB`                 | `printbench`                         | Database name.                                                                                                                                                                             |
-| `APP_URL`                     | follows `PORT`                       | Public URL the app is served from. Used for auth callbacks and signed links. Set it to your real origin (`https://prints.example.com`) when you put a domain in front.                     |
-| `BETTER_AUTH_URL`             | n/a                                  | Same value as `APP_URL`. Either can be used by the password-reset command.                                                                                                                 |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | n/a                                  | Optional. Additional origins allowed to call the auth endpoints (comma-separated).                                                                                                         |
-| `FILE_DELIVERY`               | `xaccel` in Docker, `stream` locally | `stream`: Node streams the bytes (development only). `xaccel`: hand off to nginx via `X-Accel-Redirect`. **S3 libraries ignore this** and always redirect to a presigned URL. Leave unset. |
-| `LOG_LEVEL`                   | `info`                               | How much of the application log is kept for **Diagnostics → Logs**: `debug`, `info`, `warn` or `error`. Everything still goes to `docker logs`.                                            |
-| `DATABASE_POOL_MAX`           | `10`                                 | Most database connections each process opens.                                                                                                                                              |
-| `WORKER_MEMORY_LOG`           | `0`                                  | Set to `1` for opt-in job and scan memory diagnostics. Logs IDs and process memory, not file contents. See [Large Libraries & Memory](/deploy/large-libraries).                            |
-| `TZ`                          | host default                         | Not set by default. Controls the timezone in which scan schedules run.                                                                                                                     |
+| Variable            | Default                              | Description                                                                                                                                                                                                                                                                            |
+| ------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`              | `8080`                               | Port published by `docker-compose.local.yml`. Coolify doesn't publish it; Traefik proxies to nginx's port 80.                                                                                                                                                                          |
+| `POSTGRES_USER`     | `printbench`                         | Database user.                                                                                                                                                                                                                                                                         |
+| `POSTGRES_DB`       | `printbench`                         | Database name.                                                                                                                                                                                                                                                                         |
+| `APP_URL`           | unset                                | Public URL the app is served from. Used for auth callbacks and signed links. Unset, links are built from the address each request arrived on, and admins cannot create password-reset links. Set it to your real origin (`https://prints.example.com`) when you put a domain in front. |
+| `BETTER_AUTH_URL`   | `APP_URL`                            | Optional. Falls back to `APP_URL`; set it only if auth must use a different origin.                                                                                                                                                                                                    |
+| `FILE_DELIVERY`     | `xaccel` in Docker, `stream` locally | `stream`: Node streams the bytes (development only). `xaccel`: hand off to nginx via `X-Accel-Redirect`. **S3 libraries ignore this** and always redirect to a presigned URL. Leave unset.                                                                                             |
+| `LOG_LEVEL`         | `info`                               | How much of the application log is kept for **Diagnostics → Logs**: `debug`, `info`, `warn` or `error`. Everything still goes to `docker logs`.                                                                                                                                        |
+| `WORKER_MEMORY_LOG` | `0`                                  | Set to `1` for opt-in job and scan memory diagnostics. Logs IDs and process memory, not file contents. See [Large Libraries & Memory](/deploy/large-libraries).                                                                                                                        |
+
+## Not passed through by Compose
+
+The app reads these, but the Compose file does not hand them to the containers, so setting them in `.env` alone does nothing. Set them on the services named in an override file (`docker-compose.override.yml`, or a third `-f` file). When running locally with `npm run dev`, `.env` works as usual.
+
+| Variable                      | Default | Service         | Description                                                                                                                                         |
+| ----------------------------- | ------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | n/a     | `web`           | Optional. Further origins allowed to sign in, comma-separated, for when people reach the app by more than one address. `APP_URL` is always trusted. |
+| `DATABASE_POOL_MAX`           | `10`    | `web`, `worker` | Most Postgres connections each process opens.                                                                                                       |
+| `TZ`                          | `UTC`   | `web`, `worker` | Time zone for scan and backup schedules, such as `Europe/London`. The containers run in UTC whatever the host uses.                                 |
+
+```yaml
+services:
+  web:
+    environment:
+      BETTER_AUTH_TRUSTED_ORIGINS: http://192.168.1.20:8080
+      TZ: Europe/London
+  worker:
+    environment:
+      TZ: Europe/London
+```
 
 ## Set by Compose
 
@@ -52,7 +70,6 @@ You rarely change these; Compose sets them on the containers.
 | `NODE_ENV`             | `development`                                                | Ignored by Docker.                                                                                                                                                                                                        |
 | `DATABASE_URL`         | `postgres://printbench:printbench@localhost:5433/printbench` | Matches `npm run db:up`. The test suite reads this too, without it the database-backed third of the suite can't run, and a green result proves much less than it appears to.                                              |
 | `DATA_DIR`             | `./data`                                                     | Where generated thumbnails and derived assets are written.                                                                                                                                                                |
-| `RENDER_CONCURRENCY`   | CPU count − 1                                                | Concurrency of the CPU-bound render/analyse pool.                                                                                                                                                                         |
 | `LIBRARY_ROOTS`        | the repository                                               | Where an admin may point a library, separated by the platform path separator (`:` on Linux/macOS, `;` on Windows). Unset in development means the repository, which makes the demo library visible without configuration. |
 | `MANAGED_LIBRARY_ROOT` | `<DATA_DIR>/libraries`                                       | Where _somewhere to upload to_ libraries are created. Must be writable.                                                                                                                                                   |
 | `WORKER_PORT`          | `3001`                                                       | Port the worker's HTTP server listens on (uploads, ZIPs).                                                                                                                                                                 |

@@ -55,4 +55,4 @@ For S3 libraries the viewer needs a CORS rule on the bucket; downloads and thumb
 
 ## Concurrency
 
-Rendering and analysis run in a CPU-bound pool. `RENDER_CONCURRENCY` sets its size (default: CPU count minus one).
+The worker runs one job of each kind at a time: one thumbnail render, one geometry analysis, one scan and so on. Different kinds can overlap, so a scan and a render may run together, but two thumbnails never render at once. There is no setting to change this.

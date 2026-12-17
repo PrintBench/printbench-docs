@@ -12,11 +12,11 @@ The bundled `nginx` container is **not** a TLS terminator. Its job is to authori
 
 ## Settings that must match your public address
 
-| Variable                      | Value                                                                                           |
-| ----------------------------- | ----------------------------------------------------------------------------------------------- |
-| `APP_URL`                     | The public origin, e.g. `https://prints.example.com`. Used for auth callbacks and signed links. |
-| `BETTER_AUTH_URL`             | The same value.                                                                                 |
-| `BETTER_AUTH_TRUSTED_ORIGINS` | Optional. Extra origins that may call the auth endpoints, separated by commas.                  |
+| Variable                      | Value                                                                                                                                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                     | The public origin, e.g. `https://prints.example.com`. Used for auth callbacks and signed links.                                                                                                                                           |
+| `BETTER_AUTH_URL`             | Optional. Falls back to `APP_URL`; set it only if auth must use a different origin.                                                                                                                                                       |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Optional. Extra origins that may call the auth endpoints, separated by commas. Compose does not pass it through: set it on `web` in an override file (see [Environment Variables](/reference/environment#not-passed-through-by-compose)). |
 
 If `APP_URL` is wrong, share links, slicer hand-off and password-reset links point at the wrong host, and sign-in can fail with origin errors.
 

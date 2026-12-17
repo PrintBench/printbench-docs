@@ -28,7 +28,7 @@ Each library has its own schedule, under the schedule control on its row.
 | **Weekly**           | Sunday at 03:00.           |
 | **Custom schedule…** | Any cron expression.       |
 
-- **Server local time.** Schedules use the server's timezone, not UTC. "03:00" means three in the morning where the machine is. Set `TZ` on the containers to control it.
+- **Server local time.** Schedules use the server's timezone, not UTC. "03:00" means three in the morning where the machine is. Under Docker that is UTC unless you set `TZ` on the `web` and `worker` containers in an override file (see [Environment Variables](/reference/environment#not-passed-through-by-compose)).
 - **Minimum interval 15 minutes.** A cron that fires more often is refused; a fast scan already skips unchanged directories, and scanning every minute would keep a NAS awake for nothing.
 - **Changes apply at once.** Schedules are evaluated by a sweep every five minutes that compares the last fire time to the last scan, rather than being registered one by one. A scan missed because the worker was down is picked up, not skipped.
 - You can switch **scanning off** for a library entirely. The row then shows **Scanning off**.
