@@ -30,7 +30,7 @@ Before sending a pull request, read [how the test modes work](/contributing/test
 
 ## Community conduct
 
-Follow the [Code of Conduct](https://github.com/PrintBench/printbench/blob/main/CODE_OF_CONDUCT.md) in issues, pull requests and other project spaces. Report unacceptable behaviour privately to [support@owl-media.co.uk](mailto:support@owl-media.co.uk). Reports are handled confidentially.
+Follow the [Code of Conduct](https://github.com/PrintBench/printbench/blob/main/CODE_OF_CONDUCT.md) in issues, pull requests and other project spaces. Report unacceptable behaviour privately to [support@printbench.app](mailto:support@printbench.app). Reports are handled confidentially.
 
 ## Improving these docs
 
