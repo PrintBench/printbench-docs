@@ -44,7 +44,7 @@ nginx always keeps its own mount read-only. `LIBRARY_READ_ONLY` replaces the old
 | **Top level**   | A folder and everything beneath it is one model.  | Sets have variants in sub-folders. |
 | **Fixed depth** | Only folders at a chosen **Depth** become models. | The library is rigidly organised.  |
 
-5. **Preview.** A dry run checks the location, walks the files and reports how many models the rules would find, listing some. Nothing is written until you confirm. If it looks wrong, change the mode and preview again.
+5. **Preview.** A dry run checks the location, walks the files and reports how many models the rules would find, listing up to 20 models sorted by path. Nothing is written until you confirm. If it looks wrong, change the mode and preview again.
 
 ![The preview step](/images/admin/add-library-preview.png)
 
