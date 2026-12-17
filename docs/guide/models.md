@@ -22,7 +22,7 @@ Use the thumbnail gallery to choose what to inspect. Select a printable file to 
 
 ![A model with several files, and a thumbnail gallery to choose between them](/images/guide/model-gallery.png)
 
-Long galleries show a range and previous/next controls, so the thumbnail strip does not load every 3D part at once.
+When there are more thumbnails than fit, use the arrow buttons under the strip to move through them. The numbers between the arrows show which ones are in view.
 
 The 3D viewer loads meshes up to a size limit (an admin setting; see [Instance Settings](/admin/settings)). Bigger models show their thumbnail instead, with the option to load anyway.
 
