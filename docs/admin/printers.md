@@ -6,7 +6,7 @@ Connect your network printers under **Manage → Printers** (admin only) so memb
 
 You don't need to add anything here to use **Open in…**. That works with any slicer and any printer.
 
-The same page can also show what your Bambu printers are doing: see [Bambu Cloud status](#bambu-cloud-status).
+The same page can also show what your Bambu printers are doing: see [Bambu Cloud status](#bambu-cloud-status). A [Blink camera](/admin/cameras) can add a picture of each one.
 
 ## Supported printer software
 
@@ -75,6 +75,8 @@ It is **monitoring only**. PrintBench never sends a print or control command; th
 4. Under **Show on Dashboard**, tick the printers to display. None are selected to begin with.
 
 Status normally appears within a minute. It can take about five if PrintBench has to wait before asking the printer again.
+
+To show a picture of the printer beside its job, link a [Blink camera](/admin/cameras) to it.
 
 PrintBench keeps one Bambu account for the whole instance. This connection is separate from the [MakerWorld sign-in](/guide/imports#makerworld) under Account settings: connecting or disconnecting one doesn't change the other.
 

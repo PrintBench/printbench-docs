@@ -1,0 +1,117 @@
+# Blink Cameras
+
+::: warning Beta
+Blink camera support is opt-in and uses Blink's **unofficial** app API, which Blink can change without notice. A change at Blink's end can stop it working until PrintBench is updated. It has been verified with a **Blink Indoor** camera. Blink Mini and the outdoor cameras use the same calls but haven't been tested.
+:::
+
+A Blink camera pointed at a printer lets PrintBench show a recent picture beside the current job on the [Dashboard](/guide/slicers-and-printers#following-a-bambu-print), and keep the pictures taken during a print with that print's [history](/guide/print-history#camera-pictures).
+
+![The Blink cameras card, with one camera watching a printer and a battery camera not in use](/images/admin/printers-blink.png)
+
+Cameras work alongside [Bambu Cloud status](/admin/printers#bambu-cloud-status): a camera watches one of the Bambu printers shown on the Dashboard, and PrintBench uses that printer's status to know when a print starts, pauses and ends. OctoPrint, Moonraker and PrusaLink printers can't have a camera yet.
+
+PrintBench only takes still pictures. It doesn't show live video, record clips, or change any Blink setting, and it doesn't arm or disarm your cameras.
+
+## Before you start
+
+- [Bambu Cloud status](/admin/printers#bambu-cloud-status) connected, with at least one printer ticked under **Show on Dashboard**.
+- A Blink account that signs in with an email and password.
+- `BETTER_AUTH_SECRET` set on the server, as the saved sign-in is encrypted with it.
+- A running **worker**, and the [outbound connections](#outbound-connections) below.
+
+## Connecting
+
+1. Open **Manage → Printers** and find the **Blink cameras** card.
+2. Enter your **Blink account email** and **password**, then **Connect Blink account**.
+3. Blink sends a verification code, usually **by text message**, sometimes by email. The form says where it went. Enter it and **Verify code**.
+4. Your cameras are listed. Doorbells are left out.
+
+Blink may list PrintBench as a new phone signed in to your account. That's expected: PrintBench signs in the way the Blink app does. It keeps the same device identity whenever you reconnect, so Blink doesn't send a new code each time it refreshes the sign-in.
+
+## Choosing cameras
+
+For each camera:
+
+- **Printer**: choose the Bambu printer it watches, or **Not watching a printer**.
+- **Every**: the gap between pictures while a print runs, from 5 to 60 minutes. The default is 10.
+- **Take a test picture**: asks the camera for a picture now. It appears on the card within a few seconds.
+
+::: info One camera per printer
+In this beta each printer can have one camera, and each camera watches one printer. A camera that can see two printers side by side can only be linked to one of them. This is a deliberate choice to keep the first version simple. If it doesn't fit your setup, say so in a [GitHub issue](https://github.com/PrintBench/printbench/issues) or on Discord.
+:::
+
+## When pictures are taken
+
+While a linked printer is printing, its camera takes a picture:
+
+| When                   | Picture                                                        |
+| ---------------------- | -------------------------------------------------------------- |
+| A minute into printing | The first layer.                                               |
+| Every interval         | Progress, at the gap you chose.                                |
+| When the print pauses  | One picture per pause.                                         |
+| When the print ends    | The finished (or failed) print.                                |
+| When someone asks      | **Take one now** on the Dashboard, or **Take a test picture**. |
+
+No pictures are taken while the printer is idle, offline or can't be reached, so an idle printer costs nothing. There is always at least a minute between two pictures from one camera, however they are asked for.
+
+If a camera fails to take a picture, PrintBench tries once more a minute later. If that fails too, it waits until the next picture is due rather than waking the camera again and again. The error shows under the camera on this card.
+
+## Battery cameras
+
+Every picture wakes the camera. A camera running on its batteries shows a warning on the card, because frequent pictures during long prints drain them faster. Plug it in by USB if you can, or choose a longer interval. PrintBench checks whether a camera is on batteries every half hour or so, while it is taking pictures.
+
+## Keeping pictures
+
+Pictures are grouped by print job. When someone [logs the print](/guide/print-history#camera-pictures), they can attach that job's pictures to it, and the pictures stay with the print from then on.
+
+Jobs nobody attaches to a print are deleted after **Keep pictures not attached to a print for**, at the bottom of the card. It is 14 days to begin with and can be set from 1 to 365. The check runs with the nightly maintenance.
+
+A print keeps up to 150 pictures. A very long print at a short interval keeps every other progress picture once it reaches that, and always keeps the first, last, pause and asked-for pictures.
+
+Camera pictures are stored with [photos](/guide/models#photos) under `/data/photos`, so [backups](/deploy/backups#_4-uploaded-photographs) carry them. Deleting a print removes the link, and its pictures are deleted with the next nightly check after the retention period has passed.
+
+## Who can see it
+
+Members and admins see the camera picture beside each printer on the Dashboard, and can ask for a new one. Pictures attached to a print can be seen by anyone who can see the model. Only admins can connect the account, link cameras, or change the interval and retention.
+
+## What's stored
+
+Your password is passed to Blink to sign you in and isn't saved. PrintBench keeps the resulting sign-in tokens, encrypted, the device identity it signed in with, your Blink account number and region, each camera's name, model and power source, and the pictures it takes.
+
+## Connection status
+
+| Badge                     | Meaning                                                         | What to do                                                             |
+| ------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Connected**             | The sign-in works.                                              | Nothing.                                                               |
+| **Blink unreachable**     | The worker couldn't reach Blink, or Blink is limiting requests. | It retries on its own. Check [outbound access](#outbound-connections). |
+| **Worker not responding** | A camera is linked but the background worker isn't running.     | Start the worker, and read its log.                                    |
+| **Sign-in required**      | Blink no longer accepts the saved sign-in.                      | **Reconnect**.                                                         |
+
+Worker messages about cameras start `[worker] Blink cameras:`.
+
+## Reconnecting and disconnecting
+
+**Reconnect** signs in again. Signing in to the same Blink account keeps your camera choices. Signing in to a different one replaces the cameras.
+
+A linked camera that Blink no longer lists stays, marked as not on the account, so a fault at Blink can't lose your choices. Choose **Not watching a printer** to remove it.
+
+**Disconnect** removes the saved sign-in and camera choices, after asking you to confirm. Pictures already taken stay with their prints.
+
+After eight sign-in attempts in five minutes, sign-in pauses for five minutes.
+
+## Outbound connections
+
+| From       | To                                                                       | Used for                                    |
+| ---------- | ------------------------------------------------------------------------ | ------------------------------------------- |
+| **Web**    | `api.oauth.blink.com`, HTTPS (443)                                       | Signing in.                                 |
+| **Web**    | `rest-prod.immedia-semi.com` and `rest-<region>.immedia-semi.com`, HTTPS | Finding your account and listing cameras.   |
+| **Worker** | `api.oauth.blink.com` and `rest-<region>.immedia-semi.com`, HTTPS        | Refreshing the sign-in and taking pictures. |
+
+Nothing needs to be opened inbound. These connections are only made once an admin signs in.
+
+## Troubleshooting
+
+- **"Blink did not accept the sign-in"**: check the email and password by signing in to the Blink app.
+- **"Blink answered in a way PrintBench does not understand"**: Blink has probably changed its app. Check for a PrintBench update.
+- **"The camera did not take the picture"**: a camera's very first picture sometimes fails while it wakes. Try again a minute later. If it keeps failing, check the camera is online in the Blink app.
+- **No pictures during a print**: check the camera is linked to the printer on this card, and that the printer's status shows on the Dashboard. Pictures follow the printer's status, so a printer whose status isn't updating gets no pictures.

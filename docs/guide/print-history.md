@@ -31,6 +31,20 @@ Two collapsible groups hold the detail:
 
 Entries can be edited or deleted from the history list.
 
+## Camera pictures
+
+When a [Blink camera](/admin/cameras) (beta) watches a Bambu printer, it takes pictures during each print job. Attach a job's pictures to the print when you log it, and they stay with that print.
+
+![The Log a print form with a camera job chosen and its pictures shown](/images/guide/log-print-camera.png)
+
+**Camera pictures**, at the top of the form, lists the jobs whose pictures haven't been attached to a print yet, newest first, with a few of each job's pictures. If exactly one job's name matches one of the model's files, it's chosen for you. Check it's the right print before you save, or choose **Don't attach any**. A print you've already logged can have pictures attached when you edit it, if it has none yet.
+
+![A print in the history with its camera pictures](/images/guide/print-history-camera.png)
+
+The pictures appear under the print in the history. A print with more than six pictures shows a selection, and **Show all** lists the rest. Select a picture to open it full size, or use its **Save to photos** button to add it to the model's [photos](/guide/models#photos). The library-wide log shows each print's last picture.
+
+Pictures that nobody attaches to a print are deleted after 14 days, unless an admin [changes that](/admin/cameras#keeping-pictures).
+
 ## The library-wide log
 
 ![The library-wide print history](/images/guide/prints.png)
