@@ -60,6 +60,14 @@ Once an admin has [connected Bambu Cloud](/admin/printers#bambu-cloud-status) (b
 
 This is a view only: you can't pause, stop or start a print from PrintBench.
 
+### Camera pictures
+
+If an admin has linked a [Blink camera](/admin/cameras) (beta) to the printer, its card also shows the camera's latest picture while a job is running, and after it finishes. Select the picture to open it full size.
+
+![A printer status card with a camera picture of the print in progress](/images/guide/dashboard-camera.png)
+
+The camera takes pictures on its own while the printer prints. **Take one now** asks for a fresh one, which appears within a few seconds. It's unavailable for a minute after the last picture, so a camera on batteries isn't woken over and over.
+
 ## Printer credentials
 
 API keys have to be replayed to the printer, so they can't be hashed. Instead they are encrypted at rest with **AES-256-GCM**, keyed from `BETTER_AUTH_SECRET`. A database dump alone doesn't hand over your printers, but rotating that secret makes stored keys unreadable, and you'll need to re-enter them.

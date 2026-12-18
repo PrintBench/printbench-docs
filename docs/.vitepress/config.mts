@@ -43,6 +43,7 @@ const sidebar = [
       { text: "Password Recovery", link: "/admin/password-recovery" },
       { text: "Instance Settings", link: "/admin/settings" },
       { text: "Printers", link: "/admin/printers" },
+      { text: "Blink Cameras", link: "/admin/cameras" },
       { text: "Library Health", link: "/admin/health" },
     ],
   },
