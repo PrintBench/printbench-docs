@@ -2,6 +2,10 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
+## v0.14.0
+
+- **Camera snapshot retention.** Admin settings include `cameraSnapshotRetentionDays`, the number of days to keep unattached camera jobs. It defaults to 14 days and accepts values from 1 to 365. Snapshots attached to print history are kept with the print.
+
 ## v0.13.0
 
 - **Discover the API.** `GET /api/v1` answers without a token and returns the product, API and release versions, and links to the OpenAPI document, `/me` and these docs.
