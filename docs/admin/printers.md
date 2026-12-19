@@ -2,7 +2,7 @@
 
 Connect your network printers under **Manage → Printers** (admin only) so members can **Send** sliced files straight to them. See [Slicers & Printers](/guide/slicers-and-printers) for the user side.
 
-![The Printers page with a Moonraker and a PrusaLink printer](/images/admin/printers.png)
+![The Printers page with a Bambu account connected and one Bambu printer shown on the Dashboard, above a Moonraker and a PrusaLink printer](/images/admin/printers.png)
 
 You don't need to add anything here to use **Open in…**. That works with any slicer and any printer.
 
