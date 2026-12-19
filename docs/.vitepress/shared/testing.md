@@ -121,8 +121,9 @@ npm run build -w @pb/web
 DATABASE_URL=postgres://... npm run screenshots
 ```
 
-To cover another screen, add it to `scripts/screenshots/shots.ts`, and any data
-it needs to `seed.ts` or `fixtures.ts`. Two runs of the same code can differ in a
+Pass `-- --out <dir>` to write somewhere else. To cover another screen, add it
+to `scripts/screenshots/shots.ts`, and any data it needs to `seed.ts` or
+`fixtures.ts`. Two runs of the same code can differ in a
 few anti-aliased pixels, which the comparison ignores.
 
 On a pull request that touches the app, the `Screenshots` workflow captures both
@@ -154,6 +155,7 @@ Use the phase scripts to check changes to their individual surfaces:
 npm run dev          # in another terminal, for everything past phase 1
 npm run verify:phase1   # auth and role guards
 npm run verify:phase2   # scan pipeline and safety guards
+npm run verify:phase2:ui  # a real scan on the dev server's queue, then the pages it renders
 npm run verify:phase3   # mesh parsing, rendering and serving
 npm run verify:phase4   # downloads, HTTP Range and ZIP archives
 npm run verify:phase5   # search, facets and the command palette
@@ -161,7 +163,12 @@ npm run verify:phase6   # uploads, editing and the restore drill
 npm run verify:phase7   # print history, slicer links and a stubbed printer
 npm run verify:phase8   # health, settings, schedules, sharing and prune
 npm run verify:phase9   # print queue, roles and auto-linking
+npx tsx scripts/verify-model-imports.mts  # a resumable upload's metadata, thumbnail, search and sidecar
 ```
+
+`npm run verify:s3` checks the S3 backend against a real bucket. Start the local
+one with `docker compose -f docker-compose.dev.yml --profile s3 up -d` first;
+[docs/s3-storage.md](https://github.com/PrintBench/printbench/blob/main/docs/s3-storage.md#verifying-a-bucket-works) has the details.
 
 Several phase verification scripts start their own job queue. That means it can pass while
 the same flow is broken in the browser, because the web process has a queue of

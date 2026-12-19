@@ -2,6 +2,16 @@
 
 - Keep a pull request to one subject. A drive-by fix in an unrelated file is
   genuinely welcome, just not in the same PR.
+- Name branches `<type>/<slug>`, where type is `feat`, `fix`, `chore`, `docs`,
+  `refactor`, `test`, `ci`, `perf` or `build` and the slug is lowercase words
+  joined by hyphens (`fix/scan-abort-on-empty-mount`). The `branch-name` check
+  enforces this for branches in this repository; forks are not checked.
+- **Documentation is part of the change.** User-facing pages live in
+  [printbench-docs](https://github.com/PrintBench/printbench-docs): update the
+  pages that describe what you changed, including new settings and environment
+  variables, in a companion PR, and name it under "Documentation impact" in the
+  PR template (or say why none is needed). A new screen also needs an entry in
+  `scripts/screenshots/shots.ts`.
 - Explain **why** in the commit message. The codebase's comments are written
   that way and it is the convention worth keeping.
 - Behaviour someone relies on comes with a test; not every change needs one.

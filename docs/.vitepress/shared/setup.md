@@ -8,6 +8,10 @@ npm run db:migrate
 npm run dev          # web on :3000, worker alongside
 ```
 
+`npm run dev:web` and `npm run dev:worker` start one process each, and
+`npm run db:down` stops the database container (its data volume is kept).
+
 Use Node 24 (see `.nvmrc`), the version CI tests, and Docker for the database.
 The package engine declares Node 22 as the minimum, but CI currently verifies
-Node 24 only.
+Node 24 only. The Docker image runs Node 26 (`docker/Dockerfile`): CI's `docker`
+job builds it, but the test suites do not run on it.
