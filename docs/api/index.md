@@ -29,7 +29,7 @@ Tokens, scopes and expiry are covered in [Tokens & Scopes](/api/tokens).
 ## What it promises
 
 - **Version 1 only ever adds.** New endpoints, new optional inputs, new response fields and new enum values can arrive in any release. Nothing is removed or renamed, no input becomes required, and no field changes type. Clients should ignore fields and values they do not recognise.
-- **Every endpoint is described.** Your instance serves an OpenAPI 3.1 document at `/api/v1/openapi.json`, with no token needed. The same document is in the repository at [`docs/api/openapi.json`](https://github.com/PrintBench/printbench/blob/main/docs/api/openapi.json). Load it into any OpenAPI tool (Scalar, Redoc, Swagger UI, Postman) to browse it or generate a client.
+- **Every endpoint is described.** Your instance serves an OpenAPI 3.1 document at `/api/v1/openapi.json`, with no token needed. The same document is in the repository at [`docs/api/openapi.json`](https://github.com/PrintBench/printbench/blob/main/docs/api/openapi.json). Load it into any OpenAPI tool (Scalar, Redoc, Swagger UI, Postman) to browse it or generate a client, or use the ready-made [Bruno collection](/api/bruno).
 - **CI holds it to that.** A pull request that would break a v1 client fails its checks.
 
 ## Pages in this section
@@ -40,6 +40,7 @@ Tokens, scopes and expiry are covered in [Tokens & Scopes](/api/tokens).
 | [Connecting an App](/api/apps)           | How an app asks for an instance and a token, checks them and keeps them.           |
 | [Requests & Responses](/api/conventions) | Paging, errors, retries with `Idempotency-Key`, rate limits.                       |
 | [Endpoints](/api/endpoints)              | Every endpoint, grouped, with the scope it needs.                                  |
+| [Bruno Collection](/api/bruno)           | Trying the API in a desktop app, without writing code.                             |
 | [Uploads & Imports](/api/uploads)        | Sending files with tus, and importing from MakerWorld, Printables and Thingiverse. |
 | [Webhooks](/api/webhooks)                | Being told when something changes, and checking the signature.                     |
 | [Errors](/api/errors/)                   | Every error code, and what to do about it.                                         |

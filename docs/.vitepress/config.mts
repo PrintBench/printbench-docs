@@ -74,6 +74,7 @@ const sidebar = [
       { text: "Connecting an App", link: "/api/apps" },
       { text: "Requests & Responses", link: "/api/conventions" },
       { text: "Endpoints", link: "/api/endpoints" },
+      { text: "Bruno Collection", link: "/api/bruno" },
       { text: "Uploads & Imports", link: "/api/uploads" },
       { text: "Webhooks", link: "/api/webhooks" },
       { text: "Errors", link: "/api/errors/" },
