@@ -1,6 +1,6 @@
 # Printers
 
-List every printer you own under **Manage → Printers** (admin only). The [print queue](/guide/print-queue) can then say which one a request is on, and [print history](/guide/print-history) can say where each print was made.
+List every printer you own under **Manage → Printers** (admin only). The [print queue](/guide/print-queue) can then say which one a request is on, and [print history](/guide/print-history) can say where each print was made. For Bambu Lab printers, PrintBench also says [what maintenance is due](/guide/maintenance).
 
 A printer only needs a name. Connecting one is optional:
 
