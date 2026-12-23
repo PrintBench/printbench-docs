@@ -24,6 +24,12 @@ Made a mistake? Open the task and choose **Undo last record**. Members can undo 
 
 If a task is about something your printer doesn't have, an admin can open it and choose **Not needed on this printer**. It moves to a list at the bottom, where it can be brought back.
 
+## On your phone
+
+[PrintBench Pocket](https://github.com/PrintBench/printbench-pocket), the iPhone and Android app, shows how many tasks are due on its **Printers** tab. Open **Maintenance** there to see each printer's tasks, record one as done or undo it.
+
+The app's token needs `printer:read` to show maintenance, and `print:write` to record it. A token that already has them needs no change. Recording on an earlier date, **All due done** and **Not needed on this printer** are only in the web app.
+
 ## How due dates are worked out
 
 | The maker says every…     | PrintBench counts                                                                       |

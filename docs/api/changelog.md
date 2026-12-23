@@ -13,6 +13,7 @@ What changed in `/api/v1`, release by release. Within v1 changes only add (see [
 - **Prints and printers.** Prints include `printerId`, and accept it when logged or changed. `GET /prints` can filter by it. A `printerName` that matches a printer is linked to it.
 - **Queue filters.** `GET /queue` accepts `q`, `requesterId`, `printerId` and `due` (`overdue` or `soon`).
 - **Queue counts.** `GET /queue/stats` adds `open`, `failed`, `reprint` and `dueSoon`.
+- **Printer maintenance.** `GET /maintenance` lists what upkeep each printer is due, with the steps for each task. `POST /maintenance/records` records tasks as done, and `DELETE /maintenance/records/{id}` takes a record back. There is no new scope: reading uses `printer:read`, and recording and undoing use `print:write`, so tokens you already have can use them if you are a member or an admin.
 
 ## v0.14.0
 
