@@ -8,11 +8,24 @@ If no library accepts uploads, the page says so. Libraries pointed at "files I a
 
 ## Upload local files
 
-![The Upload page with the local drop zone and the model-site import form](/images/guide/upload.png)
+![Upload page with optional Creator, Collections and Tags fields above the file drop zone and link import form](/images/guide/upload.png)
 
-1. Choose a target library.
-2. **Drop files or folders** onto the drop zone, or press **Choose a folder**.
-3. Watch the progress; the models appear once the worker has indexed them.
+1. Choose a library under **Save to library**.
+2. Optionally fill in [Model details](#model-details) for the whole batch.
+3. Drop files or folders onto the page, or select **Choose files** or **Choose a folder**.
+4. Review the file list, remove anything you don't want to include, then select **Upload**. Models appear once the worker has indexed them.
+
+### Model details
+
+The same details apply to every model in the batch, including models unpacked from a ZIP. They also apply when you [import a model link](/guide/imports#import-by-link). If you need different creators for different models, upload them in separate batches.
+
+- **Creator** — Choose an existing name or type a new one. Leave it blank to keep the creator supplied by the 3MF file or model site. A name you enter takes precedence.
+- **Collections** — Choose an existing collection or type a new name to create one when the models are indexed.
+- **Tags** — Add your own tags alongside any that PrintBench imports from the model site.
+
+For each collection or tag, select **Add** or press **Enter** before typing the next name. PrintBench includes the last name you type even if you go straight to **Upload**. Select the **×** beside a name to remove it.
+
+For example, if a ZIP contains six pieces of terrain, add the collection _Winter village_ and the tag _snow_. Every model indexed from the ZIP will appear in that collection with that tag.
 
 ### What makes uploads robust
 
@@ -35,5 +48,5 @@ The same page also imports a model straight from MakerWorld, Printables or Thing
 
 ## After uploading
 
-- Add tags, a creator and a licence. See [Models](/guide/models#editing-details).
+- Edit the creator or tags for an individual model, or add a licence. See [Models](/guide/models#editing-details).
 - If a pack split into more models than you expected, add a `.printbench.json` to its top folder. See [How Models Are Grouped](/concepts/grouping#taking-control-with-a-sidecar).
