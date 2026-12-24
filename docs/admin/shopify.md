@@ -1,7 +1,7 @@
 # Shopify Orders
 
 ::: warning Beta
-Importing Shopify orders is opt-in, and new. It was built against Shopify's documentation and **hasn't been tried with a live shop yet**. Keep an eye on it for the first few orders, and say how it goes in a [GitHub issue](https://github.com/PrintBench/printbench/issues) or on Discord.
+Importing Shopify orders is opt-in, and new. It has been tried on a Shopify development store, but **not yet on a busy shop**. Keep an eye on it for the first few orders, and say how it goes in a [GitHub issue](https://github.com/PrintBench/printbench/issues) or on Discord.
 :::
 
 If you sell prints on Shopify, PrintBench can put what people order into the [print queue](/guide/print-queue). You say once which products you print, and later orders for them join the queue on their own.
@@ -22,11 +22,12 @@ Shopify gives access through an app, so you make a small private one for your ow
 
 1. Open the [Shopify Dev Dashboard](https://dev.shopify.com/dashboard) and sign in with the account that owns the shop. The app and the shop must belong to the **same Shopify organisation**.
 2. Under **Apps**, choose **Create app**, then **Start from Dev Dashboard**. Call it something like _PrintBench_.
-3. On the app's **Versions** page, create a version. Leave the app URL as it is and the redirection URLs empty.
+3. Set the **App URL** to `https://shopify.dev/apps/default-app-home`, untick **Embed app in Shopify admin**, and leave the redirection URLs empty. PrintBench uses none of these.
 4. Under **Scopes**, enter `read_orders,read_products`. Add `read_customers` too if you want [customers' names](#customers-names).
-5. Choose **Release**.
-6. **Install** the app on your shop.
-7. Open the app's **Settings** and copy the **Client ID** and **Client secret**.
+5. Choose **Create app**, then **Release** if it is offered.
+6. In the app's **Settings**, find **Access requests → Protected customer data access**, choose **Manage** and request access. Shopify needs this before it shares **any** order, even if you don't want names. If you do want them, request the name field too.
+7. **Install** the app on your shop.
+8. Open the app's **Settings** and copy the **Client ID** and **Client secret**.
 
 | Permission       | Why PrintBench asks for it                                          |
 | ---------------- | ------------------------------------------------------------------- |
@@ -137,4 +138,5 @@ Nothing needs to be opened inbound, so this works on a PrintBench that is only r
 - **"No Shopify shop answers at that address"**: use the `myshopify.com` address, not your shop's own domain. It is in Shopify under **Settings → Domains**.
 - **"Shopify will not let this app read this shop"**: install the app on the shop, and check that both are in the same organisation in the Dev Dashboard.
 - **"The Shopify app needs the … permissions"**: add them in a new version, release it, then approve the change in your shop. Releasing a version doesn't approve it for you.
+- **"Shopify counts orders as protected customer data"**: the app has its permissions but not this separate approval. Request it as in step 6 of [Making the Shopify app](#making-the-shopify-app), then choose **Check now**.
 - **An order is missing**: check that it is paid, not yet fulfilled and less than 60 days old. Then look under **To review**, and under **Products** for a choice of **Not printed**.
