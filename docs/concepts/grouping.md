@@ -28,7 +28,7 @@ For each directory, PrintBench applies the first rule that fits:
    - In **Each folder** (deepest) mode, each child is its own model, and the directory's own files become a model too. The nesting is recorded, a _Model inside another model_ [problem](/admin/health) is raised, and the UI can offer a merge.
 7. **Nothing here**: recurse, in case of empty intermediate folders.
 
-Loose model files sitting directly in a container or at the library root become **one model each**, simpler than inventing a folder for them.
+Loose model files sitting directly in a container or at the library root become **one model each**, simpler than inventing a folder for them. If several of them are really one thing, [merge them](/guide/models#merge-models-that-are-already-here) and PrintBench makes the folder.
 
 ## Common subfolders belong to the model
 

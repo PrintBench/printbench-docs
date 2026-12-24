@@ -6,9 +6,9 @@ A **model** is the unit PrintBench works in: usually one folder of files for one
 
 ## Select several models
 
-On the Models page, use the selection controls to pick individual models or choose **Select page**. Depending on your role, you can move the selection to another writable library, add it to or remove it from a collection, mark it as liked, or remove it from the index while keeping its files. A move is queued. Follow its progress in **Background activity**.
+On the Models page, use the selection controls to pick individual models or choose **Select page**. Depending on your role, you can move the selection to another writable library, [merge](#merge-models-that-are-already-here) it into one model, add it to or remove it from a collection, mark it as liked, or remove it from the index while keeping its files. A move is queued. Follow its progress in **Background activity**.
 
-Packages cannot be moved or removed by these bulk actions; deselect them to use **Move** or **Remove** on the rest of the selection.
+Packages cannot be moved, merged or removed by these bulk actions; deselect them to use **Move**, **Merge** or **Remove** on the rest of the selection.
 
 ## The model page
 
@@ -40,12 +40,50 @@ If a 3MF exported from a slicer contains an embedded plate render, PrintBench us
 | **Add to print queue** | Everyone | Raises a [print request](/guide/print-queue) linked to this model.                                                                                 |
 | **Collections**        | Members  | Add or remove the model from [collections](/guide/organising#collections).                                                                         |
 | **Share**              | Members  | Create or revoke a [share link](/guide/sharing). Only shown if sharing is enabled.                                                                 |
+| **Add files**          | Members  | Upload more files into this model. See [Several files, one model](#several-files-one-model).                                                       |
+| **Merge**              | Members  | Fold other models into this one. See [Merge models](#merge-models-that-are-already-here).                                                          |
 | **Move**               | Members  | Move the model to another library.                                                                                                                 |
 | **Remove / Delete**    | Members  | See [Removing Models](/guide/removing).                                                                                                            |
 | **Open in slicer**     | Everyone | Hand a file to a desktop slicer. One printable file goes straight there; several ask which. See [Slicers & Printers](/guide/slicers-and-printers). |
 | **Download all**       | Everyone | The whole model as a ZIP. See [Downloads](/guide/downloads).                                                                                       |
 
 Packages and models that are missing from disk offer fewer actions. A model that can't be found shows a **Missing from disk** badge. See [Safety Guards](/concepts/safety).
+
+### Several files, one model
+
+A 3MF uploaded on its own becomes a model of its own. When a print comes as several files, such as a medication tub with one 3MF for the outer case and another for the inner, you can bring them together as one model. Different print profiles of the same thing work the same way: each is another 3MF.
+
+#### Add files to a model
+
+1. Open the model and choose **Add files**.
+2. Drop the files, or press **Choose files**, then press **Upload**.
+3. Go back to the model. The new files are in its file list once they have been indexed.
+
+![The Add files page for a model](/images/guide/add-files.png)
+
+The model keeps its name and cover. The one exception is a picture: add one to a model that only has a rendered cover, and the picture becomes the cover. If a file with the same name is already there, the new one is numbered and nothing is overwritten. Unpack ZIP files before adding them.
+
+#### Merge models that are already here
+
+Open the model you want to keep, choose **Merge**, then find and tick the others. You can also tick two or more models on the Models page, choose **Merge** there and pick the main one.
+
+![Choosing a model to merge into this one](/images/guide/merge-models.png)
+
+- **The main model keeps** its name, creator, licence, cover, address and share link.
+- **The others bring** their files, tags, collections, likes, links, notes, photos, print history and queue entries. Their descriptions are added below the main one.
+- **The others then go.** Their names, creators and licences are not kept, and their share links stop working.
+
+::: warning A merge can't be undone
+To separate the files again you would have to download them and upload them as new models.
+:::
+
+The merge runs in the background and waits for any scan of the library to finish. Follow it in **Background activity**.
+
+#### What happens on disk
+
+PrintBench decides what a model is from its folders, so both actions change files. A loose file such as `outer.3mf` moves into a folder of its own, `outer/outer.3mf`, and the other files join it there. Subfolders like `stl` and `images` are kept. Files from any other subfolder go directly in the model's folder, because a scan would otherwise split them off again.
+
+This is why **Add files** and **Merge** are only offered in a library PrintBench can write to. In a read-only library, put the files in one folder yourself and scan again. Packages can't be combined either: they exist to keep their models apart.
 
 ### Model information
 
