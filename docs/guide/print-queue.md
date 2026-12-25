@@ -17,7 +17,7 @@ Four counts sit at the top. Select one to see only those requests.
 | **Due soon**      | Open requests needed in the next three days, not counting the overdue ones.                        |
 | **Printing now**  | Requests marked _Printing_.                                                                        |
 
-Below them you can search by reference, model or person, and narrow the list to one person, printer or status.
+Below them you can search by reference, model, person or Shopify order number, and narrow the list to one person, printer or status.
 
 **Print queue** in the sidebar carries a pill with the number of open requests. An empty queue shows no pill.
 
@@ -57,6 +57,10 @@ something to hold the kitchen roll
 - A quantity can go at either end of a line: `cable clip x4` or `4x cable clip`.
 - Bullets and list markers are removed.
 - A line that names a model **exactly** is linked to it. Anything less certain is left for you to link.
+
+## Orders from Shopify
+
+If you sell prints on Shopify, paid orders can join the queue on their own. An admin connects the shop once. See [Shopify Orders](/admin/shopify).
 
 ## Who asked
 
