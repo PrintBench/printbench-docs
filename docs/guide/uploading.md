@@ -33,7 +33,12 @@ Details embedded in a new 3MF, title, designer, description, licence, cover, can
 
 The same page also imports a model straight from MakerWorld, Printables or Thingiverse. See [Importing from Model Sites](/guide/imports).
 
+## Add to a model you already have
+
+Uploading here always creates new models. To put another part or print profile into an existing one, open that model and choose **Add files**. See [Several files, one model](/guide/models#several-files-one-model).
+
 ## After uploading
 
 - Add tags, a creator and a licence. See [Models](/guide/models#editing-details).
+- If parts of one print arrived as separate models, [merge them](/guide/models#merge-models-that-are-already-here).
 - If a pack split into more models than you expected, add a `.printbench.json` to its top folder. See [How Models Are Grouped](/concepts/grouping#taking-control-with-a-sidecar).

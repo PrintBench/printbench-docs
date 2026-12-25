@@ -15,7 +15,7 @@ Authorisation lives in one place: a `can(user, action)` function used by both th
 | `request:create`        | Raise [print queue](/guide/print-queue) requests                                                                                                        |   ✅   |   ✅   |  ✅   |
 | `token:manage`          | Make and revoke your own [API tokens](/api/tokens)                                                                                                      |   ✅   |   ✅   |  ✅   |
 | `model:create`          | Create models                                                                                                                                           |        |   ✅   |  ✅   |
-| `model:edit`            | Edit name, notes, creator, licence, tags; share; move                                                                                                   |        |   ✅   |  ✅   |
+| `model:edit`            | Edit name, notes, creator, licence, tags; share; move; merge                                                                                            |        |   ✅   |  ✅   |
 | `model:delete`          | Remove from library; delete files                                                                                                                       |        |   ✅   |  ✅   |
 | `tag:edit`              | Rename, recolour, delete and merge tags                                                                                                                 |        |   ✅   |  ✅   |
 | `collection:edit`       | Create and edit collections                                                                                                                             |        |   ✅   |  ✅   |
