@@ -29,13 +29,14 @@ See [Tags, Creators & Collections](/guide/organising).
 
 ### Manage
 
-Admins see the whole section. Members see **People** and **API**. Viewers see **API**.
+Admins see the whole section. Members see **Maintenance**, **People** and **API**. Viewers see **API**.
 
 | Item                | What it is                                                                                                                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Libraries**       | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries).                                                                                                |
 | **Storage**         | S3 connections shared by libraries. See [Storage](/admin/storage).                                                                                                                          |
 | **Printers**        | List the printers you own. Optionally connect OctoPrint, Moonraker or PrusaLink, Bambu Cloud status, or Blink cameras. See [Printers](/admin/printers) and [Blink Cameras](/admin/cameras). |
+| **Maintenance**     | What upkeep each printer is due, and how to do it. See [Printer Maintenance](/guide/maintenance).                                                                                           |
 | **Diagnostics**     | Library health, the audit trail, application logs and debug info. See [Library Health](/admin/health).                                                                                      |
 | **People**          | Everyone who asks for prints. See [Managing people](/guide/print-queue#managing-people).                                                                                                    |
 | **Users**           | Invitations, roles, password resets. See [Users & Roles](/admin/users).                                                                                                                     |
@@ -60,6 +61,7 @@ The dashboard is a quick look at what's going on:
 
 ![The dashboard with waiting requests, recently added models and latest prints](/images/guide/dashboard-full.png)
 
+- **Maintenance due**: how many [printer maintenance](/guide/maintenance) tasks are due, for members and admins.
 - **Waiting to print**: open [print queue](/guide/print-queue) requests.
 - **Recently added**: the newest models.
 - **Latest prints**: the most recent [print history](/guide/print-history) entries.
