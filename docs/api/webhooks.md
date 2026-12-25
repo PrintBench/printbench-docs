@@ -44,6 +44,18 @@ The headers follow [Standard Webhooks](https://www.standardwebhooks.com):
 | `webhook-signature` | `v1,` and the signature. During a rotation, two of them separated by a space. |
 | `User-Agent`        | `PrintBench/<version> (webhooks)`.                                            |
 
+## Sending to Discord
+
+PrintBench can post events straight to a Discord channel:
+
+1. In Discord, open the channel's settings, choose **Integrations → Webhooks**, create a webhook and copy its URL.
+2. Add that URL in **Manage → Webhooks**, and choose the events to post. There is nothing to do with the signing secret.
+3. Press **Ping**. A test message appears in the channel.
+
+Discord only accepts messages in its own format, so an address like `https://discord.com/api/webhooks/…` receives a readable message instead of the JSON above, naming the model, print request or filament the event is about. To post in a thread, add `?thread_id=` and the thread's id to the URL.
+
+Treat the URL as a password: anyone who has it can post in the channel. **All events** can be a lot of messages, for example while a scan adds a new library. Discord limits how fast a webhook can post, and messages it turns away are retried later.
+
 ## Checking the signature
 
 The signature is an HMAC-SHA256, in base64, of `<webhook-id>.<webhook-timestamp>.<body>`. The key is the part of the secret after `whsec_`, decoded from base64. Check it against the raw body, before parsing the JSON, and reject events whose timestamp is more than five minutes old.
