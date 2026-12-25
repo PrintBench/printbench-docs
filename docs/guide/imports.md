@@ -45,14 +45,27 @@ and paste the token. Approve browser access to that address. Use HTTPS for remot
 installations.
 
 On a supported model page, open the clipper, choose a writable library and select
-**Send to PrintBench**. Reopen the popup to check progress or open the indexed
-model. MakerWorld and Thingiverse imports use the connections saved in PrintBench.
+**Send to PrintBench**. MakerWorld and Thingiverse imports use the connections
+saved in PrintBench.
+
+You can send several models one after another without waiting. Open the clipper on
+any page to see **Recent imports**, the last ten models sent from this browser:
+
+- **Queued** and **Importing…** update while the clipper is open.
+- **Imported** models have an **Open model** button that takes you to the model in
+  PrintBench.
+- Failed imports say what went wrong. Fix the cause, then select **Send again**.
+
+The list belongs to this browser, so it leaves out links imported from **Upload**.
+Sending a model to the same library again moves it to the top. **Disconnect** in the
+extension settings clears the list.
 
 Connection tokens expire after 90 days. Generate a new token to reconnect when
 one expires or after restoring a portable backup. To invalidate a token, select
 **Revoke** in PrintBench account settings. The extension sends the model URL,
-selected library and token to your PrintBench server and stores the token in your
-browser profile.
+selected library and token to your PrintBench server. It stores the token, and the
+links and page titles of your recent imports, in your browser profile. Page titles are
+never sent.
 
 ## Connecting your accounts
 
