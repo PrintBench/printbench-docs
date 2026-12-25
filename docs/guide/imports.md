@@ -8,7 +8,8 @@ PrintBench can pull a model, files plus details, straight from **MakerWorld**, *
 
 1. Go to **Upload**.
 2. Choose a **writable library** (an upload library).
-3. Paste a model-page URL into the import form.
+3. Optionally fill in [Model details](/guide/uploading#model-details). A **Creator** you enter overrides the site's creator. Your **Tags** are added alongside the site's tags. Use **Collections** to file the model as it arrives.
+4. Paste the model-page URL under **Import a model link** and select **Import model**.
 
 PrintBench detects the provider from the URL and follows the background import. The form shows progress and links to the indexed model when it completes.
 
@@ -20,7 +21,11 @@ PrintBench detects the provider from the URL and follows the background import. 
 
 An import brings in the title, creator, description, tags, licence, cover image, a source link and the supported STL / 3MF / OBJ / PLY files. Downloaded files go into a dedicated model folder and are indexed through the normal scanner. Where the library allows sidecar writes, details and source links are also written to a [sidecar](/concepts/sidecars).
 
-Repeating the same link in the same library follows the existing import; failed imports can be retried. **Files in an existing model are never overwritten** by an import.
+### Repeating or retrying an import
+
+If the link is already queued, importing or complete in the same library, leave **Model details** blank to follow the existing import. To change its details, open the model once the import finishes. **Files in an existing model are never overwritten** by an import.
+
+If the import failed, submit the link again. You can add tags and collections on retry. If PrintBench already saved the model's details and reports a creator conflict, clear **Creator**, retry, then [edit the creator on the model page](/guide/models#editing-details).
 
 ## Use the browser clipper
 
@@ -40,14 +45,27 @@ and paste the token. Approve browser access to that address. Use HTTPS for remot
 installations.
 
 On a supported model page, open the clipper, choose a writable library and select
-**Send to PrintBench**. Reopen the popup to check progress or open the indexed
-model. MakerWorld and Thingiverse imports use the connections saved in PrintBench.
+**Send to PrintBench**. MakerWorld and Thingiverse imports use the connections
+saved in PrintBench.
+
+You can send several models one after another without waiting. Open the clipper on
+any page to see **Recent imports**, the last ten models sent from this browser:
+
+- **Queued** and **Importing…** update while the clipper is open.
+- **Imported** models have an **Open model** button that takes you to the model in
+  PrintBench.
+- Failed imports say what went wrong. Fix the cause, then select **Send again**.
+
+The list belongs to this browser, so it leaves out links imported from **Upload**.
+Sending a model to the same library again moves it to the top. **Disconnect** in the
+extension settings clears the list.
 
 Connection tokens expire after 90 days. Generate a new token to reconnect when
 one expires or after restoring a portable backup. To invalidate a token, select
 **Revoke** in PrintBench account settings. The extension sends the model URL,
-selected library and token to your PrintBench server and stores the token in your
-browser profile.
+selected library and token to your PrintBench server. It stores the token, and the
+links and page titles of your recent imports, in your browser profile. Page titles are
+never sent.
 
 ## Connecting your accounts
 

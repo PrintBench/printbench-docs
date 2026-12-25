@@ -15,6 +15,17 @@ It is offered in two places:
 
 Supported slicers: **Bambu Studio**, **Creality Print**, **OrcaSlicer**, **Snapmaker Orca**, **PrusaSlicer**, **Cura** and **Lychee**. Each registers a URL scheme with your operating system, so the link opens the desktop app.
 
+### Choose which slicers you see
+
+The menu lists every supported slicer until you say which ones you use. Open **Account settings → Slicers**, or select **Choose which slicers to show** at the foot of the menu. Tick your slicers and select **Save slicers**. The menu then offers only those.
+
+![The Slicers section of Account settings, with two slicers ticked](/images/guide/choose-slicers.png)
+
+- The choice is **yours alone**. It doesn't change what anyone else sees.
+- Every supported slicer stays listed in Account settings, so you can change your mind at any time.
+- To go back to seeing them all, untick everything and save.
+- Slicers added in a later release appear in Account settings. If you've made a choice, tick the new one there to add it to your menu.
+
 ### Everything is delivered as 3MF
 
 Bambu Studio's URL handler refuses any extension but `.3mf`, and checks _before_ downloading. A link to an STL fails without a request ever reaching the server. So meshes are **repackaged as 3MF** on the way out, which every other slicer reads too.

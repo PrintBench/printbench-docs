@@ -22,31 +22,31 @@ Building an app that others will connect? See [Connecting an App](/api/apps).
 
 ## Scopes
 
-| Scope              | Lets a token…                                                                | Least role |
-| ------------------ | ---------------------------------------------------------------------------- | ---------- |
-| `library:read`     | List libraries and their scan status.                                        | Viewer     |
-| `library:write`    | Create, change and remove libraries.                                         | Admin      |
-| `library:scan`     | Start library scans.                                                         | Member     |
-| `model:read`       | Browse and download models, and read creators, collections, tags and search. | Viewer     |
-| `model:write`      | Edit models, tags, collections and creators.                                 | Member     |
-| `model:delete`     | Remove models.                                                               | Member     |
-| `model:upload`     | Upload files and import models from links.                                   | Member     |
-| `like:write`       | Like and unlike models.                                                      | Viewer     |
-| `queue:read`       | Read the print queue.                                                        | Viewer     |
-| `queue:write`      | Add to the print queue, and work through it if your role allows.             | Viewer     |
-| `print:read`       | Read print history.                                                          | Viewer     |
-| `print:write`      | Log, edit and delete prints.                                                 | Member     |
-| `filament:read`    | Read filaments and spools.                                                   | Viewer     |
-| `filament:write`   | Add, change and archive filaments and spools.                                | Member     |
-| `printer:read`     | List printers. Never their addresses or credentials.                         | Viewer     |
-| `printer:send`     | Send files to printers.                                                      | Member     |
-| `health:read`      | Read library health problems.                                                | Member     |
-| `health:write`     | Ignore and resolve library health problems.                                  | Member     |
-| `user:read`        | List accounts.                                                               | Admin      |
-| `settings:read`    | Read system settings.                                                        | Admin      |
-| `settings:write`   | Change system settings.                                                      | Admin      |
-| `diagnostics:read` | Read the audit trail, logs and the debug report.                             | Admin      |
-| `webhook:manage`   | Manage webhooks.                                                             | Admin      |
+| Scope              | Lets a token…                                                                                          | Least role |
+| ------------------ | ------------------------------------------------------------------------------------------------------ | ---------- |
+| `library:read`     | List libraries and their scan status.                                                                  | Viewer     |
+| `library:write`    | Create, change and remove libraries.                                                                   | Admin      |
+| `library:scan`     | Start library scans.                                                                                   | Member     |
+| `model:read`       | Browse and download models, and read creators, collections, tags and search.                           | Viewer     |
+| `model:write`      | Edit models, tags, collections and creators.                                                           | Member     |
+| `model:delete`     | Remove models.                                                                                         | Member     |
+| `model:upload`     | Upload files and import models from links.                                                             | Member     |
+| `like:write`       | Like and unlike models.                                                                                | Viewer     |
+| `queue:read`       | Read the print queue.                                                                                  | Viewer     |
+| `queue:write`      | Add to the print queue, and work through it if your role allows.                                       | Viewer     |
+| `print:read`       | Read print history.                                                                                    | Viewer     |
+| `print:write`      | Log, edit and delete prints, and record printer maintenance.                                           | Member     |
+| `filament:read`    | Read filaments and spools.                                                                             | Viewer     |
+| `filament:write`   | Add, change and archive filaments and spools.                                                          | Member     |
+| `printer:read`     | List printers and, from member up, the maintenance they are due. Never their addresses or credentials. | Viewer     |
+| `printer:send`     | Send files to printers.                                                                                | Member     |
+| `health:read`      | Read library health problems.                                                                          | Member     |
+| `health:write`     | Ignore and resolve library health problems.                                                            | Member     |
+| `user:read`        | List accounts.                                                                                         | Admin      |
+| `settings:read`    | Read system settings.                                                                                  | Admin      |
+| `settings:write`   | Change system settings.                                                                                | Admin      |
+| `diagnostics:read` | Read the audit trail, logs and the debug report.                                                       | Admin      |
+| `webhook:manage`   | Manage webhooks.                                                                                       | Admin      |
 
 A scope is only offered to roles that can use it. Within a scope your role still decides: with `queue:write`, a viewer can ask for prints and change or cancel their own requests, while starting or finishing a print needs a member. See [Roles & Permissions](/reference/roles).
 

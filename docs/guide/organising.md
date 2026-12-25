@@ -6,7 +6,7 @@ Beyond search, the library can be explored in four more ways, all under **Browse
 
 ![The Creators page](/images/guide/creators.png)
 
-**Creators** shows who made what, with everything of theirs you own. A creator is created the first time you type their name into a model's **Creator** field; there is no separate setup step. Creator pages list their models, and the creator is a search filter.
+**Creators** shows who made what, with everything of theirs you own. To add a creator, type a new name in **Creator** when [uploading or importing models](/guide/uploading#model-details) or editing a model. Creator pages list their models, and the creator is a search filter.
 
 ## Tags
 
@@ -35,7 +35,10 @@ Collections group models however you like: a Kickstarter wave, a campaign, thing
 - **Many-to-many.** A model can be in as many collections as you like.
 - **Safe to delete.** Deleting a collection never touches the models or the collections inside it.
 
-Add a model to a collection from its page, using the collections button in the header. Members and admins can create and edit collections; everyone can browse them.
+Members and admins can create and edit collections. Everyone can browse them.
+
+- **For a batch or model link**, use [Model details on the Upload page](/guide/uploading#model-details). Choose one or more collections or type a new name and select **Add**. Each model goes into all the collections you select.
+- **For an existing model**, use the collections button in the header of its model page.
 
 ![Adding a model to collections from its page](/images/guide/model-collections.png)
 

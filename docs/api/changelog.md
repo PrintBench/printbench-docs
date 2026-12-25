@@ -2,7 +2,12 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
-## Unreleased
+## v0.17.0
+
+- **Printer maintenance.** `GET /maintenance` lists what upkeep each printer is due, with the steps for each task. `POST /maintenance/records` records tasks as done, and `DELETE /maintenance/records/{id}` takes a record back. There is no new scope: reading uses `printer:read`, and recording and undoing use `print:write`, so tokens you already have can use them if you are a member or an admin.
+- **Request examples.** The OpenAPI document includes example request bodies. Use the [Bruno collection](/api/bruno) to explore the REST API.
+
+## v0.16.0
 
 - **Queue references.** Every request has a `reference`, such as `PB-001`. The prefix is `queueReferencePrefix` in the admin settings. Queue webhooks include the reference too.
 - **New queue statuses.** `failed` and `reprint` join `requested`, `printing`, `done` and `cancelled`. Both count as open. A client that asks for `status=requested,printing` will not see them until it adds them.

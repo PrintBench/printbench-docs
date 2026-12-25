@@ -11,7 +11,7 @@ These pages are for admins: the people who decide what PrintBench indexes, who c
 | [Password Recovery](/admin/password-recovery) | Reset links without email, and the command-line fallback.                              |
 | [Instance Settings](/admin/settings)          | Site name, default role, grace period, sidecars, viewer limit, sharing, update checks. |
 | [Printers](/admin/printers)                   | Listing the printers you own, connecting them to send files, and following Bambu ones. |
-| [Library Health](/admin/health)               | The nine kinds of problem and how to clear them.                                       |
+| [Library Health](/admin/health)               | The ten kinds of problem and how to clear them.                                        |
 | [Backups & Restore](/deploy/backups)          | **Manage → Backup**: downloading, scheduling and restoring backups.                    |
 | [API tokens](/api/tokens#for-admins)          | **Manage → API**: everyone's tokens, and the token policy.                             |
 | [Webhooks](/api/webhooks)                     | **Manage → Webhooks**: sending signed events to Home Assistant, n8n and the like.      |

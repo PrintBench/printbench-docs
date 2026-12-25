@@ -27,6 +27,7 @@ const sidebar = [
       { text: "Print History", link: "/guide/print-history" },
       { text: "Print Queue", link: "/guide/print-queue" },
       { text: "Slicers & Printers", link: "/guide/slicers-and-printers" },
+      { text: "Printer Maintenance", link: "/guide/maintenance" },
       { text: "Sharing", link: "/guide/sharing" },
       { text: "Removing Models", link: "/guide/removing" },
       { text: "Your Account", link: "/guide/account" },

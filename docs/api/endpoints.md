@@ -140,6 +140,16 @@ A scope only lets a token try: the owner's role still decides (see [Tokens & Sco
 | `GET`  | `/printers/{id}/status` | `printer:send` | Ask a printer whether it is online |
 | `POST` | `/printers/{id}/jobs`   | `printer:send` | Send a sliced file to a printer ¹  |
 
+## Maintenance
+
+| Method   | Path                        | Scope          | What it does                                |
+| -------- | --------------------------- | -------------- | ------------------------------------------- |
+| `GET`    | `/maintenance`              | `printer:read` | List the maintenance each printer is due    |
+| `POST`   | `/maintenance/records`      | `print:write`  | Record maintenance as done ¹                |
+| `DELETE` | `/maintenance/records/{id}` | `print:write`  | Remove a maintenance record made by mistake |
+
+All three need the **member** role, like the [Maintenance](/guide/maintenance) page. With `printer:read`, a viewer can list printers but gets `403` here. Members can remove their own records, and admins anyone's: `lastDone.canUndo` says whether the caller may.
+
 ## Users
 
 | Method | Path          | Scope       | What it does   |
