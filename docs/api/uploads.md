@@ -112,16 +112,17 @@ For large files on an unreliable connection, use a tus client that resumes, such
 
 ## Importing from a link
 
-`POST /api/v1/imports` brings in a model from a MakerWorld, Printables or Thingiverse page: its files, title, creator, description, tags, licence and cover image. It works as an [import from the Upload page](/guide/imports) does.
+`POST /api/v1/imports` brings in a model from a MakerWorld or Thingiverse page: its files, title, creator, description, tags, licence and cover image. It works as an [import from the Upload page](/guide/imports) does.
 
 ```bash
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"libraryId": "d0b1b7f3-0ada-4709-8a29-d8a296f6515f", "url": "https://www.printables.com/model/123"}' \
+  -d '{"libraryId": "d0b1b7f3-0ada-4709-8a29-d8a296f6515f", "url": "https://www.thingiverse.com/thing:123"}' \
   https://printbench.example.com/api/v1/imports
 ```
 
 The answer is `202` with the import's `id`. Follow it at `GET /api/v1/imports/{id}`: `state` is `queued`, `importing`, `complete` or `failed`, and once complete `modelPublicId` names the new model.
 
 - MakerWorld and Thingiverse use the connections saved in the token owner's **Account settings**. Without them the import is refused with a message saying what to save.
+- Printables links are refused with a message, because [Printables only lets a browser download files](/guide/imports#printables). [Upload the files](#uploading-a-file) instead.
 - Importing the same link into the same library again returns the existing import rather than starting another.
 - Only you can see your own uploads and imports. Anyone else's id answers `404`.

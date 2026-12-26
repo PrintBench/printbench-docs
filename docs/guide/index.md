@@ -19,7 +19,7 @@ Not sure what a screen is for? Start with [A Tour of PrintBench](/getting-starte
 ## Getting files in
 
 - [Uploading](/guide/uploading): resumable uploads, folder drops and ZIP packs.
-- [Importing from Model Sites](/guide/imports): paste a MakerWorld, Printables or Thingiverse link.
+- [Importing from Model Sites](/guide/imports): paste a MakerWorld or Thingiverse link.
 
 ## Printing
 

@@ -44,7 +44,7 @@ Details embedded in a new 3MF, title, designer, description, licence, cover, can
 
 ## Import from a link
 
-The same page also imports a model straight from MakerWorld, Printables or Thingiverse. See [Importing from Model Sites](/guide/imports).
+The same page also imports a model straight from MakerWorld or Thingiverse. See [Importing from Model Sites](/guide/imports).
 
 ## Add to a model you already have
 
