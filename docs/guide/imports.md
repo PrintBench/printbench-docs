@@ -1,6 +1,6 @@
 # Importing from Model Sites
 
-PrintBench can pull a model, files plus details, straight from **MakerWorld**, **Printables** or **Thingiverse**. It can also read details embedded in 3MF files you already have.
+PrintBench can pull a model, files plus details, straight from **MakerWorld** or **Thingiverse**. It can also read details embedded in 3MF files you already have.
 
 ## Import by link
 
@@ -16,7 +16,6 @@ PrintBench detects the provider from the URL and follows the background import. 
 | Provider        | URL looks like                        | Needs                                               |
 | --------------- | ------------------------------------- | --------------------------------------------------- |
 | **MakerWorld**  | `https://makerworld.com/…/models/…`   | Your own account cookie, saved in Account settings. |
-| **Printables**  | `https://www.printables.com/model/…`  | Nothing for public, free models.                    |
 | **Thingiverse** | `https://www.thingiverse.com/thing:…` | Your own App Token, saved in Account settings.      |
 
 An import brings in the title, creator, description, tags, licence, cover image, a source link and the supported STL / 3MF / OBJ / PLY files. Downloaded files go into a dedicated model folder and are indexed through the normal scanner. Where the library allows sidecar writes, details and source links are also written to a [sidecar](/concepts/sidecars).
@@ -91,11 +90,15 @@ If PrintBench reports that Thingiverse blocked the import with a browser check, 
 
 ### Printables
 
-Public free models need no cookie or token. Paid or private content isn't supported.
+PrintBench can't import from Printables. Printables only lets a web browser download files, after a check that PrintBench can't complete, and this applies to public, free models too.
+
+Open the model on Printables, download its files in your browser, and [upload them to PrintBench](/guide/uploading). You can add the Printables page as a link on the model afterwards.
+
+Versions up to v0.17.0 accept a Printables link, but the import fails with a message about checking access. Models you imported from Printables earlier keep their files, details and source link.
 
 ## Limits and caveats
 
-- **Unofficial APIs.** MakerWorld imports use Bambu Cloud endpoints, and Printables uses its public website GraphQL endpoint. Neither is a documented stable contract and either may need maintenance if the provider changes. Thingiverse uses its documented authenticated API.
+- **Unofficial APIs.** MakerWorld imports use Bambu Cloud endpoints. They are not a documented stable contract and may need maintenance if the provider changes. Thingiverse uses its documented authenticated API.
 - **File limits.** Model downloads are capped at 512 MiB per file, with at most 20 supported files per import. Optional remote artwork is capped at 16 MiB and 16 megapixels; embedded artwork at 4 MiB. Raster previews keep source resolution up to 2048 px without enlarging smaller images.
 - **Network safety.** Requests go only to each provider's API and known download/image hosts, over HTTPS to public addresses, with redirects rejected. Credentials are never forwarded to CDN hosts.
 - **Controlled errors.** Session expiry, refused access, rate limits, unsupported responses and storage or scan failures are reported as clear errors. Removing a credential, or changing permissions, takes effect before a queued import starts.
