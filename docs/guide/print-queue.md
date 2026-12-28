@@ -60,7 +60,9 @@ something to hold the kitchen roll
 
 ## Who asked
 
-A name is remembered the first time it is typed in **Requested by**, and suggested from then on. Capital letters do not matter, so `Sam` and `sam` are one person. People in this list do not need a PrintBench account.
+A name is remembered the first time it is typed in **Requested by**, and offered from then on. Select the field to see everyone, or start typing to narrow the list. Close spellings are offered too, so typing `Haley` finds `Hayley`, and the list tells you when a name will be added as a new person.
+
+Capital letters do not matter, so `Sam` and `sam` are one person. People in this list do not need a PrintBench account.
 
 Select a name on a request, or use the person filter, to see everything they have asked for.
 
@@ -72,8 +74,17 @@ Members and admins can look after the list under **Manage → People**. It is in
 
 - **Add** someone before they have asked for anything.
 - **Rename** corrects a name on the list and on that person's requests.
+- **Merge** combines two entries for the same person. See [below](#merging-two-people).
 - **Remove** takes them off the list, so they are no longer suggested. Their requests stay in the queue with their name on.
 - **Also take their name off those requests** goes further and clears it from every request. This cannot be undone. Notes on prints already logged, and the audit trail, are not changed.
+
+#### Merging two people
+
+If someone is on the list twice, for example under two spellings, select the merge button beside the entry you do not want and choose the person to keep.
+
+![Merging one person into another: the person to keep, and how many requests will move](/images/admin/people-merge.png)
+
+Their requests move to the person you chose, and the other entry leaves the list. This cannot be undone. Notes on prints already logged are not changed.
 
 ## Printers
 
