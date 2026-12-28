@@ -24,7 +24,7 @@ On any model page, open **Print history** and add an entry. Every field is optio
 | **Rating**                              | 1–5 stars.                                                                                            |
 | **Notes**                               | Anything worth knowing next time, _Brim helped with warping_.                                         |
 
-**Printer** and **Material** start with the ones you use most. Select either field to see the rest.
+**Printer** and **Material** start with the ones you’ve used most. If you haven’t used any yet and there’s only one suggestion, the form fills it in. Select either field to see the available choices.
 
 Two collapsible groups hold the detail:
 

@@ -52,6 +52,8 @@ Your shop may sell things you don't print, so a product ordered for the first ti
 - **Print this**: its orders go in the queue, now and in future. Use **Link to a model** first to say which model it is. Without a link, a model with exactly the same name as the product is used if there is just one.
 - **Not printed**: its orders are skipped, now and in future.
 
+If you combine two library models, a Shopify product linked to the removed model loses that link. Review the product rule and link it to the model you kept if needed.
+
 A choice is for one variant. Tick **Same for every variant of this product** when they are all the same print, such as one model in several colours. Leave it unticked when they are different models, such as sizes.
 
 The print queue shows a notice while anything is waiting, and members can review products as well as admins.
