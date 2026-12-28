@@ -38,6 +38,8 @@ Choose **New request**, then say what needs printing:
 
 Either way you can add **notes**, a **quantity**, who it was **requested by**, the day it is **needed by**, a **priority**, a **material** and a **colour**. Members can also choose the **printer** now, if any have been added.
 
+**Material** suggests the [filament](/guide/filaments) you have left as you type, by brand, name, material or colour. Choosing one fills in the colour too. You can also type anything else, such as `any PETG`. Choosing a filament does not reserve it or use up any stock.
+
 You can also start from a model's own page with **Add to print queue**.
 
 ![Adding a request from a model page](/images/guide/queue-model.png)
