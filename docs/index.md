@@ -70,7 +70,7 @@ It is deliberately small to run:
 - [Quick Start](/getting-started/quick-start): download a Compose file and start PrintBench locally
 - [First Run](/getting-started/first-run): creating the admin account and adding your first library
 - [Search & Filters](/guide/search): finding the one model in ten thousand
-- [Importing from Model Sites](/guide/imports): MakerWorld, Printables and Thingiverse links
+- [Importing from Model Sites](/guide/imports): MakerWorld and Thingiverse links
 - [Docker Compose](/deploy/docker-compose) and [Coolify](/deploy/coolify): running it for real
 - [Backups & Restore](/deploy/backups): what to back up, and why the sidecars matter
 - [Environment Variables](/reference/environment): every setting in one place
