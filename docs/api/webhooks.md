@@ -119,36 +119,63 @@ Events can arrive out of order, and the same event can arrive twice. Use `webhoo
 
 ## Events
 
-| Event                  | Sent when                                                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `model.created`        | A model was added: found by a scan, uploaded or imported.                                                                      |
-| `model.updated`        | A model's details were changed.                                                                                                |
-| `model.deleted`        | A model was removed from PrintBench. A model whose files went missing is reported when it is pruned, with `reason: "missing"`. |
-| `upload.completed`     | An upload made through the API was stored and indexed.                                                                         |
-| `upload.failed`        | An upload made through the API could not be stored.                                                                            |
-| `import.completed`     | An import from a model site finished. `modelPublicId` names the new model.                                                     |
-| `import.failed`        | An import from a model site failed.                                                                                            |
-| `library.created`      | A library was added.                                                                                                           |
-| `library.updated`      | A library's settings were changed.                                                                                             |
-| `library.removed`      | A library was removed.                                                                                                         |
-| `scan.completed`       | A library scan finished, with how many models it added, updated and found missing.                                             |
-| `scan.failed`          | A library scan failed, or was stopped to protect metadata.                                                                     |
-| `queue.created`        | A print request was added to the queue.                                                                                        |
-| `queue.updated`        | A print request was changed.                                                                                                   |
-| `queue.status_changed` | A print request moved to another status, with `from` and `to`.                                                                 |
-| `queue.deleted`        | A print request was deleted.                                                                                                   |
-| `print.logged`         | A print was logged.                                                                                                            |
-| `print.updated`        | A logged print was changed.                                                                                                    |
-| `print.deleted`        | A logged print was deleted.                                                                                                    |
-| `printer.job_sent`     | A file was sent to a printer.                                                                                                  |
-| `filament.created`     | A filament was added.                                                                                                          |
-| `filament.updated`     | A filament was changed.                                                                                                        |
-| `filament.archived`    | A filament was archived.                                                                                                       |
-| `spool.updated`        | A spool was added, changed, weighed or archived.                                                                               |
-| `spool.low`            | A spool's remaining filament fell to its low-stock warning. Sent once as it crosses, not on every print after.                 |
-| `problems.changed`     | A health check raised or resolved library problems, with how many of each.                                                     |
-| `settings.updated`     | System settings were changed, with which ones.                                                                                 |
-| `webhook.ping`         | A test event, sent when an admin presses **Ping**.                                                                             |
+| Event                     | Sent when                                                                                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model.created`           | A model was added: found by a scan, uploaded or imported.                                                                                     |
+| `model.updated`           | A model's details were changed.                                                                                                               |
+| `model.deleted`           | A model was removed from PrintBench. A model whose files went missing is reported when it is pruned, with `reason: "missing"`.                |
+| `upload.completed`        | An upload made through the API was stored and indexed.                                                                                        |
+| `upload.failed`           | An upload made through the API could not be stored.                                                                                           |
+| `import.completed`        | An import from a model site finished. `modelPublicId` names the new model.                                                                    |
+| `import.failed`           | An import from a model site failed.                                                                                                           |
+| `library.created`         | A library was added.                                                                                                                          |
+| `library.updated`         | A library's settings were changed.                                                                                                            |
+| `library.removed`         | A library was removed.                                                                                                                        |
+| `scan.completed`          | A library scan finished, with how many models it added, updated and found missing.                                                            |
+| `scan.failed`             | A library scan failed, or was stopped to protect metadata.                                                                                    |
+| `queue.created`           | A print request was added to the queue.                                                                                                       |
+| `queue.updated`           | A print request was changed.                                                                                                                  |
+| `queue.status_changed`    | A print request moved to another status, with `from` and `to`.                                                                                |
+| `queue.deleted`           | A print request was deleted.                                                                                                                  |
+| `print.logged`            | A print was logged.                                                                                                                           |
+| `print.updated`           | A logged print was changed.                                                                                                                   |
+| `print.deleted`           | A logged print was deleted.                                                                                                                   |
+| `printer.job_sent`        | A file was sent from PrintBench to a printer.                                                                                                 |
+| `printer.print_started`   | A printer followed through Bambu Cloud started a print.                                                                                       |
+| `printer.print_paused`    | A printer followed through Bambu Cloud paused its print.                                                                                      |
+| `printer.print_resumed`   | A printer followed through Bambu Cloud resumed a paused print.                                                                                |
+| `printer.print_completed` | A printer followed through Bambu Cloud completed a print.                                                                                     |
+| `printer.print_failed`    | A print failed or was cancelled on a printer followed through Bambu Cloud. Bambu gives both the same state.                                   |
+| `filament.created`        | A filament was added.                                                                                                                         |
+| `filament.updated`        | A filament was changed.                                                                                                                       |
+| `filament.archived`       | A filament was archived.                                                                                                                      |
+| `spool.updated`           | A spool was added, changed, weighed or archived.                                                                                              |
+| `spool.low`               | A spool's remaining filament fell to its low-stock warning. Sent once as it crosses, not on every print after.                                |
+| `problems.changed`        | A health check found new library problems, such as missing files or duplicates, or found that earlier ones were fixed, with how many of each. |
+| `settings.updated`        | System settings were changed, with which ones.                                                                                                |
+| `webhook.ping`            | A test event, sent when an admin presses **Ping**.                                                                                            |
+
+### Prints on a Bambu printer
+
+The `printer.print_*` events come from the printer itself, so they need [Bambu Cloud monitoring](/admin/printers) switched on for that printer. They are separate from `print.logged`, which is about PrintBench's own print history. Each one names the printer and the job:
+
+```json
+{
+  "type": "printer.print_completed",
+  "timestamp": "2026-12-28T15:08:02.587Z",
+  "data": {
+    "id": "0c1f6c55-1c8e-4a55-9f0e-5d0f3f9f7a10",
+    "href": "/api/v1/printers/0c1f6c55-1c8e-4a55-9f0e-5d0f3f9f7a10",
+    "printerName": "Workshop A1",
+    "jobId": "41",
+    "jobName": "Benchy"
+  }
+}
+```
+
+`jobId` and `jobName` are Bambu's own, and are `null` when the printer does not report them. PrintBench only sends what it saw: a print already running when monitoring starts sends no `printer.print_started`, and one whose outcome Bambu never reported sends neither `printer.print_completed` nor `printer.print_failed`.
+
+### Listing events from the API
 
 `GET /api/v1/webhook-events` lists the same events from your instance, so a client can offer the ones its version knows about. New events may be added in any release. A webhook set to **All events** receives them without being changed.
 
