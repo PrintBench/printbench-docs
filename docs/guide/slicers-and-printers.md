@@ -69,11 +69,13 @@ Once an admin has [connected Bambu Cloud](/admin/printers#bambu-cloud-status) (b
 | **Sign-in required**                                                        | An admin needs to reconnect the Bambu account.                                                                               |
 | **Status unavailable**                                                      | PrintBench couldn't get the status just now, or the printer reported a state it doesn't recognise.                           |
 
+A Bambu printer keeps reporting **Finished** until its next print starts or it's switched off. About half an hour after a print finishes, PrintBench checks the printer again and shows **Idle** if nothing new has started. **Failed** stays until the printer reports something else.
+
 This is a view only: you can't pause, stop or start a print from PrintBench.
 
 ### Camera pictures
 
-If an admin has linked a [Blink camera](/admin/cameras) (beta) to the printer, its card also shows the camera's latest picture while a job is running, and after it finishes. Select the picture to open it full size.
+If an admin has linked a [Blink camera](/admin/cameras) (beta) to the printer, its card also shows the camera's latest picture while a job is running, and after it finishes until the card goes back to **Idle**. Select the picture to open it full size.
 
 ![A printer status card with a camera picture of the print in progress](/images/guide/dashboard-camera.png)
 
