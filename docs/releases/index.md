@@ -6,6 +6,7 @@ Authored notes from the app repository. Historical archive pages retain the orig
 
 [View all GitHub releases](https://github.com/PrintBench/printbench/releases).
 
+- [v0.19.0](/releases/v0.19.0)
 - [v0.18.0](/releases/v0.18.0)
 - [v0.17.0](/releases/v0.17.0)
 - [v0.16.0](/releases/v0.16.0)

@@ -14,8 +14,8 @@ On any model page, open **Print history** and add an entry. Every field is optio
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Outcome**                             | Success, failed, partial, or _Still printing_.                                                        |
 | **File printed**                        | Pick which file. For a `.gcode` file, this **fills the settings in** for you by reading its metadata. |
-| **Printer**                             | One of [your printers](/admin/printers), or any other name.                                           |
-| **Material**                            | e.g. _PLA_.                                                                                           |
+| **Printer**                             | Choose one of [your printers](/admin/printers) or a name used before, or type any other name.         |
+| **Material**                            | Choose one you have printed with or have in [Filaments](/guide/filaments), or type any other.         |
 | **Filament colour**                     | Optional colour swatch (hex).                                                                         |
 | **Layer height / Nozzle / Nozzle type** | Millimetres, and the nozzle kind.                                                                     |
 | **Started / Finished**                  | Leave _Finished_ blank while it runs.                                                                 |
@@ -23,6 +23,8 @@ On any model page, open **Print history** and add an entry. Every field is optio
 | **Filament used**                       | Grams.                                                                                                |
 | **Rating**                              | 1–5 stars.                                                                                            |
 | **Notes**                               | Anything worth knowing next time, _Brim helped with warping_.                                         |
+
+**Printer** and **Material** start with the ones you’ve used most. If you haven’t used any yet and there’s only one suggestion, the form fills it in. Select either field to see the available choices.
 
 Two collapsible groups hold the detail:
 

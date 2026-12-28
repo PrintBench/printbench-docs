@@ -112,6 +112,7 @@ Nothing needs to be opened inbound. These connections are only made once an admi
 ## Troubleshooting
 
 - **"Blink did not accept the sign-in"**: check the email and password by signing in to the Blink app.
-- **"Blink answered in a way PrintBench does not understand"**: Blink has probably changed its app. Check for a PrintBench update.
+- **HTTP 406 during "starting sign-in" or "opening the sign-in page"**: Blink refused the request before PrintBench sent your email or password. Check that the web container can reach `api.oauth.blink.com` over HTTPS. If you report the problem, include the HTTP status, the step shown in the message and your PrintBench version.
+- **"Blink’s sign-in page has changed"**: PrintBench couldn’t find the sign-in form it needs. Check for a PrintBench update.
 - **"The camera did not take the picture"**: a camera's very first picture sometimes fails while it wakes. Try again a minute later. If it keeps failing, check the camera is online in the Blink app.
 - **No pictures during a print**: check the camera is linked to the printer on this card, and that the printer's status shows on the Dashboard. Pictures follow the printer's status, so a printer whose status isn't updating gets no pictures.

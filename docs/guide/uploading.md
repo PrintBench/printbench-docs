@@ -23,7 +23,9 @@ The same details apply to every model in the batch, including models unpacked fr
 - **Collections** — Choose an existing collection or type a new name to create one when the models are indexed.
 - **Tags** — Add your own tags alongside any that PrintBench imports from the model site.
 
-For each collection or tag, select **Add** or press **Enter** before typing the next name. PrintBench includes the last name you type even if you go straight to **Upload**. Select the **×** beside a name to remove it.
+Select a field to see the names you already have, or start typing to narrow the list. Close spellings are offered too, and the list tells you when a name will be added as a new one.
+
+Choosing a collection or tag from the list adds it straight away. If you type a new one, select **Add** or press **Enter** before typing the next name. PrintBench includes the last name you type even if you go straight to **Upload**. Select the **×** beside a name to remove it.
 
 For example, if a ZIP contains six pieces of terrain, add the collection _Winter village_ and the tag _snow_. Every model indexed from the ZIP will appear in that collection with that tag.
 

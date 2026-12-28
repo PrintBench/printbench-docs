@@ -45,6 +45,7 @@ const sidebar = [
       { text: "Instance Settings", link: "/admin/settings" },
       { text: "Printers", link: "/admin/printers" },
       { text: "Blink Cameras", link: "/admin/cameras" },
+      { text: "Shopify Orders", link: "/admin/shopify" },
       { text: "Library Health", link: "/admin/health" },
     ],
   },
