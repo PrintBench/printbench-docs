@@ -2,8 +2,10 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
-## Unreleased
+## v0.20.0
 
+- **Print photos.** `POST /prints/{id}/photos` uploads a photo with `print:write` and permission to add photos. `GET /prints/{id}/photos` lists photos and `GET /prints/{id}/photos/{photoId}` retrieves an image with `print:read`.
+- **Remix attribution.** Model details return `remixOf`, and `PATCH /models/{publicId}` accepts it with `model:write` and permission to edit the model.
 - **Printer temperatures.** `GET /printers/{id}/status` adds `temperatures`: the `nozzle`, `nozzleTarget`, `bed` and `bedTarget` a `bambu` printer last reported, in °C. It is null for other printers and while a `bambu` one is not online, and each reading is null until the printer reports it. A target of 0 means that heater is off.
 
 ## v0.17.0
