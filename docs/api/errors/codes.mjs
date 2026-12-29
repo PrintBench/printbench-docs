@@ -98,15 +98,16 @@ export const codes = [
     code: "payload_too_large",
     status: 413,
     title: "Payload too large",
-    meaning: "The JSON body is over 1 MiB.",
-    fix: "Send files through [uploads](/api/uploads), not in a JSON body.",
+    meaning: "The JSON body is over 1 MiB or a print photo is over 25 MiB.",
+    fix: "Resize large photos. Send model files through [uploads](/api/uploads).",
   },
   {
     code: "unsupported_media_type",
     status: 415,
     title: "Unsupported media type",
-    meaning: "The body was not sent as JSON.",
-    fix: "Send `Content-Type: application/json`.",
+    meaning:
+      "The request has an unsupported media type or the photo cannot be decoded.",
+    fix: "Send `Content-Type: application/json` for JSON. For a print photo send JPEG, PNG or WebP bytes and the matching image content type.",
   },
   {
     code: "validation_failed",

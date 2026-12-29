@@ -105,14 +105,31 @@ A scope only lets a token try: the owner's role still decides (see [Tokens & Sco
 
 ## Prints
 
-| Method   | Path            | Scope         | What it does                           |
-| -------- | --------------- | ------------- | -------------------------------------- |
-| `GET`    | `/prints`       | `print:read`  | List print history                     |
-| `POST`   | `/prints`       | `print:write` | Log a print ¹                          |
-| `GET`    | `/prints/stats` | `print:read`  | Print totals, overall or for one model |
-| `GET`    | `/prints/{id}`  | `print:read`  | Get a logged print                     |
-| `PATCH`  | `/prints/{id}`  | `print:write` | Change a logged print                  |
-| `DELETE` | `/prints/{id}`  | `print:write` | Delete a logged print                  |
+| Method   | Path                            | Scope         | What it does                           |
+| -------- | ------------------------------- | ------------- | -------------------------------------- |
+| `GET`    | `/prints`                       | `print:read`  | List print history                     |
+| `POST`   | `/prints`                       | `print:write` | Log a print ¹                          |
+| `GET`    | `/prints/stats`                 | `print:read`  | Print totals, overall or for one model |
+| `GET`    | `/prints/{id}`                  | `print:read`  | Get a logged print                     |
+| `PATCH`  | `/prints/{id}`                  | `print:write` | Change a logged print                  |
+| `DELETE` | `/prints/{id}`                  | `print:write` | Delete a logged print                  |
+| `GET`    | `/prints/{id}/photos`           | `print:read`  | List this print’s photos               |
+| `POST`   | `/prints/{id}/photos`           | `print:write` | Add a photo to this print ¹            |
+| `GET`    | `/prints/{id}/photos/{photoId}` | `print:read`  | Download a photo as WebP               |
+
+### Print photos
+
+Send one JPEG, PNG or WebP file per request, up to 25 MiB. Use the print’s UUID. PrintBench determines the model from the saved print, removes image metadata and creates a display image and a thumbnail.
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: image/jpeg" \
+  -H "Idempotency-Key: $UPLOAD_ID" \
+  --data-binary @print.jpg \
+  "https://printbench.example.com/api/v1/prints/$PRINT_ID/photos"
+```
+
+Choose a fresh `UPLOAD_ID` for each photo and reuse it when retrying the same upload. A successful upload returns `201`, the photo’s `id` and a `Location` header. Send the same bearer token with `print:read` to that location to view the image. Add `?variant=thumb` for the thumbnail. The list returns all photos attached to the print, newest first.
 
 ## Filaments
 

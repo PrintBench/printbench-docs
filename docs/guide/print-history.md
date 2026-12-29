@@ -4,6 +4,10 @@ Print history is the record of what you've printed: which model, on which printe
 
 Logging prints needs the **member** role. Everyone can read the history.
 
+## Adding photos in Pocket
+
+In **Prints**, open the saved print and select **Print photos**. Choose a photo, review it and tap **Upload to this print**. Pocket uses the existing connection, so there is no separate web sign-in. You need `print:read` to view photos and `print:write` to add one. Photos also appear on the model’s page.
+
 ## Logging a print
 
 On any model page, open **Print history** and add an entry. Every field is optional except what you want to remember.

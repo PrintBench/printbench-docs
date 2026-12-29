@@ -34,8 +34,8 @@ Building an app that others will connect? See [Connecting an App](/api/apps).
 | `like:write`       | Like and unlike models.                                                                                | Viewer     |
 | `queue:read`       | Read the print queue.                                                                                  | Viewer     |
 | `queue:write`      | Add to the print queue, and work through it if your role allows.                                       | Viewer     |
-| `print:read`       | Read print history.                                                                                    | Viewer     |
-| `print:write`      | Log, edit and delete prints, and record printer maintenance.                                           | Member     |
+| `print:read`       | Read print history and attached photos.                                                                | Viewer     |
+| `print:write`      | Log, edit and delete prints, upload print photos and record printer maintenance.                       | Member     |
 | `filament:read`    | Read filaments and spools.                                                                             | Viewer     |
 | `filament:write`   | Add, change and archive filaments and spools.                                                          | Member     |
 | `printer:read`     | List printers and, from member up, the maintenance they are due. Never their addresses or credentials. | Viewer     |
