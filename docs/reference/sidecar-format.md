@@ -39,7 +39,10 @@ Both use the same schema.
 | `creator`     | string, 1–225 chars, or `null`                                             |          | Must not be blank if present.                                                                                           |
 | `tags`        | array of strings (≤ 200 items, ≤ 120 chars each)                           |          | Written sorted.                                                                                                         |
 | `links`       | array of `{ "url", "title"? }` (≤ 50 items; url ≤ 2000, title ≤ 300 chars) |          | Source links shown on the model page.                                                                                   |
+| `remixOf`     | array of `{ "name", "url"?, "library"?, "path"? }` (≤ 20 items)            |          | What the model is a [remix of](/guide/models#remixes). See below.                                                       |
 | `previewFile` | path string ≤ 1000 chars, or `null`                                        |          | Path to an image or mesh **relative to the model folder**. Overrides the automatic choice.                              |
+
+In `remixOf`, `path` is where the original sits in its library, and `library` is that library's name when it isn't the same as this model's. PrintBench links the two once both have been scanned. An original that isn't in PrintBench has a `name` and, optionally, a web address in `url`.
 
 Unknown or invalid shapes (a non-array `tags`, an empty `name`, and so on) cause the file to be **rejected**, not partially applied.
 
