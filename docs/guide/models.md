@@ -133,6 +133,14 @@ Nothing is stored as you sent it. Every upload is decoded and written out as Web
 
 Uploading needs the **member** role. You can edit and delete your own photos; only an admin can change somebody else's. See [Roles & Permissions](/reference/roles).
 
+#### Use a photo as the thumbnail
+
+A model's thumbnail is picked for you, usually a render of its 3D file. To show a photo instead, open it and choose **Use as thumbnail**. It then appears on the model's card, on its queue entries, and first on the model page. The photo is marked **Thumbnail** in the grid.
+
+To go back, open the same photo and choose **Use default thumbnail**. Deleting the photo does the same.
+
+Any **member** can choose the thumbnail, whoever uploaded the photo. The choice isn't written to the [sidecar](/concepts/sidecars), and share links and the API keep using the model's own files.
+
 ### Notes
 
 **Notes** is the model's working log: what went wrong, what fixed it, what to do differently next time. Each note keeps its author and the date it was written, newest first, and nothing overwrites what came before.
