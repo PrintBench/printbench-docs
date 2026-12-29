@@ -8,7 +8,7 @@ If no library accepts uploads, the page says so. Libraries pointed at "files I a
 
 ## Upload local files
 
-![Upload page with optional Creator, Collections and Tags fields above the file drop zone and link import form](/images/guide/upload.png)
+![Upload page with optional Creator, Collections, Tags and Remix of fields above the file drop zone and link import form](/images/guide/upload.png)
 
 1. Choose a library under **Save to library**.
 2. Optionally fill in [Model details](#model-details) for the whole batch.
@@ -22,6 +22,7 @@ The same details apply to every model in the batch, including models unpacked fr
 - **Creator** — Choose an existing name or type a new one. Leave it blank to keep the creator supplied by the 3MF file or model site. A name you enter takes precedence.
 - **Collections** — Choose an existing collection or type a new name to create one when the models are indexed.
 - **Tags** — Add your own tags alongside any that PrintBench imports from the model site.
+- **Remix of** — If the models were made from another model, say which. See [Remixes](/guide/models#remixes).
 
 Select a field to see the names you already have, or start typing to narrow the list. Close spellings are offered too, and the list tells you when a name will be added as a new one.
 

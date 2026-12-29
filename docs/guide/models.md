@@ -70,7 +70,7 @@ Open the model you want to keep, choose **Merge**, then find and tick the others
 ![Choosing a model to merge into this one](/images/guide/merge-models.png)
 
 - **The main model keeps** its name, creator, licence, cover, address and share link.
-- **The others bring** their files, tags, collections, likes, links, notes, photos, print history and queue entries. Their descriptions are added below the main one.
+- **The others bring** their files, tags, collections, likes, links, [remix originals](#remixes), notes, photos, print history and queue entries. Their descriptions are added below the main one.
 - **The others then go.** Their names, creators and licences are not kept, and their share links stop working.
 
 ::: warning A merge can't be undone
@@ -112,8 +112,25 @@ Members can edit a model's details:
 | **Creator**     | Created if it doesn't exist yet.                                                              |
 | **Licence**     | Pick a standard identifier so licences group together.                                        |
 | **Tags**        | Add and remove; new tags are created as you type.                                             |
+| **Remix of**    | The model or models this one was made from. See [Remixes](#remixes).                          |
 
 In a library PrintBench can write to, these are also saved as a [`.printbench.json` sidecar](/concepts/sidecars) beside the model, so they survive losing the database.
+
+### Remixes
+
+If a model was made from another one, you can record what it is a remix of. The model's page then says **Remix of** under its name, with a link to the original. When the original is in your library, its own page lists the models made from it under **Remixes**.
+
+![A model page with "Remix of Spiral Vase" under the model's name](/images/guide/model-remix.png)
+
+Fill in **Remix of** when you [upload](/guide/uploading#model-details) the model, or later from **Edit**:
+
+- **The original is in your library**: type part of its name and choose it from the list.
+- **It is published somewhere else**: paste the link to its page. You can give it a name too; otherwise the page shows a shortened link.
+- **You only know what it is called**: type the name and choose **Use "…", which is not in my library**.
+
+![Choosing the original model in the edit dialog](/images/guide/model-edit-remix.png)
+
+A model can have up to 20 originals. If an original is later removed from your library, the remix keeps its name but no longer links to it. [Share links](/guide/sharing) don't show what a model is a remix of.
 
 ### Source links
 
@@ -132,6 +149,14 @@ Nothing is stored as you sent it. Every upload is decoded and written out as Web
 :::
 
 Uploading needs the **member** role. You can edit and delete your own photos; only an admin can change somebody else's. See [Roles & Permissions](/reference/roles).
+
+#### Use a photo as the thumbnail
+
+A model's thumbnail is picked for you, usually a render of its 3D file. To show a photo instead, open it and choose **Use as thumbnail**. It then appears on the model's card, on its queue entries, and first on the model page. The photo is marked **Thumbnail** in the grid.
+
+To go back, open the same photo and choose **Use default thumbnail**. Deleting the photo does the same.
+
+Any **member** can choose the thumbnail, whoever uploaded the photo. The choice isn't written to the [sidecar](/concepts/sidecars), and share links and the API keep using the model's own files.
 
 ### Notes
 

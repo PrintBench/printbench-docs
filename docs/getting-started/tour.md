@@ -63,6 +63,7 @@ The dashboard is a quick look at what's going on:
 ![The dashboard with waiting requests, recently added models and latest prints](/images/guide/dashboard-full.png)
 
 - **Maintenance due**: how many [printer maintenance](/guide/maintenance) tasks are due, for members and admins.
+- **Printer status**: members and admins can see job progress and [live nozzle and bed temperatures](/guide/slicers-and-printers#temperatures) for online Bambu printers they follow.
 - **Waiting to print**: open [print queue](/guide/print-queue) requests.
 - **Recently added**: the newest models.
 - **Latest prints**: the most recent [print history](/guide/print-history) entries.

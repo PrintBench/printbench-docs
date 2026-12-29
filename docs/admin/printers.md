@@ -90,7 +90,7 @@ The **web** process talks to the printer, so the printer must be reachable _from
 Bambu Cloud status is opt-in and relies on Bambu endpoints that aren't a documented, stable contract, so a change at Bambu's end can stop it working. It has been verified on an **A1 mini**. Other models haven't been tested.
 :::
 
-PrintBench can follow your Bambu printers through your Bambu account and show the current job, progress and time remaining on the [Dashboard](/guide/slicers-and-printers#following-a-bambu-print). The printer stays connected to Bambu Cloud, so it can be on a different network from PrintBench.
+PrintBench can follow your Bambu printers through your Bambu account and show the current job, progress, time remaining and nozzle and bed temperatures on the [Dashboard](/guide/slicers-and-printers#following-a-bambu-print). The printer stays connected to Bambu Cloud, so it can be on a different network from PrintBench.
 
 It is **monitoring only**. PrintBench never sends a print or control command; the one thing it asks of a printer is to report its current status. Keep using Bambu Studio to send and control jobs.
 
@@ -125,7 +125,7 @@ Unticking a printer, or disconnecting the account, stops the status but leaves t
 
 ### Who can see it
 
-Members and admins see the selected printers' names and models, and their current jobs, including job names, progress and time remaining. Viewers don't, and nor does anyone on a public demo instance. Only admins can connect the account or choose printers.
+Members and admins see the selected printers' names and models, their current jobs, including job names, progress and time remaining, and their nozzle and bed temperatures. Viewers don't, and nor does anyone on a public demo instance. Only admins can connect the account or choose printers.
 
 ### What's stored
 

@@ -5,7 +5,7 @@ Every endpoint follows the same rules, so a client written for one works for the
 ## Requests
 
 - Paths are relative to `/api/v1` on your instance.
-- Bodies are JSON, sent as `Content-Type: application/json`, up to 1 MiB. Files go through [uploads](/api/uploads), never in a JSON body.
+- Send JSON bodies as `Content-Type: application/json`, up to 1 MiB. Model files go through [uploads](/api/uploads). Send [print photos](/api/endpoints#print-photos) as raw image bytes, up to 25 MiB each.
 - Models are named by their `publicId`, the short id in their PrintBench URL. Everything else has a UUID `id`.
 - Times are ISO 8601 in UTC, such as `2026-12-08T15:05:59.489Z`.
 - `PATCH` changes only the fields you send. Send `null` to clear a field that can be empty.
