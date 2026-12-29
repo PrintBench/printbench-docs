@@ -31,7 +31,7 @@ A model's preview is chosen in this order:
 
 For a **slicer-exported 3MF**, its embedded plate render is used in preference to rasterising. When several covers are available, higher-resolution artwork is preferred over small thumbnails and plate renders.
 
-A sidecar's `previewFile` overrides the choice. See [How Models Are Grouped](/concepts/grouping#choosing-the-preview-file).
+A sidecar's `previewFile` overrides the choice, and a [photo chosen as the thumbnail](/guide/models#use-a-photo-as-the-thumbnail) comes before all of it on cards, in the queue and on the model page. See [How Models Are Grouped](/concepts/grouping#choosing-the-preview-file).
 
 ## States
 
