@@ -2,6 +2,10 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
+## Unreleased
+
+- **Printer temperatures.** `GET /printers/{id}/status` adds `temperatures`: the `nozzle`, `nozzleTarget`, `bed` and `bedTarget` a `bambu` printer last reported, in °C. It is null for other printers and while a `bambu` one is not online, and each reading is null until the printer reports it. A target of 0 means that heater is off.
+
 ## v0.17.0
 
 - **Printer maintenance.** `GET /maintenance` lists what upkeep each printer is due, with the steps for each task. `POST /maintenance/records` records tasks as done, and `DELETE /maintenance/records/{id}` takes a record back. There is no new scope: reading uses `printer:read`, and recording and undoing use `print:write`, so tokens you already have can use them if you are a member or an admin.

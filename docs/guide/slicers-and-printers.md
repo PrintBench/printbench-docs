@@ -71,13 +71,19 @@ Once an admin has [connected Bambu Cloud](/admin/printers#bambu-cloud-status) (b
 
 A Bambu printer keeps reporting **Finished** until its next print starts or it's switched off. About half an hour after a print finishes, PrintBench checks the printer again and shows **Idle** if nothing new has started. **Failed** stays until the printer reports something else.
 
+### Temperatures
+
+While a printer is online, two more cards sit beside its status: **Nozzle** and **Bed**. Each shows the current temperature and the target the printer is heating to, or **Heater off** when there is no target. They update with the status.
+
+The temperature cards are hidden while the printer is offline, its status is stale, or PrintBench can't get the status, so an old reading is never shown as a current one.
+
 This is a view only: you can't pause, stop or start a print from PrintBench.
 
 ### Camera pictures
 
 If an admin has linked a [Blink camera](/admin/cameras) (beta) to the printer, its card also shows the camera's latest picture while a job is running, and after it finishes until the card goes back to **Idle**. Select the picture to open it full size.
 
-![A printer status card with a camera picture of the print in progress](/images/guide/dashboard-camera.png)
+![A printer status card with a camera picture of the print in progress, beside its nozzle and bed temperatures](/images/guide/dashboard-camera.png)
 
 The camera takes pictures on its own while the printer prints. **Take one now** asks for a fresh one, which appears within a few seconds. It's unavailable for a minute after the last picture, so a camera on batteries isn't woken over and over.
 
