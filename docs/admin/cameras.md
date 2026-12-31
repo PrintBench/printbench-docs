@@ -41,7 +41,9 @@ The container starts automatically after a restart unless you stop it. It needs 
 
 **Offline** means PrintBench has stopped hearing from the container. Check that Docker is running and that the container can reach your HTTPS address without an interactive proxy login. Restart the existing container to reuse its volume. PrintBench won't fall back to direct requests. To switch back, choose **Reconnect → Direct** and sign in again.
 
-One agent can be paired at a time. **Remove agent** revokes its access. If Blink was using it, reconnect to resume pictures. Your printer links and history stay in place. Remove the old `printbench-agent-…` container and its matching volume in Docker when you retire it. Pair again after restoring a backup or losing the volume.
+One agent can be paired at a time. **Remove agent** revokes its access. If Blink was using it, reconnect to resume pictures. Your printer links and history stay in place. Remove the old `printbench-agent-…` container and its matching volume in Docker when you retire it. If you lose the volume, choose **Remove agent** before pairing a replacement. After losing the volume or restoring a backup, pair the agent again and reconnect Blink.
+
+Removing an agent stops it from collecting new requests. If the home computer was compromised, secure your Blink account too. Removing the agent cannot invalidate Blink tokens the computer already received.
 
 ## Choosing cameras
 
