@@ -49,7 +49,13 @@ Removing an agent stops it from collecting new requests. If the home computer wa
 
 The card shows the agent version and warns if it differs from PrintBench. After upgrading the server, update the home container too. In Docker, stop the old container, keep its named volume, and recreate it using the matching PrintBench image with the command `agent`. Keep the same `PRINTBENCH_URL` and mount the original volume at `/data`. Omit `PRINTBENCH_PAIR`. Check for **Online** and take a test picture. You can also remove the pairing and use **Add agent** again if you prefer a new command.
 
-For an unpublished source build, set `PRINTBENCH_AGENT_IMAGE` on the web service to the matching image available on the home computer. PrintBench only selects a published image automatically for release builds.
+For example, stop and remove the old container in Docker without deleting the volume. Replace the sample name, volume, URL and image below with your own. Keep the restart policy and 65-second stop timeout so the agent can finish sending a result during shutdown.
+
+```sh
+docker run -d --name printbench-agent-12345678 --restart unless-stopped --stop-timeout 65 -v printbench-agent-12345678:/data -e PRINTBENCH_URL=https://prints.example.com printbench-agent:local agent
+```
+
+For an unpublished source build, including Coolify builds from the repository, set `PRINTBENCH_AGENT_IMAGE` on the web service to the matching image available on the home computer. PrintBench only selects a published image automatically for release builds.
 
 ## Choosing cameras
 
