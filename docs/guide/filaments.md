@@ -26,7 +26,9 @@ The catalogue is refreshed with each PrintBench release. Upgrading brings newer 
 
 Choose **Add spool**. To start from the catalogue, type in **Find in catalogue** and pick a colour. PrintBench fills in the brand, name, material, colour, diameter and recommended temperatures, using the middle of the catalogue's range rounded to 5 °C. Choose a **spool size** too, and it also fills in the nominal and empty-spool weights. Everything stays editable before you save. If you already have a filament in that colour, the form offers to add another spool of it instead of a duplicate. From a catalogue product, **Add spool** next to a colour or size opens the same prefilled form.
 
-You can still select an existing filament, or enter its details by hand in the same form. Nominal and starting weights default to 1,000 g; enter the actual remaining weight for a partially used roll. Empty spool weight is optional and helps when weighing later.
+You can still select an existing filament, or enter its details by hand in the same form. By default, nominal and starting weights are 1,000 g unless the catalogue supplies a different size. Enter the grams of filament left on a partially used roll.
+
+If you weighed the roll with the spool attached, tick **Weight includes the spool** and enter the scale reading. Check the **Empty spool weight** from the catalogue or fill it in if missing. PrintBench subtracts it before saving. For example, a 986 g reading with a 193 g empty spool gives 793 g of filament. The nominal filament weight stays the same.
 
 A filament with no active spool still has a card in the list, marked **No spools yet** or **No active spools**. This happens when you save a filament without a spool in Pocket or through the API, or archive its last spool. Choose **Add spool** on the card to add a roll of it, **Edit** to change its details, or **Archive** to hide it. To bring it back, set the stock filter to **Archived** and choose **Restore**.
 

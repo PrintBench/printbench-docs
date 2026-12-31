@@ -14,7 +14,7 @@ PrintBench indexes many file types, but only a few get every feature.
 
 ## Other model formats
 
-Indexed and downloadable, with no rendered preview or slicer link: **IGES/IGS**, **AMF**, **glTF**, **GLB**, **COLLADA (DAE)**, **FBX**, **OFF**, **VRML (WRL)**, **X3D**, **MTL**, **OpenSCAD (SCAD)**, **Fusion 360 (F3D)**, **FreeCAD (FCSTD)**, **Blender (BLEND)**, **DXF**.
+Indexed and downloadable, with no rendered preview or slicer link: **IGES/IGS**, **AMF**, **glTF**, **GLB**, **COLLADA (DAE)**, **FBX**, **OFF**, **VRML (WRL)**, **X3D**, **MTL**, **OpenSCAD (SCAD)**, **SolidCraft (SC)**, **Fusion 360 (F3D)**, **FreeCAD (FCSTD)**, **Blender (BLEND)**, **DXF**.
 
 ## Sliced and printer files
 
