@@ -34,7 +34,7 @@ Leave **Connection** on **Direct** if your server can reach Blink. If a hosted s
 
 1. Open **Manage → Printers → Blink cameras** at the HTTPS address the home computer will use. If you already connected Blink, choose **Reconnect**.
 2. Choose **PrintBench Agent** under **Connection** and click **Add agent**.
-3. Click **Copy command** and run it once in a terminal on the home computer. Keep the command private. It pairs one device and expires after ten minutes.
+3. Click **Copy command** and run it once in a terminal on the home computer. Keep the command private. It pairs one device and expires after 30 minutes.
 4. Wait for **Online**, then sign in to Blink on this page and enter the verification code as usual. Try **Take a test picture**.
 
 The container starts automatically after a restart unless you stop it. It needs no inbound port, VPN or database credentials. Use a trusted home computer. It receives your Blink sign-in details and makes the Blink requests, including token refreshes and scheduled pictures. The server still stores the pictures and runs the schedule.
@@ -44,6 +44,12 @@ The container starts automatically after a restart unless you stop it. It needs 
 One agent can be paired at a time. **Remove agent** revokes its access. If Blink was using it, reconnect to resume pictures. Your printer links and history stay in place. Remove the old `printbench-agent-…` container and its matching volume in Docker when you retire it. If you lose the volume, choose **Remove agent** before pairing a replacement. After losing the volume or restoring a backup, pair the agent again and reconnect Blink.
 
 Removing an agent stops it from collecting new requests. If the home computer was compromised, secure your Blink account too. Removing the agent cannot invalidate Blink tokens the computer already received.
+
+### Updating the agent
+
+The card shows the agent version and warns if it differs from PrintBench. After upgrading the server, update the home container too. In Docker, stop the old container, keep its named volume, and recreate it using the matching PrintBench image with the command `agent`. Keep the same `PRINTBENCH_URL` and mount the original volume at `/data`. Omit `PRINTBENCH_PAIR`. Check for **Online** and take a test picture. You can also remove the pairing and use **Add agent** again if you prefer a new command.
+
+For an unpublished source build, set `PRINTBENCH_AGENT_IMAGE` on the web service to the matching image available on the home computer. PrintBench only selects a published image automatically for release builds.
 
 ## Choosing cameras
 
