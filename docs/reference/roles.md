@@ -9,6 +9,7 @@ Authorisation lives in one place: a `can(user, action)` function used by both th
 | `filament:view`         | Browse the shared [filament library](/guide/filaments) and its catalogue                                                                                |   ✅   |   ✅   |  ✅   |
 | `filament:manage`       | Add, edit, archive and measure shared spools and filament specifications                                                                                |        |   ✅   |  ✅   |
 | `model:view`            | Browse and search models, creators, tags, collections                                                                                                   |   ✅   |   ✅   |  ✅   |
+| `project:view`          | See [projects](/guide/projects) and what is in them                                                                                                     |   ✅   |   ✅   |  ✅   |
 | `file:download`         | Download files and ZIPs                                                                                                                                 |   ✅   |   ✅   |  ✅   |
 | `like:toggle`           | Like models (private)                                                                                                                                   |   ✅   |   ✅   |  ✅   |
 | `list:manage`           | Manage your _own_ lists                                                                                                                                 |   ✅   |   ✅   |  ✅   |
@@ -19,6 +20,7 @@ Authorisation lives in one place: a `can(user, action)` function used by both th
 | `model:delete`          | Remove from library; delete files                                                                                                                       |        |   ✅   |  ✅   |
 | `tag:edit`              | Rename, recolour, delete and merge tags                                                                                                                 |        |   ✅   |  ✅   |
 | `collection:edit`       | Create and edit collections                                                                                                                             |        |   ✅   |  ✅   |
+| `project:edit`          | Create, edit and delete projects, and choose what is in them                                                                                            |        |   ✅   |  ✅   |
 | `creator:edit`          | Edit creators                                                                                                                                           |        |   ✅   |  ✅   |
 | `file:upload`           | Upload files, import from model sites, Account-settings connections                                                                                     |        |   ✅   |  ✅   |
 | `print:log`             | Log and edit [print history](/guide/print-history)                                                                                                      |        |   ✅   |  ✅   |
@@ -59,6 +61,7 @@ Admins can manage anyone's lists, notes and photos; everyone else only their own
 | ------------------------------- | ----------------- |
 | Filaments                       | `filament:view`   |
 | Print queue                     | `request:create`  |
+| Projects                        | `project:view`    |
 | Upload                          | `file:upload`     |
 | Libraries, Storage, Diagnostics | `library:manage`  |
 | Printers                        | `printer:manage`  |

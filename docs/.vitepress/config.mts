@@ -26,6 +26,7 @@ const sidebar = [
       { text: "Filament Library", link: "/guide/filaments" },
       { text: "Print History", link: "/guide/print-history" },
       { text: "Print Queue", link: "/guide/print-queue" },
+      { text: "Projects", link: "/guide/projects" },
       { text: "Slicers & Printers", link: "/guide/slicers-and-printers" },
       { text: "Printer Maintenance", link: "/guide/maintenance" },
       { text: "Sharing", link: "/guide/sharing" },
