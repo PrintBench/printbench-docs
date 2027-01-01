@@ -40,15 +40,23 @@ Either way you can add **notes**, a **quantity**, who it was **requested by**, t
 
 **Material** suggests the [filament](/guide/filaments) you have left as you type, by brand, name, material or colour. Choosing one fills in the colour too. You can also type anything else, such as `any PETG`. Choosing a filament does not reserve it or use up any stock.
 
+### Asking for more than one
+
+Each copy becomes its own request. Ask for four cable clips and four requests join the queue, each with its own reference, status, printer and print history, so one can be printing while another has failed.
+
+The other details you entered are copied to every one of them. To add more later, add another request.
+
+Requests with a count beside the title, such as **×4**, came from [Shopify](/admin/shopify) or were added before PrintBench worked this way. They keep one status for the whole count.
+
 You can also start from a model's own page with **Add to print queue**.
 
 ![Adding a request from a model page](/images/guide/queue-model.png)
 
 ### Pasting a list
 
-When a whole message arrives at once, choose **Paste a list**. Each line becomes its own request.
+When a whole message arrives at once, choose **Paste a list**. Each line becomes a request, or several if it asks for more than one.
 
-![Pasting a list: each line becomes a request and quantities are picked out](/images/guide/queue-paste.png)
+![Pasting a list: each line becomes a request for every copy it asks for](/images/guide/queue-paste.png)
 
 ```text
 cable clip x4
@@ -56,7 +64,9 @@ cable clip x4
 something to hold the kitchen roll
 ```
 
-- A quantity can go at either end of a line: `cable clip x4` or `4x cable clip`.
+This list adds seven requests.
+
+- A quantity can go at either end of a line: `cable clip x4` or `4x cable clip`. Either adds four requests.
 - Bullets and list markers are removed.
 - A line that names a model **exactly** is linked to it. Anything less certain is left for you to link.
 
