@@ -1,6 +1,6 @@
 # Importing from Model Sites
 
-PrintBench can pull a model, files plus details, straight from **MakerWorld**, **Printables** or **Thingiverse**. It can also read details embedded in 3MF files you already have.
+PrintBench can pull a model, files plus details, straight from **MakerWorld** or **Thingiverse**. It can also read details embedded in 3MF files you already have.
 
 ## Import by link
 
@@ -8,19 +8,23 @@ PrintBench can pull a model, files plus details, straight from **MakerWorld**, *
 
 1. Go to **Upload**.
 2. Choose a **writable library** (an upload library).
-3. Paste a model-page URL into the import form.
+3. Optionally fill in [Model details](/guide/uploading#model-details). A **Creator** you enter overrides the site's creator. Your **Tags** are added alongside the site's tags. Use **Collections** to file the model as it arrives.
+4. Paste the model-page URL under **Import a model link** and select **Import model**.
 
 PrintBench detects the provider from the URL and follows the background import. The form shows progress and links to the indexed model when it completes.
 
 | Provider        | URL looks like                        | Needs                                               |
 | --------------- | ------------------------------------- | --------------------------------------------------- |
 | **MakerWorld**  | `https://makerworld.com/…/models/…`   | Your own account cookie, saved in Account settings. |
-| **Printables**  | `https://www.printables.com/model/…`  | Nothing for public, free models.                    |
 | **Thingiverse** | `https://www.thingiverse.com/thing:…` | Your own App Token, saved in Account settings.      |
 
 An import brings in the title, creator, description, tags, licence, cover image, a source link and the supported STL / 3MF / OBJ / PLY files. Downloaded files go into a dedicated model folder and are indexed through the normal scanner. Where the library allows sidecar writes, details and source links are also written to a [sidecar](/concepts/sidecars).
 
-Repeating the same link in the same library follows the existing import; failed imports can be retried. **Files in an existing model are never overwritten** by an import.
+### Repeating or retrying an import
+
+If the link is already queued, importing or complete in the same library, leave **Model details** blank to follow the existing import. To change its details, open the model once the import finishes. **Files in an existing model are never overwritten** by an import.
+
+If the import failed, submit the link again. You can add tags and collections on retry. If PrintBench already saved the model's details and reports a creator conflict, clear **Creator**, retry, then [edit the creator on the model page](/guide/models#editing-details).
 
 ## Use the browser clipper
 
@@ -40,14 +44,27 @@ and paste the token. Approve browser access to that address. Use HTTPS for remot
 installations.
 
 On a supported model page, open the clipper, choose a writable library and select
-**Send to PrintBench**. Reopen the popup to check progress or open the indexed
-model. MakerWorld and Thingiverse imports use the connections saved in PrintBench.
+**Send to PrintBench**. MakerWorld and Thingiverse imports use the connections
+saved in PrintBench.
+
+You can send several models one after another without waiting. Open the clipper on
+any page to see **Recent imports**, the last ten models sent from this browser:
+
+- **Queued** and **Importing…** update while the clipper is open.
+- **Imported** models have an **Open model** button that takes you to the model in
+  PrintBench.
+- Failed imports say what went wrong. Fix the cause, then select **Send again**.
+
+The list belongs to this browser, so it leaves out links imported from **Upload**.
+Sending a model to the same library again moves it to the top. **Disconnect** in the
+extension settings clears the list.
 
 Connection tokens expire after 90 days. Generate a new token to reconnect when
 one expires or after restoring a portable backup. To invalidate a token, select
 **Revoke** in PrintBench account settings. The extension sends the model URL,
-selected library and token to your PrintBench server and stores the token in your
-browser profile.
+selected library and token to your PrintBench server. It stores the token, and the
+links and page titles of your recent imports, in your browser profile. Page titles are
+never sent.
 
 ## Connecting your accounts
 
@@ -69,13 +86,19 @@ Public metadata is available without a session; **resolving download links requi
 
 PrintBench uses only the App Token, not the Client ID or Secret, and performs no OAuth login. **Remove API token** disconnects your own account.
 
+If PrintBench reports that Thingiverse blocked the import with a browser check, try again later. You can also open the model on Thingiverse, download its files in your browser, and [upload them to PrintBench](/guide/uploading).
+
 ### Printables
 
-Public free models need no cookie or token. Paid or private content isn't supported.
+PrintBench can't import from Printables. Printables only lets a web browser download files, after a check that PrintBench can't complete, and this applies to public, free models too.
+
+Open the model on Printables, download its files in your browser, and [upload them to PrintBench](/guide/uploading). You can add the Printables page as a link on the model afterwards.
+
+Versions up to v0.17.0 accept a Printables link, but the import fails with a message about checking access. Models you imported from Printables earlier keep their files, details and source link.
 
 ## Limits and caveats
 
-- **Unofficial APIs.** MakerWorld imports use Bambu Cloud endpoints, and Printables uses its public website GraphQL endpoint. Neither is a documented stable contract and either may need maintenance if the provider changes. Thingiverse uses its documented authenticated API.
+- **Unofficial APIs.** MakerWorld imports use Bambu Cloud endpoints. They are not a documented stable contract and may need maintenance if the provider changes. Thingiverse uses its documented authenticated API.
 - **File limits.** Model downloads are capped at 512 MiB per file, with at most 20 supported files per import. Optional remote artwork is capped at 16 MiB and 16 megapixels; embedded artwork at 4 MiB. Raster previews keep source resolution up to 2048 px without enlarging smaller images.
 - **Network safety.** Requests go only to each provider's API and known download/image hosts, over HTTPS to public addresses, with redirects rejected. Credentials are never forwarded to CDN hosts.
 - **Controlled errors.** Session expiry, refused access, rate limits, unsupported responses and storage or scan failures are reported as clear errors. Removing a credential, or changing permissions, takes effect before a queued import starts.

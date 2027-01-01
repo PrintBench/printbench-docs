@@ -15,6 +15,17 @@ It is offered in two places:
 
 Supported slicers: **Bambu Studio**, **Creality Print**, **OrcaSlicer**, **Snapmaker Orca**, **PrusaSlicer**, **Cura** and **Lychee**. Each registers a URL scheme with your operating system, so the link opens the desktop app.
 
+### Choose which slicers you see
+
+The menu lists every supported slicer until you say which ones you use. Open **Account settings → Slicers**, or select **Choose which slicers to show** at the foot of the menu. Tick your slicers and select **Save slicers**. The menu then offers only those.
+
+![The Slicers section of Account settings, with two slicers ticked](/images/guide/choose-slicers.png)
+
+- The choice is **yours alone**. It doesn't change what anyone else sees.
+- Every supported slicer stays listed in Account settings, so you can change your mind at any time.
+- To go back to seeing them all, untick everything and save.
+- Slicers added in a later release appear in Account settings. If you've made a choice, tick the new one there to add it to your menu.
+
 ### Everything is delivered as 3MF
 
 Bambu Studio's URL handler refuses any extension but `.3mf`, and checks _before_ downloading. A link to an STL fails without a request ever reaching the server. So meshes are **repackaged as 3MF** on the way out, which every other slicer reads too.
@@ -29,7 +40,7 @@ A desktop slicer fetches the link as a separate application, with none of your b
 
 ## Send to a printer
 
-**Send** appears on **sliced** files, `gcode`, `bgcode`, `sl1`, `ctb` and `3mf`, once an admin has added a printer. Choose the printer; PrintBench uploads the file, with an optional **start on arrival**.
+**Send** appears on **sliced** files, `gcode`, `bgcode`, `sl1`, `ctb` and `3mf`, once an admin has added a printer with an address. Choose the printer; PrintBench uploads the file, with an optional **start on arrival**.
 
 Supported printer software:
 
@@ -39,7 +50,7 @@ Supported printer software:
 | **Moonraker** | Klipper with Fluidd or Mainsail. |
 | **PrusaLink** | Prusa MK4, XL, Mini.             |
 
-Admins add and test printers under **Manage → Printers**. See [Printers](/admin/printers). Sending needs the **member** role.
+Printers that are listed without an address aren't offered here. Admins add and test printers under **Manage → Printers**. See [Printers](/admin/printers). Sending needs the **member** role.
 
 ### Bambu printers
 
@@ -58,13 +69,21 @@ Once an admin has [connected Bambu Cloud](/admin/printers#bambu-cloud-status) (b
 | **Sign-in required**                                                        | An admin needs to reconnect the Bambu account.                                                                               |
 | **Status unavailable**                                                      | PrintBench couldn't get the status just now, or the printer reported a state it doesn't recognise.                           |
 
+A Bambu printer keeps reporting **Finished** until its next print starts or it's switched off. About half an hour after a print finishes, PrintBench checks the printer again and shows **Idle** if nothing new has started. **Failed** stays until the printer reports something else.
+
+### Temperatures
+
+While a printer is online, two more cards sit beside its status: **Nozzle** and **Bed**. Each shows the current temperature and the target the printer is heating to, or **Heater off** when there is no target. They update with the status.
+
+The temperature cards are hidden while the printer is offline, its status is stale, or PrintBench can't get the status, so an old reading is never shown as a current one.
+
 This is a view only: you can't pause, stop or start a print from PrintBench.
 
 ### Camera pictures
 
-If an admin has linked a [Blink camera](/admin/cameras) (beta) to the printer, its card also shows the camera's latest picture while a job is running, and after it finishes. Select the picture to open it full size.
+If an admin has linked a [Blink camera](/admin/cameras) (beta) to the printer, its card also shows the camera's latest picture while a job is running, and after it finishes until the card goes back to **Idle**. Select the picture to open it full size.
 
-![A printer status card with a camera picture of the print in progress](/images/guide/dashboard-camera.png)
+![A printer status card with a camera picture of the print in progress, beside its nozzle and bed temperatures](/images/guide/dashboard-camera.png)
 
 The camera takes pictures on its own while the printer prints. **Take one now** asks for a fresh one, which appears within a few seconds. It's unavailable for a minute after the last picture, so a camera on batteries isn't woken over and over.
 

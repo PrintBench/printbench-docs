@@ -1,14 +1,41 @@
 # Printers
 
-Connect your network printers under **Manage → Printers** (admin only) so members can **Send** sliced files straight to them. See [Slicers & Printers](/guide/slicers-and-printers) for the user side.
+List every printer you own under **Manage → Printers** (admin only). The [print queue](/guide/print-queue) can then say which one a request is on, and [print history](/guide/print-history) can say where each print was made. For Bambu Lab printers, PrintBench also says [what maintenance is due](/guide/maintenance).
 
-![The Printers page with a Bambu account connected and one Bambu printer shown on the Dashboard, the Blink cameras card, and the network printers below](/images/admin/printers.png)
+A printer only needs a name. Connecting one is optional:
+
+| Printer                                                 | What PrintBench can do with it                                              |
+| ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **Any printer**                                         | Assign queue requests to it and log prints on it.                           |
+| **With an address**                                     | Also [send it sliced files](/guide/slicers-and-printers#send-to-a-printer). |
+| **Followed through [Bambu Cloud](#bambu-cloud-status)** | Also show its current job on the Dashboard.                                 |
+
+![The Printers page: a list of printers with their makes and models, some connected and some not](/images/admin/printers.png)
 
 You don't need to add anything here to use **Open in…**. That works with any slicer and any printer.
 
-The same page can also show what your Bambu printers are doing: see [Bambu Cloud status](#bambu-cloud-status). A [Blink camera](/admin/cameras) can add a picture of each one.
+## Adding a printer
 
-## Supported printer software
+![The Add a printer form, set to add six P1S printers](/images/admin/printers-add.png)
+
+1. Press **Add a printer**.
+2. Choose the **Manufacturer**, then the **Model**.
+3. Check the **Name**. It is filled in from the model, and you can type your own, such as _Workshop MK4_.
+4. Press **Add printer**.
+
+If yours isn't there, choose **Not in this list…** and type the manufacturer or model. Both can also be left as **Not recorded**. The names come from the [Open 3D Printer Database](https://github.com/swordlab/open-3d-printer-database) and are updated with PrintBench releases.
+
+Two printers can't share a name. Capital letters don't count as a difference.
+
+### Adding several at once
+
+Set the quantity to add up to 50 of the same model. They are numbered, for example _P1S 1_ to _P1S 6_, carrying on past any numbers already used. Rename them whenever you like. Printers added this way start without a connection; edit one to give it an address.
+
+## Connecting a printer
+
+![Editing a printer, with its network connection turned on](/images/admin/printers-connect.png)
+
+An address lets members **Send** files to the printer. It needs one of these:
 
 | Type                                        | Notes                                                 |
 | ------------------------------------------- | ----------------------------------------------------- |
@@ -16,17 +43,17 @@ The same page can also show what your Bambu printers are doing: see [Bambu Cloud
 | **Moonraker** (Klipper / Fluidd / Mainsail) | Usually needs no key on a trusted LAN.                |
 | **PrusaLink** (Prusa MK4, XL, Mini)         | The key is on the printer under _Settings → Network_. |
 
-## Adding a printer
-
-![The Add printer form](/images/admin/printers-add.png)
-
-1. Press **Add a printer** and give it a **Name**.
+1. While adding or editing the printer, tick **Send files to it over the network**.
 2. Choose the **Type**.
 3. Enter the **Address**, including the scheme, e.g. `http://octopi.local` or `http://192.168.1.42`.
 4. Enter the **API key**, if the printer needs one.
-5. **Test the connection** from the printer's row.
+5. Save, then press **Test** on the printer's row.
 
 Whether a print starts as soon as the file arrives is chosen each time you **Send** one.
+
+To disconnect a printer, untick **Send files to it over the network** and save. It stays in the list, and its stored key is deleted.
+
+For a Bambu printer, see [Bambu Cloud status](#bambu-cloud-status). A [Blink camera](/admin/cameras) can add a picture of it.
 
 ### The connection test tells you what's wrong
 
@@ -37,7 +64,7 @@ It reports the actual problem rather than a generic failure, for example:
 
 ## Where Send appears
 
-**Send** is offered on sliced files, `gcode`, `bgcode`, `sl1`, `ctb`, `3mf`, once at least one printer exists, to members and admins.
+**Send** is offered on sliced files, `gcode`, `bgcode`, `sl1`, `ctb`, `3mf`, once at least one printer has an address, to members and admins. Only printers with an address are offered.
 
 ## Credentials
 
@@ -45,7 +72,13 @@ API keys are encrypted at rest with AES-256-GCM, keyed from `BETTER_AUTH_SECRET`
 
 ## Editing and removing
 
-Use the edit and remove controls on a printer's row. Removing a printer doesn't affect any files or print history.
+Use the edit and remove controls on a printer's row. Each row also counts the printer's open requests and logged prints. Select the prints to see them in [print history](/guide/print-history).
+
+- **Renaming** a printer changes its name everywhere, including on past prints and queue requests.
+- **Removing** one leaves its name on them. No files or prints are deleted.
+- A printer followed through Bambu Cloud can't be removed until you untick it under **Show on Dashboard**.
+
+Prints logged before a printer was added are matched to it by name, so _Garage Ender_ picks up the prints already logged on _garage ender_.
 
 ## Network reachability
 
@@ -57,7 +90,7 @@ The **web** process talks to the printer, so the printer must be reachable _from
 Bambu Cloud status is opt-in and relies on Bambu endpoints that aren't a documented, stable contract, so a change at Bambu's end can stop it working. It has been verified on an **A1 mini**. Other models haven't been tested.
 :::
 
-PrintBench can follow your Bambu printers through your Bambu account and show the current job, progress and time remaining on the [Dashboard](/guide/slicers-and-printers#following-a-bambu-print). The printer stays connected to Bambu Cloud, so it can be on a different network from PrintBench.
+PrintBench can follow your Bambu printers through your Bambu account and show the current job, progress, time remaining and nozzle and bed temperatures on the [Dashboard](/guide/slicers-and-printers#following-a-bambu-print). The printer stays connected to Bambu Cloud, so it can be on a different network from PrintBench.
 
 It is **monitoring only**. PrintBench never sends a print or control command; the one thing it asks of a printer is to report its current status. Keep using Bambu Studio to send and control jobs.
 
@@ -74,15 +107,25 @@ It is **monitoring only**. PrintBench never sends a print or control command; th
 3. If Bambu asks, enter the six-digit code from your email or authenticator app and **Verify code**.
 4. Under **Show on Dashboard**, tick the printers to display. None are selected to begin with.
 
+![The Bambu Cloud card, with one printer shown on the Dashboard](/images/admin/printers-bambu.png)
+
 Status normally appears within a minute. It can take about five if PrintBench has to wait before asking the printer again.
 
 To show a picture of the printer beside its job, link a [Blink camera](/admin/cameras) to it.
 
 PrintBench keeps one Bambu account for the whole instance. This connection is separate from the [MakerWorld sign-in](/guide/imports#makerworld) under Account settings: connecting or disconnecting one doesn't change the other.
 
+### In your printer list
+
+Each printer you tick joins the list at the top of the page, so requests and prints can be recorded against it. If exactly one printer there already has the same name, PrintBench uses that one.
+
+If you had added it yourself under a different name, you'll see it twice. Edit the one you want to keep, choose the other under **Same printer as**, and press **Combine**. Requests and prints move across.
+
+Unticking a printer, or disconnecting the account, stops the status but leaves the printer in your list. Renaming it here changes the name on the Dashboard too. It doesn't change the name in Bambu's own apps.
+
 ### Who can see it
 
-Members and admins see the selected printers' names and models, and their current jobs, including job names, progress and time remaining. Viewers don't, and nor does anyone on a public demo instance. Only admins can connect the account or choose printers.
+Members and admins see the selected printers' names and models, their current jobs, including job names, progress and time remaining, and their nozzle and bed temperatures. Viewers don't, and nor does anyone on a public demo instance. Only admins can connect the account or choose printers.
 
 ### What's stored
 

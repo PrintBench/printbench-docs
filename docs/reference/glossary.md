@@ -36,9 +36,9 @@
 
 **Pre-supported**. A mesh whose filename or folder indicates built-in print supports.
 
-**Print host**. A network printer (OctoPrint, Moonraker or PrusaLink) that sliced files can be sent to.
+**Printer**. A machine in [your list](/admin/printers). It needs only a name. One with an address (OctoPrint, Moonraker or PrusaLink) can also be sent sliced files.
 
-**Print request**. An entry in the print queue.
+**Print request**. An entry in the print queue, with its own reference such as `PB-001`.
 
 **Prune**. See _archive sweep_.
 

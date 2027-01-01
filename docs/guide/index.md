@@ -19,14 +19,15 @@ Not sure what a screen is for? Start with [A Tour of PrintBench](/getting-starte
 ## Getting files in
 
 - [Uploading](/guide/uploading): resumable uploads, folder drops and ZIP packs.
-- [Importing from Model Sites](/guide/imports): paste a MakerWorld, Printables or Thingiverse link.
+- [Importing from Model Sites](/guide/imports): paste a MakerWorld or Thingiverse link.
 
 ## Printing
 
 - [Filament Library](/guide/filaments): manage spools, remaining weight and print consumption, and add spools from the built-in filament catalogue.
 
-- [Print Queue](/guide/print-queue): requests for things to print, one per line.
+- [Print Queue](/guide/print-queue): requests for things to print, who asked, and which printer they are on.
 - [Print History](/guide/print-history): log what you printed, on what, and how it went.
+- [Printer Maintenance](/guide/maintenance): what upkeep each printer is due, and how to do it.
 - [Slicers & Printers](/guide/slicers-and-printers): **Open in…** your slicer and **Send** sliced files to a printer.
 
 ## Sharing and your account

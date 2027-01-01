@@ -28,7 +28,9 @@ Choose **Add spool**. To start from the catalogue, type in **Find in catalogue**
 
 You can still select an existing filament, or enter its details by hand in the same form. Nominal and starting weights default to 1,000 g; enter the actual remaining weight for a partially used roll. Empty spool weight is optional and helps when weighing later.
 
-Search by product, brand, material, colour or spool label. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. Use **Review empty spools** on the dashboard to open the filtered list. Each spool defaults to a low-stock threshold of 100 g, which you can change.
+A filament with no active spool still has a card in the list, marked **No spools yet** or **No active spools**. This happens when you save a filament without a spool in Pocket or through the API, or archive its last spool. Choose **Add spool** on the card to add a roll of it, **Edit** to change its details, or **Archive** to hide it. To bring it back, set the stock filter to **Archived** and choose **Restore**.
+
+Search by product, brand, material, colour or spool label. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. The location, low stock and empty filters show spools only. Use **Review empty spools** on the dashboard to open the filtered list. Each spool defaults to a low-stock threshold of 100 g, which you can change.
 
 Open a spool to edit its details, duplicate it for a new roll, or archive it. Duplication asks for the new roll's starting weight. Editing filament specifications updates all its spools, while historical print details remain as recorded. Archiving a filament also hides its spools from active inventory; restoring it respects each spool's own archive state.
 

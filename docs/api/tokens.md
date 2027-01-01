@@ -4,7 +4,9 @@ A token lets a script or app act as you. It carries **scopes**, the kinds of thi
 
 ## Making a token
 
-Open **Account settings → API tokens**:
+Open **Manage → API** in the sidebar and choose **New token**. Every role has this page, viewers included.
+
+![The New token form](/images/guide/api-token-new.png)
 
 1. **Name it** after what will use it, such as _Home Assistant_ or _Print farm dashboard_. The name is how you will recognise it later.
 2. **Choose when it expires**: 30 days, 90 days or 1 year. _Never_ is offered only if an admin allows it. Choices longer than the instance's limit are hidden.
@@ -20,31 +22,31 @@ Building an app that others will connect? See [Connecting an App](/api/apps).
 
 ## Scopes
 
-| Scope              | Lets a token…                                                                | Least role |
-| ------------------ | ---------------------------------------------------------------------------- | ---------- |
-| `library:read`     | List libraries and their scan status.                                        | Viewer     |
-| `library:write`    | Create, change and remove libraries.                                         | Admin      |
-| `library:scan`     | Start library scans.                                                         | Member     |
-| `model:read`       | Browse and download models, and read creators, collections, tags and search. | Viewer     |
-| `model:write`      | Edit models, tags, collections and creators.                                 | Member     |
-| `model:delete`     | Remove models.                                                               | Member     |
-| `model:upload`     | Upload files and import models from links.                                   | Member     |
-| `like:write`       | Like and unlike models.                                                      | Viewer     |
-| `queue:read`       | Read the print queue.                                                        | Viewer     |
-| `queue:write`      | Add to the print queue, and work through it if your role allows.             | Viewer     |
-| `print:read`       | Read print history.                                                          | Viewer     |
-| `print:write`      | Log, edit and delete prints.                                                 | Member     |
-| `filament:read`    | Read filaments and spools.                                                   | Viewer     |
-| `filament:write`   | Add, change and archive filaments and spools.                                | Member     |
-| `printer:read`     | List printers. Never their addresses or credentials.                         | Viewer     |
-| `printer:send`     | Send files to printers.                                                      | Member     |
-| `health:read`      | Read library health problems.                                                | Member     |
-| `health:write`     | Ignore and resolve library health problems.                                  | Member     |
-| `user:read`        | List accounts.                                                               | Admin      |
-| `settings:read`    | Read system settings.                                                        | Admin      |
-| `settings:write`   | Change system settings.                                                      | Admin      |
-| `diagnostics:read` | Read the audit trail, logs and the debug report.                             | Admin      |
-| `webhook:manage`   | Manage webhooks.                                                             | Admin      |
+| Scope              | Lets a token…                                                                                          | Least role |
+| ------------------ | ------------------------------------------------------------------------------------------------------ | ---------- |
+| `library:read`     | List libraries and their scan status.                                                                  | Viewer     |
+| `library:write`    | Create, change and remove libraries.                                                                   | Admin      |
+| `library:scan`     | Start library scans.                                                                                   | Member     |
+| `model:read`       | Browse and download models, and read creators, collections, tags and search.                           | Viewer     |
+| `model:write`      | Edit models, tags, collections and creators.                                                           | Member     |
+| `model:delete`     | Remove models.                                                                                         | Member     |
+| `model:upload`     | Upload files and import models from links.                                                             | Member     |
+| `like:write`       | Like and unlike models.                                                                                | Viewer     |
+| `queue:read`       | Read the print queue.                                                                                  | Viewer     |
+| `queue:write`      | Add to the print queue, and work through it if your role allows.                                       | Viewer     |
+| `print:read`       | Read print history and attached photos.                                                                | Viewer     |
+| `print:write`      | Log, edit and delete prints, upload print photos and record printer maintenance.                       | Member     |
+| `filament:read`    | Read filaments and spools.                                                                             | Viewer     |
+| `filament:write`   | Add, change and archive filaments and spools.                                                          | Member     |
+| `printer:read`     | List printers and, from member up, the maintenance they are due. Never their addresses or credentials. | Viewer     |
+| `printer:send`     | Send files to printers.                                                                                | Member     |
+| `health:read`      | Read library health problems.                                                                          | Member     |
+| `health:write`     | Ignore and resolve library health problems.                                                            | Member     |
+| `user:read`        | List accounts.                                                                                         | Admin      |
+| `settings:read`    | Read system settings.                                                                                  | Admin      |
+| `settings:write`   | Change system settings.                                                                                | Admin      |
+| `diagnostics:read` | Read the audit trail, logs and the debug report.                                                       | Admin      |
+| `webhook:manage`   | Manage webhooks.                                                                                       | Admin      |
 
 A scope is only offered to roles that can use it. Within a scope your role still decides: with `queue:write`, a viewer can ask for prints and change or cancel their own requests, while starting or finishing a print needs a member. See [Roles & Permissions](/reference/roles).
 
@@ -53,13 +55,13 @@ A scope is only offered to roles that can use it. Within a scope your role still
 ## Expiry and revoking
 
 - A token stops working when it expires or when it is revoked: at once, with no grace period. A call with it is answered `401` with the code `token_expired` or `token_revoked`.
-- Revoke your own tokens in **Account settings → API tokens**, or with `DELETE /api/v1/me/tokens/{id}`.
+- Revoke your own tokens in **Manage → API**, or with `DELETE /api/v1/me/tokens/{id}`.
 - Each token shows when it was last used, so a token nothing uses any more is easy to spot.
 - If your account is suspended, your tokens stop working until it is restored.
 
 ## For admins
 
-**Manage → API** lists every live token on the instance, with its owner, scopes and last use. It flags tokens the current policy would not allow, such as one that never expires after non-expiring tokens were turned off, and an admin can revoke any of them. Revoking is recorded in the audit trail.
+For an admin, **Manage → API** also lists everyone else's live tokens under **Other people's tokens**, with their owner, scopes and last use. Everyone else sees only their own. It flags tokens the current policy would not allow, such as one that never expires after non-expiring tokens were turned off, and an admin can revoke any of them. Revoking is recorded in the audit trail.
 
 The policy is in **Manage → System settings → API**:
 

@@ -11,7 +11,7 @@ The sidebar is the map of the app. What you see depends on your [role](/referenc
 | **Dashboard**   | Everyone           | Waiting-to-print requests, recently added models and latest prints. Members and admins also see any [monitored Bambu printers](/guide/slicers-and-printers#following-a-bambu-print), with a [camera picture](/guide/slicers-and-printers#camera-pictures) if one is linked. |
 | **Search**      | Everyone           | Full-text search with filters. See [Search & Filters](/guide/search).                                                                                                                                                                                                       |
 | **Models**      | Everyone           | Every model in the library, as a grid.                                                                                                                                                                                                                                      |
-| **Print queue** | Everyone           | Things people have asked you to print, with a pill counting those still to print. See [Print Queue](/guide/print-queue).                                                                                                                                                    |
+| **Print queue** | Everyone           | Things people have asked you to print, each with a reference, a status and a printer. A pill counts those still to print. See [Print Queue](/guide/print-queue).                                                                                                            |
 | **Upload**      | Members and admins | Drag in files, or import from a model site. See [Uploading](/guide/uploading).                                                                                                                                                                                              |
 
 ### Browse
@@ -29,19 +29,22 @@ See [Tags, Creators & Collections](/guide/organising).
 
 ### Manage
 
-Only admins see this section.
+Admins see the whole section. Members see **Maintenance**, **People** and **API**. Viewers see **API**.
 
-| Item                | What it is                                                                                                                                            |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Libraries**       | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries).                                                          |
-| **Storage**         | S3 connections shared by libraries. See [Storage](/admin/storage).                                                                                    |
-| **Printers**        | Connect OctoPrint, Moonraker or PrusaLink, Bambu Cloud status, or Blink cameras. See [Printers](/admin/printers) and [Blink Cameras](/admin/cameras). |
-| **Diagnostics**     | Library health, the audit trail, application logs and debug info. See [Library Health](/admin/health).                                                |
-| **Users**           | Invitations, roles, password resets. See [Users & Roles](/admin/users).                                                                               |
-| **API**             | Every API token on the instance. See [Tokens & Scopes](/api/tokens#for-admins).                                                                       |
-| **Webhooks**        | Send events to other services. See [Webhooks](/api/webhooks).                                                                                         |
-| **Backup**          | Download, schedule and restore backups. See [Backups & Restore](/deploy/backups).                                                                     |
-| **System settings** | Instance-wide options. See [Instance Settings](/admin/settings).                                                                                      |
+| Item                | What it is                                                                                                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Libraries**       | Add libraries, scan, schedule and restore removed models. See [Libraries](/admin/libraries).                                                                                                |
+| **Storage**         | S3 connections shared by libraries. See [Storage](/admin/storage).                                                                                                                          |
+| **Printers**        | List the printers you own. Optionally connect OctoPrint, Moonraker or PrusaLink, Bambu Cloud status, or Blink cameras. See [Printers](/admin/printers) and [Blink Cameras](/admin/cameras). |
+| **Maintenance**     | What upkeep each printer is due, and how to do it. See [Printer Maintenance](/guide/maintenance).                                                                                           |
+| **Diagnostics**     | Library health, the audit trail, application logs and debug info. See [Library Health](/admin/health).                                                                                      |
+| **People**          | Everyone who asks for prints. See [Managing people](/guide/print-queue#managing-people).                                                                                                    |
+| **Shopify orders**  | Put a Shopify shop's orders in the print queue (beta). See [Shopify Orders](/admin/shopify).                                                                                                |
+| **Users**           | Invitations, roles, password resets. See [Users & Roles](/admin/users).                                                                                                                     |
+| **API**             | Make and revoke your API tokens. Admins can also see and revoke other users' tokens. See [Tokens & Scopes](/api/tokens).                                                                    |
+| **Webhooks**        | Send events to other services. See [Webhooks](/api/webhooks).                                                                                                                               |
+| **Backup**          | Download, schedule and restore backups. See [Backups & Restore](/deploy/backups).                                                                                                           |
+| **System settings** | Instance-wide options. See [Instance Settings](/admin/settings).                                                                                                                            |
 
 ## The account menu
 
@@ -59,6 +62,8 @@ The dashboard is a quick look at what's going on:
 
 ![The dashboard with waiting requests, recently added models and latest prints](/images/guide/dashboard-full.png)
 
+- **Maintenance due**: how many [printer maintenance](/guide/maintenance) tasks are due, for members and admins.
+- **Printer status**: members and admins can see job progress and [live nozzle and bed temperatures](/guide/slicers-and-printers#temperatures) for online Bambu printers they follow.
 - **Waiting to print**: open [print queue](/guide/print-queue) requests.
 - **Recently added**: the newest models.
 - **Latest prints**: the most recent [print history](/guide/print-history) entries.

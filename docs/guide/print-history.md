@@ -4,6 +4,10 @@ Print history is the record of what you've printed: which model, on which printe
 
 Logging prints needs the **member** role. Everyone can read the history.
 
+## Adding photos in Pocket
+
+In **Prints**, open the saved print and select **Print photos**. Choose a photo, review it and tap **Upload to this print**. Pocket uses the existing connection, so there is no separate web sign-in. You need `print:read` to view photos and `print:write` to add one. Photos also appear on the model’s page.
+
 ## Logging a print
 
 On any model page, open **Print history** and add an entry. Every field is optional except what you want to remember.
@@ -14,8 +18,8 @@ On any model page, open **Print history** and add an entry. Every field is optio
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Outcome**                             | Success, failed, partial, or _Still printing_.                                                        |
 | **File printed**                        | Pick which file. For a `.gcode` file, this **fills the settings in** for you by reading its metadata. |
-| **Printer**                             | e.g. _Bambu P1S_.                                                                                     |
-| **Material**                            | e.g. _PLA_.                                                                                           |
+| **Printer**                             | Choose one of [your printers](/admin/printers) or a name used before, or type any other name.         |
+| **Material**                            | Choose one you have printed with or have in [Filaments](/guide/filaments), or type any other.         |
 | **Filament colour**                     | Optional colour swatch (hex).                                                                         |
 | **Layer height / Nozzle / Nozzle type** | Millimetres, and the nozzle kind.                                                                     |
 | **Started / Finished**                  | Leave _Finished_ blank while it runs.                                                                 |
@@ -23,6 +27,8 @@ On any model page, open **Print history** and add an entry. Every field is optio
 | **Filament used**                       | Grams.                                                                                                |
 | **Rating**                              | 1–5 stars.                                                                                            |
 | **Notes**                               | Anything worth knowing next time, _Brim helped with warping_.                                         |
+
+**Printer** and **Material** start with the ones you’ve used most. If you haven’t used any yet and there’s only one suggestion, the form fills it in. Select either field to see the available choices.
 
 Two collapsible groups hold the detail:
 
@@ -60,6 +66,8 @@ Pictures that nobody attaches to a print are deleted after 14 days, unless an ad
 | **Failures**       | Failed and partial prints. |
 | **Still printing** | Prints in progress.        |
 
+To see one printer's prints, select its count of logged prints on the [Printers](/admin/printers) page (admin only).
+
 Search also has a **Never printed** facet, to find models you own but haven't tried. See [Search & Filters](/guide/search).
 
 ## Success rates
@@ -72,7 +80,7 @@ A print entry has its own **notes** field, for the settings and observations tha
 
 ## From the print queue
 
-Marking a **linked** [print queue](/guide/print-queue) request as _printed_ records an entry in the history automatically, so a model printed off the back of a request doesn't go on reporting "never printed". Reopening the request withdraws that entry again, unless somebody has since rated or weighed it, in which case it has been adopted as a real record and is left alone. A request with no model linked logs nothing.
+Marking a **linked** [print queue](/guide/print-queue) request as _printed_ records an entry in the history automatically, so a model printed off the back of a request doesn't go on reporting "never printed". Marking it _failed_ records a failed print. Moving the request back to _pending_ withdraws the entry again, unless somebody has since rated or weighed it, in which case it has been adopted as a real record and is left alone. Moving it to _re-print_ keeps the entry. A request with no model linked logs nothing.
 
 ## Using inventory spools
 

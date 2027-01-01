@@ -27,7 +27,7 @@ Then fetch `/api/v1/openapi.json`. It needs no token, so it tells you whether a 
 
 Say exactly what to choose, using the scope names they will see. For example:
 
-> In PrintBench, open **Account settings → API tokens** and choose **New token**. Name it _Spool Tracker_, tick `filament:read` and `filament:write`, then paste the token here. It starts `pb_pat_`.
+> In PrintBench, open **Manage → API** and choose **New token**. Name it _Spool Tracker_, tick `filament:read` and `filament:write`, then paste the token here. It starts `pb_pat_`.
 
 Ask for the fewest scopes the app needs. If only some features need a scope, say which ones, so the person can leave it out. The full list is in [Scopes](/api/tokens#scopes).
 

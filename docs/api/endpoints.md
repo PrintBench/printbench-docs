@@ -92,25 +92,44 @@ A scope only lets a token try: the owner's role still decides (see [Tokens & Sco
 
 ## Queue
 
-| Method   | Path           | Scope         | What it does                                                 |
-| -------- | -------------- | ------------- | ------------------------------------------------------------ |
-| `GET`    | `/queue`       | `queue:read`  | List the print queue                                         |
-| `POST`   | `/queue`       | `queue:write` | Ask for something to be printed ¹                            |
-| `GET`    | `/queue/stats` | `queue:read`  | How many requests are in each state                          |
-| `GET`    | `/queue/{id}`  | `queue:read`  | Get a queue request                                          |
-| `PATCH`  | `/queue/{id}`  | `queue:write` | Change a queue request, move it along, or link it to a model |
-| `DELETE` | `/queue/{id}`  | `queue:write` | Remove a request from the queue                              |
+| Method   | Path                | Scope         | What it does                                                 |
+| -------- | ------------------- | ------------- | ------------------------------------------------------------ |
+| `GET`    | `/queue`            | `queue:read`  | List the print queue                                         |
+| `POST`   | `/queue`            | `queue:write` | Ask for something to be printed ¹                            |
+| `GET`    | `/queue/stats`      | `queue:read`  | How many requests are in each state                          |
+| `GET`    | `/queue/requesters` | `queue:read`  | List the people who have asked for prints                    |
+| `GET`    | `/queue/printers`   | `queue:read`  | List the printers a request can be assigned to               |
+| `GET`    | `/queue/{id}`       | `queue:read`  | Get a queue request                                          |
+| `PATCH`  | `/queue/{id}`       | `queue:write` | Change a queue request, move it along, or link it to a model |
+| `DELETE` | `/queue/{id}`       | `queue:write` | Remove a request from the queue                              |
 
 ## Prints
 
-| Method   | Path            | Scope         | What it does                           |
-| -------- | --------------- | ------------- | -------------------------------------- |
-| `GET`    | `/prints`       | `print:read`  | List print history                     |
-| `POST`   | `/prints`       | `print:write` | Log a print ¹                          |
-| `GET`    | `/prints/stats` | `print:read`  | Print totals, overall or for one model |
-| `GET`    | `/prints/{id}`  | `print:read`  | Get a logged print                     |
-| `PATCH`  | `/prints/{id}`  | `print:write` | Change a logged print                  |
-| `DELETE` | `/prints/{id}`  | `print:write` | Delete a logged print                  |
+| Method   | Path                            | Scope         | What it does                           |
+| -------- | ------------------------------- | ------------- | -------------------------------------- |
+| `GET`    | `/prints`                       | `print:read`  | List print history                     |
+| `POST`   | `/prints`                       | `print:write` | Log a print ¹                          |
+| `GET`    | `/prints/stats`                 | `print:read`  | Print totals, overall or for one model |
+| `GET`    | `/prints/{id}`                  | `print:read`  | Get a logged print                     |
+| `PATCH`  | `/prints/{id}`                  | `print:write` | Change a logged print                  |
+| `DELETE` | `/prints/{id}`                  | `print:write` | Delete a logged print                  |
+| `GET`    | `/prints/{id}/photos`           | `print:read`  | List this print’s photos               |
+| `POST`   | `/prints/{id}/photos`           | `print:write` | Add a photo to this print ¹            |
+| `GET`    | `/prints/{id}/photos/{photoId}` | `print:read`  | Download a photo as WebP               |
+
+### Print photos
+
+Send one JPEG, PNG or WebP file per request, up to 25 MiB. Use the print’s UUID. PrintBench determines the model from the saved print, removes image metadata and creates a display image and a thumbnail.
+
+```bash
+curl -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: image/jpeg" \
+  -H "Idempotency-Key: $UPLOAD_ID" \
+  --data-binary @print.jpg \
+  "https://printbench.example.com/api/v1/prints/$PRINT_ID/photos"
+```
+
+Choose a fresh `UPLOAD_ID` for each photo and reuse it when retrying the same upload. A successful upload returns `201`, the photo’s `id` and a `Location` header. Send the same bearer token with `print:read` to that location to view the image. Add `?variant=thumb` for the thumbnail. The list returns all photos attached to the print, newest first.
 
 ## Filaments
 
@@ -137,6 +156,16 @@ A scope only lets a token try: the owner's role still decides (see [Tokens & Sco
 | `GET`  | `/printers/{id}`        | `printer:read` | Get a printer                      |
 | `GET`  | `/printers/{id}/status` | `printer:send` | Ask a printer whether it is online |
 | `POST` | `/printers/{id}/jobs`   | `printer:send` | Send a sliced file to a printer ¹  |
+
+## Maintenance
+
+| Method   | Path                        | Scope          | What it does                                |
+| -------- | --------------------------- | -------------- | ------------------------------------------- |
+| `GET`    | `/maintenance`              | `printer:read` | List the maintenance each printer is due    |
+| `POST`   | `/maintenance/records`      | `print:write`  | Record maintenance as done ¹                |
+| `DELETE` | `/maintenance/records/{id}` | `print:write`  | Remove a maintenance record made by mistake |
+
+All three need the **member** role, like the [Maintenance](/guide/maintenance) page. With `printer:read`, a viewer can list printers but gets `403` here. Members can remove their own records, and admins anyone's: `lastDone.canUndo` says whether the caller may.
 
 ## Users
 

@@ -12,6 +12,10 @@ Every signed-in user can change their password under **Account settings → Pass
 - After a change, your **other sessions are signed out**.
 - Changing your password also invalidates any outstanding [reset link](/admin/password-recovery) for your account.
 
+## Your slicers
+
+**Account settings → Slicers** sets which slicers **Open in slicer** offers you. With none selected, it offers them all. See [Choose which slicers you see](/guide/slicers-and-printers#choose-which-slicers-you-see).
+
 ## Forgotten your password?
 
 There is no email delivery in PrintBench, so the _Forgot password?_ page can't send you a link. Ask an admin: they create a private, single-use reset link for you under **Users**. See [Password Recovery](/admin/password-recovery).
@@ -27,7 +31,7 @@ Credentials are per user, encrypted at rest and never shown again after saving. 
 
 ## API tokens
 
-**Account settings → API tokens** makes tokens that let scripts and other apps, such as Home Assistant or a print-farm dashboard, use PrintBench as you. Each token carries scopes that limit what it may do, and can never do more than your role allows. A token is shown once, when it is made; revoke one here when you stop using it. See [Tokens & Scopes](/api/tokens).
+**Manage → API** in the sidebar makes tokens that let scripts and other apps, such as Home Assistant or a print-farm dashboard, use PrintBench as you. Each token carries scopes that limit what it may do, and can never do more than your role allows. A token is shown once, when it is made. Select **Copy token** and look for the confirmation beside the button. If copying fails, select and copy the token manually. Revoke it there when you stop using it. See [Tokens & Scopes](/api/tokens).
 
 ## Help and documentation
 

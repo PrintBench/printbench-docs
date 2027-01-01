@@ -26,7 +26,7 @@ Domain logic lives in the framework-free packages so that both processes can imp
 | `policy`   | `can()` and the role/action table.                                               |
 | `storage`  | The storage interface, local and S3 adapters, file delivery, moves.              |
 | `sidecar`  | Reading and writing `.printbench.json` and package sidecars.                     |
-| `import`   | MakerWorld, Printables and Thingiverse providers and network guards.             |
+| `import`   | MakerWorld and Thingiverse providers and network guards.                         |
 | `services` | Models, browsing, lists, prints, print requests, share links, invites, printers. |
 | `health`   | Problem kinds and the detectors.                                                 |
 | `settings` | The instance settings service.                                                   |

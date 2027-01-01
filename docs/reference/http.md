@@ -29,16 +29,16 @@ These routes are the web app's internal plumbing and **not a stable API**: they 
 
 ## Pages worth knowing
 
-| Route                                                                                                                                                         | Purpose                                                               |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `/setup`                                                                                                                                                      | First-run admin creation. Closes permanently once any account exists. |
-| `/login`, `/forgot-password`, `/reset-password`                                                                                                               | Sign-in and recovery.                                                 |
-| `/invite/<token>`                                                                                                                                             | Accepting an invitation.                                              |
-| `/search`, `/models`, `/queue`, `/upload`, `/prints`                                                                                                          | Main app pages.                                                       |
-| `/creators`, `/collections`, `/tags`, `/lists`                                                                                                                | Browsing.                                                             |
-| `/settings`                                                                                                                                                   | Account settings.                                                     |
-| `/filaments`                                                                                                                                                  | Filament spools and catalogue.                                        |
-| `/admin/libraries`, `/admin/storage`, `/admin/printers`, `/admin/health`, `/admin/users`, `/admin/api`, `/admin/webhooks`, `/admin/backup`, `/admin/settings` | Administration.                                                       |
+| Route                                                                                                                                                                          | Purpose                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `/setup`                                                                                                                                                                       | First-run admin creation. Closes permanently once any account exists. |
+| `/login`, `/forgot-password`, `/reset-password`                                                                                                                                | Sign-in and recovery.                                                 |
+| `/invite/<token>`                                                                                                                                                              | Accepting an invitation.                                              |
+| `/search`, `/models`, `/queue`, `/upload`, `/prints`                                                                                                                           | Main app pages.                                                       |
+| `/creators`, `/collections`, `/tags`, `/lists`                                                                                                                                 | Browsing.                                                             |
+| `/settings`                                                                                                                                                                    | Account settings.                                                     |
+| `/filaments`                                                                                                                                                                   | Filament spools and catalogue.                                        |
+| `/admin/libraries`, `/admin/storage`, `/admin/printers`, `/admin/health`, `/admin/people`, `/admin/users`, `/admin/api`, `/admin/webhooks`, `/admin/backup`, `/admin/settings` | Administration.                                                       |
 
 ## nginx internals
 

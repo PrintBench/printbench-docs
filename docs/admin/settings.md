@@ -28,6 +28,12 @@ See [Safety Guards](/concepts/safety) and [Metadata & Sidecars](/concepts/sideca
 | **Track metadata problems**         | On      | Reports models with no licence, creator, tags or preview on the [health page](/admin/health). Turn it off if you don't curate that far. The important checks keep running either way. |
 | **Allow share links**               | Off     | Lets a signed-out visitor open a model that has been explicitly [shared](/guide/sharing). Off means the instance is entirely private, and turning it off closes every existing link.  |
 
+## Print queue
+
+| Setting              | Default | What it does                                                                                                                                                                        |
+| -------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reference prefix** | `PB`    | Starts the reference of every new [print request](/guide/print-queue#reference-numbers), as in `PB-001`. 1 to 8 letters or numbers. Requests that already have a reference keep it. |
+
 ## Updates
 
 | Setting                    | Default | What it does                                                                                                                                                                                                                                        |

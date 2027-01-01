@@ -40,12 +40,13 @@ Migrations are forward-only, so there is no automatic downgrade. To roll back to
 
 ## Notes on specific releases
 
-| Version                   | Watch for                                                                                 |
-| ------------------------- | ----------------------------------------------------------------------------------------- |
-| [0.5.1](/releases/v0.5.1) | `LIBRARY_READ_ONLY` replaces `LIBRARY_MODE`. Coolify compose fix.                         |
-| [0.5.0](/releases/v0.5.0) | Migrations `0012`–`0014` (embedded metadata state, source imports, provider credentials). |
-| [0.3.0](/releases/v0.3.0) | New 3MF size limits; opt-in writable libraries; memory diagnostics.                       |
-| [0.2.0](/releases/v0.2.0) | Migration `0011` adds `models.is_package`.                                                |
+| Version                     | Watch for                                                                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| [0.16.0](/releases/v0.16.0) | Migrations `0035`–`0039` backfill queue references, requester names and printer links. Back up PostgreSQL before upgrading. |
+| [0.5.1](/releases/v0.5.1)   | `LIBRARY_READ_ONLY` replaces `LIBRARY_MODE`. Coolify compose fix.                                                           |
+| [0.5.0](/releases/v0.5.0)   | Migrations `0012`–`0014` (embedded metadata state, source imports, provider credentials).                                   |
+| [0.3.0](/releases/v0.3.0)   | New 3MF size limits; opt-in writable libraries; memory diagnostics.                                                         |
+| [0.2.0](/releases/v0.2.0)   | Migration `0011` adds `models.is_package`.                                                                                  |
 
 ## Releases and images
 

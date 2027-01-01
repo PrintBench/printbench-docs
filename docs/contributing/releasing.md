@@ -5,6 +5,19 @@
 Pushing a version tag is the action that publishes a release. Merging to `main`
 does not publish anything. Prepare and finish one release at a time.
 
+## Release command
+
+Run `/printbench-release` in clients with skill slash commands or
+`$printbench-release` in Codex. The [release skill](https://github.com/PrintBench/printbench/blob/main/.agents/skills/printbench-release/SKILL.md)
+merges eligible `approved` PRs, skipping `do not merge` and `changes needed`,
+then prepares the release from everything new on `main`. It also works when
+you already merged the PRs. Append `already merged` to skip all merging or
+`audit only` for a read-only report.
+
+Stable releases include website news and a community draft for manual posting
+to Discord `#announcements`. The agent never logs into Discord or sends the post.
+Tagging requires separate authorization for the version and commit.
+
 ## Before tagging
 
 1. On `main`, update the root `package.json` version and the matching root
@@ -21,6 +34,8 @@ does not publish anything. Prepare and finish one release at a time.
    printed added/removed table into the PR, and mention the dataset version in
    the release note. `release:check` warns when the snapshot is over 30 days
    old; releasing with older data is allowed, for example when upstream is down.
+   `npm run printers:update` does the same for the printer catalogue
+   (`docs/printer-catalog.md`). It has no age check.
 4. Update the companion documentation for changed behaviour, including migrations,
    backup/restore guidance and environment-variable reference changes. The app
    repository owns release notes, contributor setup/checks, invariants, security
@@ -69,6 +84,8 @@ The tag must name the prepared commit. Do not move or reuse a published tag.
 4. **Sync both Docker Hub listings** after a stable release. Each listing uses
    the tagged README. The app's short description comes from the GitHub repository
    description, and the nginx listing uses the proxy image's description.
+5. **Refresh the Bruno collection** in parallel with the listing jobs after
+   stable publication. See [Bruno collection](#bruno-collection).
 
 Keep both images public in both registries for anonymous pulls. GHCR uses the
 repository's GitHub Actions token. Docker Hub uses the Actions secrets
@@ -115,6 +132,8 @@ See [Mozilla’s signing and distribution guide](https://extensionworkshop.com/d
 
 ## After publication
 
+- After a stable release, verify the public Bruno collection. See
+  [Bruno collection](#bruno-collection).
 - Check that the workflow completed, the GitHub body matches the authored notes,
   and prerelease status is correct.
 - Check both container architectures and record the published digests from the
@@ -128,6 +147,34 @@ oci://ghcr.io/printbench/printbench:<version> --repo PrintBench/printbench` and
   opens after a successful release with the screenshots that changed. If none
   appears, check that run: without the `DOCS_APP_CLIENT_ID` variable it captures
   and compares but opens nothing (see `docs/maintaining.md`, "Automation").
+
+## Bruno collection
+
+[printbench-bruno](https://github.com/PrintBench/printbench-bruno) is a public
+[Bruno](https://www.usebruno.com) collection for the REST API. `scripts/bruno.mts`
+generates it from `docs/api/openapi.json`, which comes from the route contracts
+in `packages/api/src/contracts`. Descriptions and example bodies (`bodyExample`)
+are changed there, not in the collection.
+
+The **Refresh the Bruno collection** job runs after the GitHub release is
+published and skips prereleases. It generates from the tagged commit, checks
+`info.version` against the tag and pushes changes to `printbench-bruno` on
+`main`, where Bruno users fetch them. It skips unchanged output and refuses to
+push if the tag is no longer the latest stable release.
+
+For setup or rotation, generate a dedicated Ed25519 SSH key pair without a
+passphrase. Add the public key as a deploy key with write access on
+`PrintBench/printbench-bruno` and store the private key as the
+`BRUNO_DEPLOY_KEY` Actions secret on `PrintBench/printbench`.
+
+Check the resulting commit against the release's API changes and confirm
+`info.version` in `opencollection.yml` on `main`. To reproduce the update
+manually, check out the latest published stable tag, run `npm ci` and
+`npm run api:bruno -- --out ../printbench-bruno` with a clean sibling checkout
+of the collection's current `main`. In that checkout, run `git add -A` and
+review `git diff --cached` before committing and pushing any changes. The
+generator replaces request folders, `opencollection.yml` and the example
+environment, preserving the README and licence.
 
 ## Recovering from a failed run
 
@@ -144,6 +191,10 @@ oci://ghcr.io/printbench/printbench:<version> --repo PrintBench/printbench` and
   already published. If the release is absent, rerun the failed job from the same
   tag before publishing any newer stable release. If the release exists, check
   that its notes and pinned `compose.yaml` asset match the tag.
+- **Bruno refresh failed:** the release is already public. Check the deploy key,
+  the OpenAPI version and any concurrent changes on the collection branch.
+  Rerun only the Bruno job while the tag is still the latest stable release.
+  Use the manual steps above if the tagged generator needs a correction.
 - **Docker Hub listing sync failed:** the images and GitHub release are already
   published. After correcting the listing credentials or permissions, rerun only
   the failed listing jobs while this is still the current stable release.
