@@ -37,6 +37,8 @@ Leave **Connection** on **Direct** if your server can reach Blink. If a hosted s
 3. Click **Copy command** and run it once in a terminal on the home computer. Keep the command private. It pairs one device and expires after 30 minutes.
 4. Wait for **Online**, then sign in to Blink on this page and enter the verification code as usual. Try **Take a test picture**.
 
+![The Add agent button after selecting PrintBench Agent for the Blink connection](/images/admin/printers-agent.png)
+
 The container starts automatically after a restart unless you stop it. It needs no inbound port, VPN or database credentials. Use a trusted home computer. It receives your Blink sign-in details and makes the Blink requests, including token refreshes and scheduled pictures. The server still stores the pictures and runs the schedule.
 
 **Offline** means PrintBench has stopped hearing from the container. Check that Docker is running and that the container can reach your HTTPS address without an interactive proxy login. Restart the existing container to reuse its volume. PrintBench won't fall back to direct requests. To switch back, choose **Reconnect → Direct** and sign in again.
