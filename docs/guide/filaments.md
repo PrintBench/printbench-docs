@@ -30,6 +30,8 @@ You can still select an existing filament, or enter its details by hand in the s
 
 If you weighed the roll with the spool attached, tick **Weight includes the spool** and enter the scale reading. Check the **Empty spool weight** from the catalogue or fill it in if missing. PrintBench subtracts it before saving. For example, a 986 g reading with a 193 g empty spool gives 793 g of filament. The nominal filament weight stays the same.
 
+![Adding a spool from a scale reading of 986 g with a 193 g empty spool](/images/guide/spool-weight.png)
+
 A filament with no active spool still has a card in the list, marked **No spools yet** or **No active spools**. This happens when you save a filament without a spool in Pocket or through the API, or archive its last spool. Choose **Add spool** on the card to add a roll of it, **Edit** to change its details, or **Archive** to hide it. To bring it back, set the stock filter to **Archived** and choose **Restore**.
 
 Search by product, brand, material, colour or spool label. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. The location, low stock and empty filters show spools only. Use **Review empty spools** on the dashboard to open the filtered list. Each spool defaults to a low-stock threshold of 100 g, which you can change.
