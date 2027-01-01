@@ -35,6 +35,8 @@ Collections group models however you like: a Kickstarter wave, a campaign, thing
 - **Many-to-many.** A model can be in as many collections as you like.
 - **Safe to delete.** Deleting a collection never touches the models or the collections inside it.
 
+For work with a due date, requests and filament of its own, use a [project](/guide/projects) instead.
+
 Members and admins can create and edit collections. Everyone can browse them.
 
 - **For a batch or model link**, use [Model details on the Upload page](/guide/uploading#model-details). Choose one or more collections or type a new name and select **Add**. Each model goes into all the collections you select.

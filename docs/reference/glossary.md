@@ -40,6 +40,8 @@
 
 **Print request**. An entry in the print queue, with its own reference such as `PB-001`.
 
+**Project**. A piece of work with a status and a due date, holding its models, requests, prints and planned filament. See [Projects](/guide/projects).
+
 **Prune**. See _archive sweep_.
 
 **Rasteriser**. PrintBench's own software renderer, used to make thumbnails without a GPU or native toolchain.

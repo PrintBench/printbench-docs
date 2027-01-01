@@ -28,6 +28,37 @@ PrintBench only takes still pictures. It doesn't show live video, record clips, 
 
 Blink may list PrintBench as a new phone signed in to your account. That's expected: PrintBench signs in the way the Blink app does. It keeps the same device identity whenever you reconnect, so Blink doesn't send a new code each time it refreshes the sign-in.
 
+## Using PrintBench Agent
+
+Leave **Connection** on **Direct** if your server can reach Blink. If a hosted server gets HTTP 406 before sign-in, try making the Blink requests from a computer at home. You need Docker on a machine that stays on and can reach your PrintBench HTTPS address and Blink.
+
+1. Open **Manage → Printers → Blink cameras** at the HTTPS address the home computer will use. If you already connected Blink, choose **Reconnect**.
+2. Choose **PrintBench Agent** under **Connection** and click **Add agent**.
+3. Click **Copy command** and run it once in a terminal on the home computer. Keep the command private. It pairs one device and expires after 30 minutes.
+4. Wait for **Online**, then sign in to Blink on this page and enter the verification code as usual. Try **Take a test picture**.
+
+![The Add agent button after selecting PrintBench Agent for the Blink connection](/images/admin/printers-agent.png)
+
+The container starts automatically after a restart unless you stop it. It needs no inbound port, VPN or database credentials. Use a trusted home computer. It receives your Blink sign-in details and makes the Blink requests, including token refreshes and scheduled pictures. The server still stores the pictures and runs the schedule.
+
+**Offline** means PrintBench has stopped hearing from the container. Check that Docker is running and that the container can reach your HTTPS address without an interactive proxy login. Restart the existing container to reuse its volume. PrintBench won't fall back to direct requests. To switch back, choose **Reconnect → Direct** and sign in again.
+
+One agent can be paired at a time. **Remove agent** revokes its access. If Blink was using it, reconnect to resume pictures. Your printer links and history stay in place. Remove the old `printbench-agent-…` container and its matching volume in Docker when you retire it. If you lose the volume, choose **Remove agent** before pairing a replacement. After losing the volume or restoring a backup, pair the agent again and reconnect Blink.
+
+Removing an agent stops it from collecting new requests. If the home computer was compromised, secure your Blink account too. Removing the agent cannot invalidate Blink tokens the computer already received.
+
+### Updating the agent
+
+The card shows the agent version and warns if it differs from PrintBench. After upgrading the server, update the home container too. In Docker, stop the old container, keep its named volume, and recreate it using the matching PrintBench image with the command `agent`. Keep the same `PRINTBENCH_URL` and mount the original volume at `/data`. Omit `PRINTBENCH_PAIR`. Check for **Online** and take a test picture. You can also remove the pairing and use **Add agent** again if you prefer a new command.
+
+For example, stop and remove the old container in Docker without deleting the volume. Replace the sample name, volume, URL and image below with your own. Keep the restart policy and 65-second stop timeout so the agent can finish sending a result during shutdown.
+
+```sh
+docker run -d --name printbench-agent-12345678 --restart unless-stopped --stop-timeout 65 -v printbench-agent-12345678:/data -e PRINTBENCH_URL=https://prints.example.com printbench-agent:local agent
+```
+
+For an unpublished source build, including Coolify builds from the repository, set `PRINTBENCH_AGENT_IMAGE` on the web service to the matching image available on the home computer. PrintBench only selects a published image automatically for release builds.
+
 ## Choosing cameras
 
 For each camera:
@@ -76,7 +107,7 @@ Members and admins see the camera picture beside each printer on the Dashboard, 
 
 ## What's stored
 
-Your password is passed to Blink to sign you in and isn't saved. PrintBench keeps the resulting sign-in tokens, encrypted, the device identity it signed in with, your Blink account number and region, each camera's name, model and power source, and the pictures it takes.
+PrintBench uses your password only to sign in. In agent mode, pending requests are encrypted in the database and removed when collected or expired. The agent volume holds its own connection credential and server address. Pairings and pending requests are excluded from PrintBench backups. PrintBench keeps the resulting sign-in tokens, encrypted, the device identity it signed in with, your Blink account number and region, each camera's name, model and power source, and the pictures it takes.
 
 ## Connection status
 
@@ -107,7 +138,7 @@ After eight sign-in attempts in five minutes, sign-in pauses for five minutes.
 | **Web**    | `rest-prod.immedia-semi.com` and `rest-<region>.immedia-semi.com`, HTTPS | Finding your account and listing cameras.   |
 | **Worker** | `api.oauth.blink.com` and `rest-<region>.immedia-semi.com`, HTTPS        | Refreshing the sign-in and taking pictures. |
 
-Nothing needs to be opened inbound. These connections are only made once an admin signs in.
+In direct mode the web and worker make these requests. In agent mode the home computer makes them and contacts your PrintBench server at `/api/agent` over HTTPS. No inbound ports are needed at home.
 
 ## Troubleshooting
 

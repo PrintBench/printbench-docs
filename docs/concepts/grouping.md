@@ -66,7 +66,7 @@ The app writes sidecars itself in writable libraries, but it **never writes one 
 
 ## Formats it recognises as models
 
-STL, 3MF, OBJ and PLY can be previewed. Other model formats. STEP, STP, IGES, AMF, glTF/GLB, COLLADA, FBX, OFF, VRML, X3D, OpenSCAD, Fusion 360, FreeCAD, Blender, DXF, count as model files for grouping but get no rendered preview. Sliced files (G-code, bgcode, Chitubox, Photon, SL1, GOO, Lychee) are stored with the model. See [Supported File Formats](/reference/file-formats).
+STL, 3MF, OBJ and PLY can be previewed. Other model formats. STEP, STP, IGES, AMF, glTF/GLB, COLLADA, FBX, OFF, VRML, X3D, OpenSCAD, SolidCraft (.sc), Fusion 360, FreeCAD, Blender, DXF, count as model files for grouping but get no rendered preview. Sliced files (G-code, bgcode, Chitubox, Photon, SL1, GOO, Lychee) are stored with the model. See [Supported File Formats](/reference/file-formats).
 
 ## Choosing the preview file
 

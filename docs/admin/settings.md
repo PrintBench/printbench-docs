@@ -34,6 +34,15 @@ See [Safety Guards](/concepts/safety) and [Metadata & Sidecars](/concepts/sideca
 | -------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Reference prefix** | `PB`    | Starts the reference of every new [print request](/guide/print-queue#reference-numbers), as in `PB-001`. 1 to 8 letters or numbers. Requests that already have a reference keep it. |
 
+## Print costs
+
+Used by the [cost estimate](/guide/print-history#estimating-cost) on a model's page. Members can change both for a single estimate.
+
+| Setting                       | Default | What it does                                                                                                                    |
+| ----------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Electricity price per kWh** | 0       | The price on your electricity bill, in the currency you use for spool prices. `0` leaves it unset.                              |
+| **Average printer power (W)** | 120     | What a printer draws on average over a whole print, not the maximum on its label. A plug-in energy meter gives the best figure. |
+
 ## Updates
 
 | Setting                    | Default | What it does                                                                                                                                                                                                                                        |

@@ -39,6 +39,7 @@ If a 3MF exported from a slicer contains an embedded plate render, PrintBench us
 | ❤️ **Like**            | Everyone | Adds the model to your private [Liked](/guide/organising#liked) list.                                                                              |
 | **Add to print queue** | Everyone | Raises a [print request](/guide/print-queue) linked to this model.                                                                                 |
 | **Collections**        | Members  | Add or remove the model from [collections](/guide/organising#collections).                                                                         |
+| **Projects**           | Members  | Add or remove the model from [projects](/guide/projects).                                                                                          |
 | **Share**              | Members  | Create or revoke a [share link](/guide/sharing). Only shown if sharing is enabled.                                                                 |
 | **Add files**          | Members  | Upload more files into this model. See [Several files, one model](#several-files-one-model).                                                       |
 | **Merge**              | Members  | Fold other models into this one. See [Merge models](#merge-models-that-are-already-here).                                                          |
@@ -70,7 +71,7 @@ Open the model you want to keep, choose **Merge**, then find and tick the others
 ![Choosing a model to merge into this one](/images/guide/merge-models.png)
 
 - **The main model keeps** its name, creator, licence, cover, address and share link.
-- **The others bring** their files, tags, collections, likes, links, [remix originals](#remixes), notes, photos, print history and queue entries. Their descriptions are added below the main one.
+- **The others bring** their files, tags, collections, [project memberships](/guide/projects), likes, links, [remix originals](#remixes), notes, photos, print history and queue entries. Their descriptions are added below the main one.
 - **The others then go.** Their names, creators and licences are not kept, and their share links stop working.
 
 ::: warning A merge can't be undone
