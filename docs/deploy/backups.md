@@ -105,6 +105,8 @@ If you are backing up by hand rather than through the app, include `/data/photos
 
 A backup downloaded without a passphrase carries no [Bambu Cloud](/admin/printers#bambu-cloud-status) or [Blink](/admin/cameras) sign-in: **Reconnect** the same accounts after restoring and your printer and camera choices are kept. The same goes for a [Shopify shop](/admin/shopify): enter the client secret again under **Reconnect**, and your product choices are kept. Live printer status is never backed up.
 
+Portable backups exclude [PrintBench Agent](/admin/cameras#using-printbench-agent) pairings and pending requests. After restoring, pair the agent again and reconnect Blink if it used the agent. Projects and their links to models, requests, prints and filament are included in the database backup.
+
 Portable backups exclude API tokens, browser clipper connection tokens included, and
 [webhooks](/api/webhooks). Each holds a credential that belongs to the instance it was made
 on. After a restore, generate new tokens, [reconnect your browsers](/guide/imports#use-the-browser-clipper)
