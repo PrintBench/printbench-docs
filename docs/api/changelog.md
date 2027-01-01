@@ -1,6 +1,6 @@
 # API Changelog
 
-What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
+What changed in `/api/v1`, release by release. See [What it promises](/api/#what-it-promises) for the compatibility policy. This page also calls out changes to what an existing request does. Deprecations are listed with the date they end.
 
 ## Unreleased
 

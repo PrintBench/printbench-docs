@@ -24,12 +24,12 @@ The **status** is _Active_, _On hold_ or _Done_. You set it yourself: PrintBench
 
 The numbers at the top cover everything in the project. Filament, cost and time count finished prints, including failed ones, and leave out prints still running. Cancelled requests are not counted.
 
-| Section       | How things get there                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **Models**    | **Add models** searches your library. You can also use **Projects** in the header of a [model page](/guide/models).      |
-| **Requests**  | **New request** adds one to the [queue](/guide/print-queue) and the project. **Add from the queue** picks existing ones. |
-| **Prints**    | A request in the project files its print here when it is marked printed or failed. **Add prints** picks any others.      |
-| **Materials** | Filament you plan to use, and any spool the project's prints used.                                                       |
+| Section       | How things get there                                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| **Models**    | **Add models** searches your library. You can also use **Projects** in the header of a [model page](/guide/models).                |
+| **Requests**  | **New request** adds each copy to the [queue](/guide/print-queue) and the project. **Add from the queue** picks existing requests. |
+| **Prints**    | A request in the project files its print here when it is marked printed or failed. **Add prints** picks any others.                |
+| **Materials** | Filament you plan to use, and any spool the project's prints used.                                                                 |
 
 A model or a filament can be in as many projects as you like. A request or a print belongs to one project at a time, so nothing is counted twice. **Add from the queue** and **Add prints** therefore list only those that are not in a project yet.
 
