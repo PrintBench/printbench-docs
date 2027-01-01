@@ -71,7 +71,7 @@ Open the model you want to keep, choose **Merge**, then find and tick the others
 ![Choosing a model to merge into this one](/images/guide/merge-models.png)
 
 - **The main model keeps** its name, creator, licence, cover, address and share link.
-- **The others bring** their files, tags, collections, likes, links, [remix originals](#remixes), notes, photos, print history and queue entries. Their descriptions are added below the main one.
+- **The others bring** their files, tags, collections, [project memberships](/guide/projects), likes, links, [remix originals](#remixes), notes, photos, print history and queue entries. Their descriptions are added below the main one.
 - **The others then go.** Their names, creators and licences are not kept, and their share links stop working.
 
 ::: warning A merge can't be undone
