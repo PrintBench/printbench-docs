@@ -39,6 +39,7 @@ If a 3MF exported from a slicer contains an embedded plate render, PrintBench us
 | ❤️ **Like**            | Everyone | Adds the model to your private [Liked](/guide/organising#liked) list.                                                                              |
 | **Add to print queue** | Everyone | Raises a [print request](/guide/print-queue) linked to this model.                                                                                 |
 | **Collections**        | Members  | Add or remove the model from [collections](/guide/organising#collections).                                                                         |
+| **Projects**           | Members  | Add or remove the model from [projects](/guide/projects).                                                                                          |
 | **Share**              | Members  | Create or revoke a [share link](/guide/sharing). Only shown if sharing is enabled.                                                                 |
 | **Add files**          | Members  | Upload more files into this model. See [Several files, one model](#several-files-one-model).                                                       |
 | **Merge**              | Members  | Fold other models into this one. See [Merge models](#merge-models-that-are-already-here).                                                          |

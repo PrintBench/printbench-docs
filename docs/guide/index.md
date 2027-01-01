@@ -27,6 +27,7 @@ Not sure what a screen is for? Start with [A Tour of PrintBench](/getting-starte
 
 - [Print Queue](/guide/print-queue): requests for things to print, who asked, and which printer they are on.
 - [Print History](/guide/print-history): log what you printed, on what, and how it went.
+- [Projects](/guide/projects): keep the models, requests, prints and filament for one piece of work together.
 - [Printer Maintenance](/guide/maintenance): what upkeep each printer is due, and how to do it.
 - [Slicers & Printers](/guide/slicers-and-printers): **Open in…** your slicer and **Send** sliced files to a printer.
 
@@ -43,7 +44,7 @@ What you can do depends on your role. A short version:
 | ---------------------------------------------------------------------- | :----: | :----: | :---: |
 | Browse, search, download, like                                         |   ✅   |   ✅   |  ✅   |
 | Add requests to the print queue                                        |   ✅   |   ✅   |  ✅   |
-| Edit models, tags, collections, creators                               |        |   ✅   |  ✅   |
+| Edit models, tags, collections, creators, projects                     |        |   ✅   |  ✅   |
 | Upload and import                                                      |        |   ✅   |  ✅   |
 | Log prints, run the queue, send to a printer, see Bambu printer status |        |   ✅   |  ✅   |
 | Trigger scans, resolve health problems                                 |        |   ✅   |  ✅   |
