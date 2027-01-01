@@ -68,7 +68,12 @@ outputs.set(
 );
 outputs.set(
   "docs/contributing/releasing.md",
-  banner + (await read(path.join(source, "docs/releasing.md"))),
+  // The site has no copy of files outside docs/, and a dead link fails its build.
+  banner +
+    (await read(path.join(source, "docs/releasing.md"))).replaceAll(
+      "](../",
+      "](https://github.com/PrintBench/printbench/blob/main/",
+    ),
 );
 
 const releases = (await readdir(path.join(source, "docs/releases")))
