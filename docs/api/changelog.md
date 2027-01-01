@@ -5,6 +5,7 @@ What changed in `/api/v1`, release by release. Within v1 changes only add (see [
 ## Unreleased
 
 - **One queue request per copy.** `POST /queue` with a `quantity` above 1 now adds that many requests, each with a `quantity` of 1 and its own reference and status. The response is the first one, and its new `alsoAdded` field lists the `id` and `reference` of the rest. If your client follows a request after creating it, follow those too. `queue.created` is sent once for each.
+- **Cost estimate settings.** `GET /settings` and `PATCH /settings` add `electricityPricePerKwh`, where 0 means not set, and `printerPowerWatts`, the average power a printer draws over a print.
 
 ## v0.20.0
 

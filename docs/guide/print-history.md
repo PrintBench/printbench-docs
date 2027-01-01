@@ -37,6 +37,21 @@ Two collapsible groups hold the detail:
 
 Entries can be edited or deleted from the history list.
 
+## Estimating the cost of a print {#estimating-cost}
+
+Before you start a print, open the model's page and select **Estimate cost**, beside **Log a print**. It works out the filament and electricity for one print. Estimating needs the **member** role, and nothing you enter is saved.
+
+![The cost estimate, with filament, electricity and the total](/images/guide/cost-estimate.png)
+
+1. If the model has a `.gcode` file, choose it under **Sliced file** to fill in the weight and print time. Otherwise, copy both from your slicer.
+2. Choose the spool you'll use. Its price per kg comes from its purchase cost and nominal weight. If the spool has no cost, or the filament isn't in [Filaments](/guide/filaments), type a price per kg.
+3. For a print that uses several filaments, select **Add filament** and give each one its own weight.
+4. Check **Printer power (W)** and **Price per kWh**. They start with the values an admin has set in [System settings](/admin/settings#print-costs), and you can change them for this estimate.
+
+Electricity is the average power multiplied by the print time and the price per kWh. Use the printer's average over a whole print, not the maximum on its label: a plug-in energy meter gives the best figure.
+
+If a figure is missing, that cost and the total stay unknown instead of counting as zero. Wear, failed prints and your time aren't included.
+
 ## Camera pictures
 
 When a [Blink camera](/admin/cameras) (beta) watches a Bambu printer, it takes pictures during each print job. Attach a job's pictures to the print when you log it, and they stay with that print.
