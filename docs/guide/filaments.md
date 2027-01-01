@@ -38,7 +38,30 @@ Scan or type the number on the box into **Barcode**, then choose **Look up**. A 
 
 Check the details before saving. If a barcode was saved with the wrong filament, open that spool, choose **Edit spool** and correct or clear **Barcode**.
 
-A barcode is the same on every roll of a product. To tell rolls apart, each new spool also has its own **Spool code**, shown on its page.
+A barcode is the same on every roll of a product. To tell rolls apart, each new spool also has its own **Spool code**, shown on its page and on [its label](#print-labels-for-your-rolls).
+
+### Print labels for your rolls
+
+A spool label has a QR code for one roll. Scan it with any phone camera to open that spool, where you can check its weight or correct it. If you are signed out, sign in and the spool opens straight away.
+
+Choose **Print labels** on the **Filaments** page, or **Print label** on a spool.
+
+![A spool label with a QR code, the roll’s name, its filament and its spool code](/images/guide/spool-label.png)
+
+1. Choose **Labels for spools I have** and tick them, or **Blank labels for new rolls** and enter how many you want.
+2. Choose your **Paper**.
+   - Sheets: A4 with 21 labels (63.5 × 38.1 mm) or US Letter with 30 (2⅝ × 1 in). For plain paper, tick **Print cut lines**. For a sheet you have used part of, set **Start at label**.
+   - Label printers: 50 × 30 mm, 57 × 32 mm, 62 × 29 mm, or a size you enter.
+3. Check the address shown above the button. It is part of every QR code.
+4. Choose **Print**. In the print window, pick the same paper size and 100% scale. Print on plain paper first and hold it against your labels to check they line up.
+
+Spools added before labels existed get a spool code the first time you print their label. Printing again uses the same code.
+
+**To use a blank label**, stick it on the roll and scan it. Choose **Add a new roll**, or **Use this label** to put it on a spool you already have. A spool has one code at a time, so a label it had before stops working. Blank labels have new codes each time you print them.
+
+::: warning Set your address before you print
+Labels use `BETTER_AUTH_URL`, or `APP_URL` if that is not set. If neither is set, they use the address you opened the page on. A phone cannot open `localhost`, and if the address changes later, phone cameras will no longer find the spool. You can still type the code printed on the label into the search box on the **Filaments** page.
+:::
 
 ### Enter the details yourself
 

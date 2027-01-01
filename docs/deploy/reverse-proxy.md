@@ -18,7 +18,7 @@ The bundled `nginx` container is **not** a TLS terminator. Its job is to authori
 | `BETTER_AUTH_URL`             | Optional. Falls back to `APP_URL`; set it only if auth must use a different origin.                                                                                                                                                       |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Optional. Extra origins that may call the auth endpoints, separated by commas. Compose does not pass it through: set it on `web` in an override file (see [Environment Variables](/reference/environment#not-passed-through-by-compose)). |
 
-If `APP_URL` is wrong, share links, slicer hand-off and password-reset links point at the wrong host, and sign-in can fail with origin errors.
+If `APP_URL` is wrong, share links, slicer hand-off, password-reset links and [spool labels](/guide/filaments#print-labels-for-your-rolls) point at the wrong host, and sign-in can fail with origin errors.
 
 ## A Caddy example
 
