@@ -2,6 +2,10 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
+## Unreleased
+
+- **Cost estimate settings.** `GET /settings` and `PATCH /settings` add `electricityPricePerKwh`, where 0 means not set, and `printerPowerWatts`, the average power a printer draws over a print.
+
 ## v0.20.0
 
 - **Print photos.** `POST /prints/{id}/photos` uploads a photo with `print:write` and permission to add photos. `GET /prints/{id}/photos` lists photos and `GET /prints/{id}/photos/{photoId}` retrieves an image with `print:read`.
