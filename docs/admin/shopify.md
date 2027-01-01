@@ -64,7 +64,7 @@ An item typed into an order by hand isn't one of your shop's products, so there 
 
 ## What goes in the queue
 
-Each item on an order becomes one request, so an order for a dragon and four clips makes two. A request has:
+Each item on an order becomes one request, so an order for a dragon and four clips makes two: the clips stay together as one request for four, so that it can follow the order. A request has:
 
 - the product and variant as its **title**
 - the **quantity** still to be sent

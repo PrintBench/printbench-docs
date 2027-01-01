@@ -2,6 +2,10 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
+## Unreleased
+
+- **One queue request per copy.** `POST /queue` with a `quantity` above 1 now adds that many requests, each with a `quantity` of 1 and its own reference and status. The response is the first one, and its new `alsoAdded` field lists the `id` and `reference` of the rest. If your client follows a request after creating it, follow those too. `queue.created` is sent once for each.
+
 ## v0.20.0
 
 - **Print photos.** `POST /prints/{id}/photos` uploads a photo with `print:write` and permission to add photos. `GET /prints/{id}/photos` lists photos and `GET /prints/{id}/photos/{photoId}` retrieves an image with `print:read`.
