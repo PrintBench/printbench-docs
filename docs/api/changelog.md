@@ -2,14 +2,12 @@
 
 What changed in `/api/v1`, release by release. See [What it promises](/api/#what-it-promises) for the compatibility policy. This page also calls out changes to what an existing request does. Deprecations are listed with the date they end.
 
-## Unreleased
+## v0.21.0
 
 - **One queue request per copy.** `POST /queue` with a `quantity` above 1 now adds that many requests, each with a `quantity` of 1 and its own reference and status. The response is the first one, and its new `alsoAdded` field lists the `id` and `reference` of the rest. If your client follows a request after creating it, follow those too. `queue.created` is sent once for each.
 - **Cost estimate settings.** `GET /settings` and `PATCH /settings` add `electricityPricePerKwh`, where 0 means not set, and `printerPowerWatts`, the average power a printer draws over a print.
 
-## Unreleased
-
-- **Spool codes and barcodes.** Spools include `code`, the spool's own code, and `barcode`, the manufacturer's. Both can be set when a spool is created or changed. A new spool gets a `code` when you leave it out. Spools added before this release have a null `code`.
+- **Spool codes and barcodes.** Spools include `code`, the spool's own code, and `barcode`, the manufacturer's. Both can be set when a spool is created or changed. A new spool gets a `code` when you leave it out. Spools added before this release start with a null `code` and get one when a label is first printed.
 - **Look up a code.** `GET /filament-lookup?code=` takes a barcode or a spool code and returns the spool, or the last roll with that barcode and the catalogue's matches. It uses `filament:read`. An unrecognised code returns `200` with `kind: unknown`; a `404` means the server is older than this endpoint.
 
 ## v0.20.0
