@@ -33,7 +33,7 @@ async function fixture(t) {
   );
   await writeFile(
     path.join(source, "docs/releasing.md"),
-    "# Releasing\n\nChecklist\n",
+    "# Releasing\n\n[Checklist](../.agents/checklist.md)\n",
   );
   for (const tag of ["v0.9.0", "v0.10.0-rc.2", "v0.10.0-rc.10", "v0.10.0"])
     await writeFile(
@@ -70,6 +70,10 @@ test("sync updates new releases, preserves handwritten pages and check never wri
       "utf8",
     ),
     /\[Deploy\]\(\/deploy\/index\)/,
+  );
+  assert.match(
+    await readFile(path.join(site, "docs/contributing/releasing.md"), "utf8"),
+    /\[Checklist\]\(https:\/\/github\.com\/PrintBench\/printbench\/blob\/main\/\.agents\/checklist\.md\)/,
   );
   const target = path.join(site, "docs/releases/v0.10.0.md");
   assert.match(
