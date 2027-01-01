@@ -144,6 +144,7 @@ Choose a fresh `UPLOAD_ID` for each photo and reuse it when retrying the same up
 | `POST`   | `/filaments/{id}/spools`    | `filament:write` | Add a spool of a filament                           |
 | `GET`    | `/spools/{id}/history`      | `filament:read`  | A spool's stock changes and the prints that used it |
 | `GET`    | `/filament-catalog`         | `filament:read`  | Search the bundled filament catalogue               |
+| `GET`    | `/filament-lookup`          | `filament:read`  | Look up a scanned label or barcode                  |
 | `PATCH`  | `/spools/{id}`              | `filament:write` | Change a spool                                      |
 | `DELETE` | `/spools/{id}`              | `filament:write` | Archive a spool                                     |
 | `POST`   | `/spools/{id}/measurements` | `filament:write` | Record how much is left on a spool                  |

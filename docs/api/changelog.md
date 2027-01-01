@@ -2,6 +2,11 @@
 
 What changed in `/api/v1`, release by release. Within v1 changes only add (see [What it promises](/api/#what-it-promises)), so nothing here should break a working client. Deprecations are listed with the date they end.
 
+## Unreleased
+
+- **Spool codes and barcodes.** Spools include `code`, the spool's own code, and `barcode`, the manufacturer's. Both can be set when a spool is created or changed. A new spool gets a `code` when you leave it out. Spools added before this release have a null `code`.
+- **Look up a code.** `GET /filament-lookup?code=` takes a barcode or a spool code and returns the spool, or the last roll with that barcode and the catalogue's matches. It uses `filament:read`. An unrecognised code returns `200` with `kind: unknown`; a `404` means the server is older than this endpoint.
+
 ## v0.20.0
 
 - **Print photos.** `POST /prints/{id}/photos` uploads a photo with `print:write` and permission to add photos. `GET /prints/{id}/photos` lists photos and `GET /prints/{id}/photos/{photoId}` retrieves an image with `print:read`.

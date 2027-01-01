@@ -26,15 +26,31 @@ The catalogue is refreshed with each PrintBench release. Upgrading brings newer 
 
 Choose **Add spool**. To start from the catalogue, type in **Find in catalogue** and pick a colour. PrintBench fills in the brand, name, material, colour, diameter and recommended temperatures, using the middle of the catalogue's range rounded to 5 °C. Choose a **spool size** too, and it also fills in the nominal and empty-spool weights. Everything stays editable before you save. If you already have a filament in that colour, the form offers to add another spool of it instead of a duplicate. From a catalogue product, **Add spool** next to a colour or size opens the same prefilled form.
 
+### Add a roll by its barcode
+
+Scan or type the number on the box into **Barcode**, then choose **Look up**. A USB barcode scanner that types like a keyboard and presses Enter works here too.
+
+![The Add spool form filled in from a barcode](/images/guide/spool-barcode.png)
+
+- **You have added this product before.** PrintBench selects the filament and copies the weights, purchase cost, location and low-stock threshold from the last roll with that barcode.
+- **The catalogue knows it.** PrintBench fills in the product, colour and spool size. Some brands use one barcode for several colours, in which case you choose yours from a list.
+- **Neither knows it.** Fill in the details once. PrintBench saves the barcode with the roll and recognises it next time. Many products have no barcode in the catalogue, so this is common.
+
+Check the details before saving. If a barcode was saved with the wrong filament, open that spool, choose **Edit spool** and correct or clear **Barcode**.
+
+A barcode is the same on every roll of a product. To tell rolls apart, each new spool also has its own **Spool code**, shown on its page.
+
+### Enter the details yourself
+
 You can still select an existing filament, or enter its details by hand in the same form. By default, nominal and starting weights are 1,000 g unless the catalogue supplies a different size. Enter the grams of filament left on a partially used roll.
 
 If you weighed the roll with the spool attached, tick **Weight includes the spool** and enter the scale reading. Check the **Empty spool weight** from the catalogue or fill it in if missing. PrintBench subtracts it before saving. For example, a 986 g reading with a 193 g empty spool gives 793 g of filament. The nominal filament weight stays the same.
 
 A filament with no active spool still has a card in the list, marked **No spools yet** or **No active spools**. This happens when you save a filament without a spool in Pocket or through the API, or archive its last spool. Choose **Add spool** on the card to add a roll of it, **Edit** to change its details, or **Archive** to hide it. To bring it back, set the stock filter to **Archived** and choose **Restore**.
 
-Search by product, brand, material, colour or spool label. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. The location, low stock and empty filters show spools only. Use **Review empty spools** on the dashboard to open the filtered list. Each spool defaults to a low-stock threshold of 100 g, which you can change.
+Search by product, brand, material, colour, spool label, spool code or barcode. Filter by material, location, low stock, empty or archived. Empty spools stay visible in the active inventory. The location, low stock and empty filters show spools only. Use **Review empty spools** on the dashboard to open the filtered list. Each spool defaults to a low-stock threshold of 100 g, which you can change.
 
-Open a spool to edit its details, duplicate it for a new roll, or archive it. Duplication asks for the new roll's starting weight. Editing filament specifications updates all its spools, while historical print details remain as recorded. Archiving a filament also hides its spools from active inventory; restoring it respects each spool's own archive state.
+Open a spool to edit its details, duplicate it for a new roll, or archive it. Duplication asks for the new roll's starting weight and keeps the barcode, but gives the new roll its own spool code. Editing filament specifications updates all its spools, while historical print details remain as recorded. Archiving a filament also hides its spools from active inventory; restoring it respects each spool's own archive state.
 
 ### Spools added from the catalogue
 
